@@ -43,7 +43,6 @@ export function RoadTrafficControls({ data }: { data: RoadTrafficData }) {
     {data.error && <p role="alert" className="text-amber-800">{data.error}</p>}
     {!!data.segments.length && TRAFFIC_ROADS.some((r) => !present.has(r)) && <p>Géométrie non disponible dans ce périmètre : {TRAFFIC_ROADS.filter((r) => !present.has(r)).join(", ")}.</p>}
     <p>Volume de circulation, pas un indicateur de congestion ni de pollution. Les deux sens sont cumulés ; ne pas additionner les tronçons.</p>
-    {data.fetchedAt && <p>Source récupérée le {new Date(data.fetchedAt).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}. Recherche de mises à jour chaque mois.</p>}
   </div>;
 }
 
@@ -54,15 +53,16 @@ export function RoadTrafficDetails({ segment, data }: { segment: RoadTrafficSegm
     <DetailBars label="Part de poids lourds · échelle 0–100 %" rows={[{ label: "Poids lourds", value: segment.heavyVehiclesPercent, max: 100, text: segment.heavyVehiclesPercent === null ? "Non renseignée" : `${segment.heavyVehiclesPercent.toLocaleString("fr-FR")} %`, color: "#b45309" }]} />
     <DetailFacts items={[{ label: "Route", value: segment.road }, { label: "Tronçon", value: segment.name }, { label: "Part de poids lourds", value: segment.heavyVehiclesPercent === null ? "Non renseignée" : `${segment.heavyVehiclesPercent.toLocaleString("fr-FR")} %` }, { label: "Comptage", value: segment.countingType || "Non renseigné" }]} />
     <DetailData hint="Tronçons de la même route, comptages et méthode">
-    <DetailTable caption={`Tronçons · ${segment.road}`} headers={["Tronçon", "Année", "TMJA", "Poids lourds", "Comptage"]} rows={data.segments.filter(s => s.road === segment.road).map(s => [s.name, s.year, s.vehicles === null ? "Sans comptage" : trafficValue(s.vehicles), s.heavyVehiclesPercent === null ? "Non renseignée" : `${s.heavyVehiclesPercent} %`, s.countingType || "Non renseigné"])} />
+    <DetailTable caption={`Tronçons · ${segment.road}`} headers={["Tronçon", "Année", "TMJA", "Poids lourds", "Comptage"]} rows={data.segments.filter(s => s.road === segment.road).map(s => [s.name, s.year, s.vehicles === null ? "Sans comptage" : trafficValue(s.vehicles), s.heavyVehiclesPercent === null ? "Non renseignée" : `${s.heavyVehiclesPercent.toLocaleString("fr-FR")} %`, s.countingType || "Non renseigné"])} />
     <DetailSection title="Lire cette donnée">
       <p className="text-sm">Le TMJA correspond au nombre moyen de véhicules passant chaque jour sur ce tronçon, calculé sur l’année indiquée. Ce n’est ni un total annuel, ni une mesure en temps réel. Une même route peut présenter plusieurs volumes selon ses sections.</p>
       {segment.vehicles === null && <p className={`${styles.notice} mt-4`}>Le tracé est publié, mais aucun comptage exploitable n’est disponible pour {segment.year}. Aucune valeur n’est extrapolée depuis un tronçon voisin ou une autre année.</p>}
     </DetailSection>
     <DetailSection title="Source et géométrie">
-      <p className="text-sm text-slate-600">DDT de Haute-Savoie · comptages des gestionnaires routiers · géométrie BD CARTO. {segment.sourceId ? `Identifiant publié : ${segment.sourceId}. ` : ""}Licence Ouverte 2.0.</p>
+      <p className="text-sm text-slate-600">DDT de Haute-Savoie · carte annuelle du trafic routier · comptages des gestionnaires routiers · géométrie BD CARTO. {segment.sourceId ? `Point de comptage : ${segment.sourceId}. ` : ""}Licence Ouverte 2.0.</p>
+      <p className="text-sm text-slate-600 mt-2">La part de poids lourds est calculée par l’atlas à partir des comptages poids lourds et tous véhicules publiés pour ce point.</p>
       {data.fetchedAt && <p className="text-xs text-slate-500 mt-2">Données récupérées le {new Date(data.fetchedAt).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}.</p>}
-      <a className={`${styles.source} mt-4`} href={TRAFFIC_SOURCE_URL} target="_blank" rel="noreferrer">Jeu de données officiel<ExternalLink size={14} /></a>
+      <a className={`${styles.source} mt-4`} href={TRAFFIC_SOURCE_URL} target="_blank" rel="noreferrer">Page officielle du trafic routier<ExternalLink size={14} /></a>
     </DetailSection>
     </DetailData>
     <DetailLimits sources={<a href={TRAFFIC_SOURCE_URL} target="_blank" rel="noreferrer">DDT de Haute-Savoie · Licence Ouverte 2.0</a>}><p>Volume de circulation, pas un indicateur de congestion ni de pollution. Les deux sens sont cumulés ; ne pas additionner les tronçons. Les couleurs sont des classes de volume choisies pour cet atlas, pas des seuils de risque. Aucun comptage manquant n’est extrapolé depuis une autre année ou un tronçon voisin.</p>{data.fetchedAt && <p>Données récupérées le {new Date(data.fetchedAt).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" })}.</p>}</DetailLimits>

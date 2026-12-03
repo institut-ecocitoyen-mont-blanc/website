@@ -1,11 +1,13 @@
 import {createRequire} from 'node:module';
 import assert from 'node:assert/strict';
+import {routePublishedFixture} from './published-fixture.mjs';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,channel:'chrome'});
 try {
   for (const width of [1440,390]) {
     const page=await browser.newPage({viewport:{width,height:1000}});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
+    await routePublishedFixture(page);
     await page.goto(process.env.ATLAS_URL || 'http://localhost:3000/atlas');
     const toggle=page.getByRole('checkbox',{name:'Trafic routier annuel DDT de Haute-Savoie',exact:true});
     assert.equal(await page.locator('[data-road]').count(),0);
@@ -18,17 +20,17 @@ try {
     assert.equal(await page.locator('[data-road][stroke-dasharray]').count(),7);
     assert.equal(await page.locator('[data-road="D339"]').count(),1);
     assert.equal(await page.locator('[data-road="N205"]').count(),2);
-    assert.match(await page.locator('[data-road="D339"]').getAttribute('aria-label'),/10\s*530 véhicules/);
-    assert.match(await page.locator('[data-road="N205"]:not([stroke-dasharray])').getAttribute('aria-label'),/18\s*628 véhicules/);
+    assert.match(await page.locator('[data-road="D339"]').getAttribute('aria-label'),/11\s*310 véhicules/);
+    assert.match(await page.locator('[data-road="N205"]:not([stroke-dasharray])').getAttribute('aria-label'),/18\s*783 véhicules/);
     const a40=page.getByRole('button',{name:/^A40 · Point de comptage 11 ·/});
     assert.equal(await a40.getAttribute('stroke'),'#b91c1c');
     const d13=page.getByRole('button',{name:/^D13 · Point de comptage 11 ·/});
     assert.equal(await d13.getAttribute('stroke'),'#15803d');
     await a40.focus();await page.keyboard.press('Enter');
     const dialog=page.getByRole('dialog');await dialog.waitFor();
-    assert.match(await dialog.innerText(),/21\s*913 véhicules \/ jour/);
-    assert.match(await dialog.innerText(),/2024/);
-    assert.match(await dialog.innerText(),/7,67 %/);
+    assert.match(await dialog.innerText(),/22\s*301 véhicules \/ jour/);
+    assert.match(await dialog.innerText(),/2025/);
+    assert.match(await dialog.innerText(),/7,8 %/);
     assert.match(await dialog.innerText(),/CAP11/);
     assert.ok(await dialog.evaluate(el=>el.matches(':modal')));
     assert.equal(await dialog.locator('[data-atlas-detail-body]').evaluate(el=>el.scrollWidth>el.clientWidth),false);
