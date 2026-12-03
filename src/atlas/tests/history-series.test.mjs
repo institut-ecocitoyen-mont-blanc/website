@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseHistoryValue, groundwaterHistory, waterHistory, bathingHistory, airHistory, historySegments, historyMatches } from '../lib/history-series.ts';
+import { parseHistoryValue, groundwaterHistory, waterHistory, bathingHistory, airHistory, historySegments, historyMatches, latestHistoryValue } from '../lib/history-series.ts';
 
 test('censored and qualitative values never become exact numeric zeros', () => {
   for (const [value, number, qualifier] of [['<0,01', .01, '<'], ['≤ 2', 2, '<='], ['>1e-3', .001, '>'], ['0', 0, '='], [null, null, '?'], ['Absence', null, '?'], ['NaN', null, '?']]) {
@@ -60,4 +60,13 @@ test('no line connects same-time analyses; PFAS aliases are searchable', () => {
   assert.deepEqual(historySegments(s).map(s=>s.length),[1,1]);
   assert.equal(historyMatches({...s,code:'5980',name:'Acide perfluorobutanoïque'},'PFBA'),true);
   assert.equal(historyMatches({...s,code:'5980'},'PFAS'),true);
+});
+test('the latest usable value skips trailing invalid hours and counts them', () => {
+  const hour = (h, validity = 1) => ({ time: h * 3600000, value: h, unit: 'µg/m³', validity, qualityCode: 'A' });
+  const [series] = airHistory([hour(0), hour(1), hour(2, -1), hour(3, -1)], { code: 'pm25', name: 'PM2.5', context: 'Horaire', national: true });
+  const latest = latestHistoryValue(series);
+  assert.equal(latest.point.value, 1);
+  assert.equal(latest.missing, 2);
+  assert.equal(latestHistoryValue(airHistory([hour(0), hour(1)], { code: 'pm25', name: 'PM2.5', context: 'Horaire', national: true })[0]).missing, 0);
+  assert.equal(latestHistoryValue(airHistory([hour(0, -1)], { code: 'pm25', name: 'PM2.5', context: 'Horaire', national: true })[0]), undefined);
 });

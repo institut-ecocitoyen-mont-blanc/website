@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { historyMatches, historySegments, type HistoryPoint, type HistorySeries } from "../lib/history-series";
+import { historyMatches, historySegments, latestHistoryValue, type HistoryPoint, type HistorySeries } from "../lib/history-series";
 import { DetailTable } from "./DetailCard";
 import styles from "./HistoryCards.module.css";
 
@@ -96,8 +96,12 @@ export default function HistoryCards({ series, title = "L’évolution au fil de
   return <section className={styles.section} aria-labelledby={`${id}-title`}>
     <h3 id={`${id}-title`} className={styles.title}>{title}</h3><p className={styles.note}>{description && <>{description} </>}Un aperçu par paramètre. Cliquez pour explorer les mesures disponibles ; chaque graphique a sa propre échelle.</p>
     {series.length > PAGE_SIZE && <label className={styles.search}>Rechercher un paramètre<input type="search" placeholder="Nom, code, PFAS…" value={query} onChange={e => { setQuery(e.target.value); setPage(0); setSelected(undefined); }} /></label>}
-    <div className={styles.grid}>{visible.map(s => { const latest = s.points.at(-1)!; return <button type="button" ref={node => { if (node) buttons.current.set(s.id, node); else buttons.current.delete(s.id); }} key={s.id} className={styles.card} aria-expanded={selected === s.id} aria-controls={selected === s.id ? id : undefined} onClick={() => setSelected(selected === s.id ? undefined : s.id)}>
-      <span className={styles.name}>{s.name}</span><span className={styles.context}>{s.context}</span><span className={styles.value}>{latest.label} <small>{latest.value !== null ? s.unit : ""}</small></span><span className={styles.meta}>Dernier résultat · {date(latest.time, s.cadence)}</span>
+    <div className={styles.grid}>{visible.map(s => {
+      // Headline the most recent usable value: an invalid last hour must not hide the rest.
+      const latest = s.points.at(-1)!, usable = latestHistoryValue(s), shown = usable?.point ?? latest, missing = usable?.missing ?? 0;
+      return <button type="button" ref={node => { if (node) buttons.current.set(s.id, node); else buttons.current.delete(s.id); }} key={s.id} className={styles.card} aria-expanded={selected === s.id} aria-controls={selected === s.id ? id : undefined} onClick={() => setSelected(selected === s.id ? undefined : s.id)}>
+      <span className={styles.name}>{s.name}</span><span className={styles.context}>{s.context}</span><span className={styles.value}>{shown.label} <small>{shown.value !== null ? s.unit : ""}</small></span><span className={styles.meta}>{missing ? "Dernier résultat valide" : "Dernier résultat"} · {date(shown.time, s.cadence)}</span>
+      {missing > 0 && <span className={styles.missing}>{missing === 1 ? "Résultat suivant absent ou invalide · " : `${missing.toLocaleString("fr-FR")} résultats suivants absents ou invalides · jusqu’au `}<span className={styles.nowrap}>{date(latest.time, s.cadence)}</span></span>}
       <Graph small series={s} /><span className={styles.extent}><span>{new Date(s.points[0].time).getUTCFullYear()}–{new Date(latest.time).getUTCFullYear()}</span><span>{s.points.length.toLocaleString("fr-FR")} résultats</span></span><span className={styles.open}>Explorer l’évolution ↗</span>
     </button>; })}</div>
     {!filtered.length && <p>Aucun paramètre correspondant dans les résultats chargés.</p>}

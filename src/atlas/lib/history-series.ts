@@ -98,6 +98,11 @@ export function airHistory(readings: AirReading[], options: { code: string; name
     };
   }));
 }
+/** The most recent point with a value, and how many later points have none. */
+export function latestHistoryValue(series: HistorySeries) {
+  const index = series.points.findLastIndex(p => p.value !== null);
+  return index < 0 ? undefined : { point: series.points[index], missing: series.points.length - 1 - index };
+}
 export function historySegments(series: HistorySeries, points = series.points): HistoryPoint[][] {
   const gap = series.cadence === "hourly" ? 1.5 * 3600000 : series.cadence === "daily" ? 1.5 * 86400000 : series.cadence === "annual" ? 370 * 86400000 : 2 * 366 * 86400000;
   const segments: HistoryPoint[][] = [];
