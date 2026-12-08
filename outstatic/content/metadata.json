@@ -1,6 +1,6 @@
 {
-  "commit": "54c6c5bc3700b645198d06a6ddd5d1595d41f66a",
-  "generated": "2026-12-08T13:21:30.689Z",
+  "commit": "e5885e3fcf985050d808264712f3f57b719292de",
+  "generated": "2026-12-08T13:22:43.046Z",
   "metadata": [
     {
       "__outstatic": {
@@ -792,8 +792,8 @@
     },
     {
       "__outstatic": {
-        "commit": "54c6c5bc3700b645198d06a6ddd5d1595d41f66a",
-        "hash": "715718100",
+        "commit": "e5885e3fcf985050d808264712f3f57b719292de",
+        "hash": "1489782696",
         "path": "outstatic/content/evenements/formation-qualite-de-l-air-lichens.mdx"
       },
       "adresse": "9 Route de Doran, 74700 Sallanches ",
