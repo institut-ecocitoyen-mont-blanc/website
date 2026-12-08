@@ -1,6 +1,6 @@
 {
-  "commit": "e5885e3fcf985050d808264712f3f57b719292de",
-  "generated": "2026-12-08T13:22:43.046Z",
+  "commit": "1babbc879ab71687c3f682352fbfaa68c5e24a15",
+  "generated": "2026-12-08T13:25:39.910Z",
   "metadata": [
     {
       "__outstatic": {
@@ -792,8 +792,8 @@
     },
     {
       "__outstatic": {
-        "commit": "e5885e3fcf985050d808264712f3f57b719292de",
-        "hash": "1489782696",
+        "commit": "1babbc879ab71687c3f682352fbfaa68c5e24a15",
+        "hash": "3340922151",
         "path": "outstatic/content/evenements/formation-qualite-de-l-air-lichens.mdx"
       },
       "adresse": "9 Route de Doran, 74700 Sallanches ",
@@ -809,7 +809,7 @@
       "lieu": "Centre de la Nature Montagnarde",
       "publishedAt": "2026-12-08T13:10:50.876Z",
       "slug": "formation-qualite-de-l-air-lichens",
-      "status": "draft",
+      "status": "published",
       "title": "Formation : Qualité de l'air & Lichens"
     }
   ]
