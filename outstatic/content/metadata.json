@@ -1,6 +1,6 @@
 {
-  "commit": "5715fc82bb871637d4449a36f6eeab569315d64f",
-  "generated": "2026-12-08T13:46:50.636Z",
+  "commit": "a2969c3dd6b703d21047627807a248a1cfa6b983",
+  "generated": "2026-12-08T14:23:40.452Z",
   "metadata": [
     {
       "__outstatic": {
@@ -714,32 +714,6 @@
     },
     {
       "__outstatic": {
-        "commit": "4e0f734af834e63f5318b10a1232d16b8189919d",
-        "hash": "1702475648",
-        "path": "outstatic/content/evenements/formation-qualite-de-l-air-lichens.mdx"
-      },
-      "adresse": "9 Route de Doran, 74700 Sallanches ",
-      "author": {
-        "name": "Sarahd",
-        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
-      },
-      "categories": [
-        {
-          "label": "Air",
-          "value": "air"
-        }
-      ],
-      "collection": "evenements",
-      "description": "Une formation pour reconnaître les lichens et participer à un projet de sciences participatives sur la qualité de l'air",
-      "image": "/images/formation-lichens---site-internet-YzMD.png",
-      "lieu": "Centre de la Nature Montagnarde",
-      "publishedAt": "2026-12-08T13:10:50.876Z",
-      "slug": "formation-qualite-de-l-air-lichens",
-      "status": "published",
-      "title": "Formation : Qualité de l'air & Lichens"
-    },
-    {
-      "__outstatic": {
         "commit": "3a321d03046cbfa76ecb599b1c33e13b0da3aba3",
         "hash": "3987811065",
         "path": "outstatic/content/evenements/conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne.mdx"
@@ -819,6 +793,32 @@
       "slug": "lichens",
       "status": "published",
       "title": "Biosurveillance des lichens : observer la qualité de l’air"
+    },
+    {
+      "__outstatic": {
+        "commit": "a2969c3dd6b703d21047627807a248a1cfa6b983",
+        "hash": "603119581",
+        "path": "outstatic/content/evenements/formation-qualite-de-l-air-lichens.mdx"
+      },
+      "adresse": "9 Route de Doran, 74700 Sallanches ",
+      "author": {
+        "name": "Sarahd",
+        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
+      },
+      "categories": [
+        {
+          "label": "Air",
+          "value": "air"
+        }
+      ],
+      "collection": "evenements",
+      "description": "Une formation pour reconnaître les lichens et participer à un projet de sciences participatives sur la qualité de l'air.",
+      "image": "/images/formation-lichens---site-internet-YzMD.png",
+      "lieu": "Centre de la Nature Montagnarde",
+      "publishedAt": "2026-12-08T13:10:50.876Z",
+      "slug": "formation-qualite-de-l-air-lichens",
+      "status": "published",
+      "title": "Formation : Qualité de l'air & Lichens"
     }
   ]
 }
