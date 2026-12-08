@@ -1,6 +1,6 @@
 {
-  "commit": "1a3627113cc455dd0679cd8d02f498e09296e409",
-  "generated": "2026-12-08T14:27:51.032Z",
+  "commit": "e7a324e2dc92a2ba3f6c59a421bc591d5f18ee4d",
+  "generated": "2026-12-08T14:55:40.528Z",
   "metadata": [
     {
       "__outstatic": {
@@ -796,8 +796,8 @@
     },
     {
       "__outstatic": {
-        "commit": "1a3627113cc455dd0679cd8d02f498e09296e409",
-        "hash": "3961118211",
+        "commit": "e7a324e2dc92a2ba3f6c59a421bc591d5f18ee4d",
+        "hash": "2366479125",
         "path": "outstatic/content/evenements/lichens.mdx"
       },
       "adresse": "9 Route de Doran, 74700 Sallanches ",
