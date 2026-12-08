@@ -1,6 +1,6 @@
 {
-  "commit": "3a321d03046cbfa76ecb599b1c33e13b0da3aba3",
-  "generated": "2026-12-08T13:41:12.012Z",
+  "commit": "29befe5b61566c904c7934096b57a7338da66315",
+  "generated": "2026-12-08T13:44:03.392Z",
   "metadata": [
     {
       "__outstatic": {
@@ -466,28 +466,6 @@
     },
     {
       "__outstatic": {
-        "commit": "cb6a0c64bc3f3fba091ce89bdf13c258b2a788f5",
-        "hash": "1648076327",
-        "path": "outstatic/content/evenements/les-mardis-de-l-institut.mdx"
-      },
-      "adresse": "170 Av. Léman Mont-Blanc, 74190 Passy",
-      "author": {
-        "name": "Sarahd",
-        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
-      },
-      "categories": [
-      ],
-      "collection": "evenements",
-      "description": "Les Mardis de l’Institut : un rendez-vous mensuel autour de la qualité de l’air",
-      "image": "/images/affiche-les-mardis-de-l-institut--a4--paysage----1--MxMj.png",
-      "lieu": "Mountain Store à Passy",
-      "publishedAt": "2026-10-04T22:00:00.000Z",
-      "slug": "les-mardis-de-l-institut",
-      "status": "published",
-      "title": "Lancement des \"Mardis de l'Institut\""
-    },
-    {
-      "__outstatic": {
         "commit": "a829e7e70120a8234410a472867d5e1f9a845261",
         "hash": "1153773133",
         "path": "outstatic/content/evenements/conference-et-si-les-lichens-pouvaient-nous-renseigner-sur-la-qualite-de-l-air.mdx"
@@ -819,6 +797,28 @@
       "slug": "conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne",
       "status": "published",
       "title": "Conférence : Effets des microplastiques dans les lacs de montagne "
+    },
+    {
+      "__outstatic": {
+        "commit": "29befe5b61566c904c7934096b57a7338da66315",
+        "hash": "3308803650",
+        "path": "outstatic/content/evenements/les-mardis-de-l-institut.mdx"
+      },
+      "adresse": "170 Av. Léman Mont-Blanc, 74190 Passy",
+      "author": {
+        "name": "Sarahd",
+        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
+      },
+      "categories": [
+      ],
+      "collection": "evenements",
+      "description": "Les Mardis de l’Institut : un rendez-vous mensuel autour des pollutions sur le territoire",
+      "image": "/images/affiche-les-mardis-de-l-institut--a4--paysage----1--MxMj.png",
+      "lieu": "Mountain Store à Passy",
+      "publishedAt": "2026-10-04T22:00:00.000Z",
+      "slug": "les-mardis-de-l-institut",
+      "status": "published",
+      "title": "Lancement des \"Mardis de l'Institut\""
     }
   ]
 }
