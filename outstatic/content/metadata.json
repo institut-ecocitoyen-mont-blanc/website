@@ -1,6 +1,6 @@
 {
-  "commit": "4e0f734af834e63f5318b10a1232d16b8189919d",
-  "generated": "2026-12-08T13:38:18.451Z",
+  "commit": "3a321d03046cbfa76ecb599b1c33e13b0da3aba3",
+  "generated": "2026-12-08T13:41:12.012Z",
   "metadata": [
     {
       "__outstatic": {
@@ -328,28 +328,6 @@
       "slug": "conference-particules-ultrafines",
       "status": "published",
       "title": "Conférence sur les particules ultrafines"
-    },
-    {
-      "__outstatic": {
-        "commit": "ec2d7be5e74eafd85ec031fd21082687a15b4ebf",
-        "hash": "2232572427",
-        "path": "outstatic/content/evenements/conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne.mdx"
-      },
-      "adresse": "150 avenue de Genève, 74170 Saint-Gervais-les-Bains",
-      "author": {
-        "name": "Mathieu Dutour",
-        "picture": "https://avatars.githubusercontent.com/u/3254314?v=4"
-      },
-      "categories": [
-      ],
-      "collection": "evenements",
-      "description": "La chercheuse Julia Dusaucy présente ses travaux sur la contamination des lacs alpins par les microplastiques et leurs effets sur l’environnement.",
-      "image": "/images/antoine-giret-7_TSzqJms4w-unsplash.jpg",
-      "lieu": "Plan B",
-      "publishedAt": "2025-06-17T22:00:00.000Z",
-      "slug": "conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne",
-      "status": "published",
-      "title": "Conférence sur les effets des microplastiques dans les lacs de montagne "
     },
     {
       "__outstatic": {
@@ -815,6 +793,32 @@
       "slug": "formation-qualite-de-l-air-lichens",
       "status": "published",
       "title": "Formation : Qualité de l'air & Lichens"
+    },
+    {
+      "__outstatic": {
+        "commit": "3a321d03046cbfa76ecb599b1c33e13b0da3aba3",
+        "hash": "3987811065",
+        "path": "outstatic/content/evenements/conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne.mdx"
+      },
+      "adresse": "150 avenue de Genève, 74170 Saint-Gervais-les-Bains",
+      "author": {
+        "name": "Mathieu Dutour",
+        "picture": "https://avatars.githubusercontent.com/u/3254314?v=4"
+      },
+      "categories": [
+        {
+          "label": "Eau",
+          "value": "eau"
+        }
+      ],
+      "collection": "evenements",
+      "description": "La chercheuse Julia Dusaucy présente ses travaux sur la contamination des lacs alpins par les microplastiques et leurs effets sur l’environnement.",
+      "image": "/images/lac-d-anterne-QwND.jpg",
+      "lieu": "Plan B",
+      "publishedAt": "2025-06-17T22:00:00.000Z",
+      "slug": "conference-sur-les-effets-des-microplastiques-dans-les-lacs-de-montagne",
+      "status": "published",
+      "title": "Conférence : Effets des microplastiques dans les lacs de montagne "
     }
   ]
 }
