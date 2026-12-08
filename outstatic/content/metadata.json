@@ -1,6 +1,6 @@
 {
-  "commit": "e7a324e2dc92a2ba3f6c59a421bc591d5f18ee4d",
-  "generated": "2026-12-08T14:55:40.528Z",
+  "commit": "5986315446ec2fd0ee39871c277cf1ce0e6d125b",
+  "generated": "2026-12-08T15:20:04.737Z",
   "metadata": [
     {
       "__outstatic": {
@@ -796,8 +796,8 @@
     },
     {
       "__outstatic": {
-        "commit": "e7a324e2dc92a2ba3f6c59a421bc591d5f18ee4d",
-        "hash": "2366479125",
+        "commit": "5986315446ec2fd0ee39871c277cf1ce0e6d125b",
+        "hash": "532372990",
         "path": "outstatic/content/evenements/lichens.mdx"
       },
       "adresse": "9 Route de Doran, 74700 Sallanches ",
@@ -813,7 +813,7 @@
       ],
       "collection": "evenements",
       "description": "Une formation pour reconnaître les lichens et participer à un projet de sciences participatives sur la qualité de l'air.",
-      "image": "/images/formation-lichens---site-internet-YzMD.png",
+      "image": "/images/formation-lichens---site-internet-E2Mz.png",
       "lieu": "Centre de la Nature Montagnarde",
       "publishedAt": "2026-12-08T13:10:50.876Z",
       "slug": "lichens",
