@@ -1,6 +1,6 @@
 {
-  "commit": "0417d20ebd8b5c77ccd81c34a33c13b4fd0fef9d",
-  "generated": "2026-12-08T13:40:46.078Z",
+  "commit": "fd6623e85f3b2c3eb38c63f0a30dd75720d6f454",
+  "generated": "2026-12-08T15:19:39.580Z",
   "media": [
     {
       "__outstatic": {
@@ -271,18 +271,6 @@
       "alt": "",
       "filename": "epidemiologie-Y3Mz.png",
       "publishedAt": "2025-03-28T15:08:17.472Z",
-      "type": "image"
-    },
-    {
-      "__outstatic": {
-        "commit": "d9f3471914056a98a856e9e9bece6b20869ddd70",
-        "hash": "3810478285",
-        "path": "public/images/formation-lichens---site-internet-YzMD.png"
-      },
-      "alt": "",
-      "filename": "formation-lichens---site-internet-YzMD.png",
-      "publishedAt": "2026-12-08T13:36:49.928Z",
-      "source": "images",
       "type": "image"
     },
     {
