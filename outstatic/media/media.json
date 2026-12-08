@@ -1,6 +1,6 @@
 {
-  "commit": "d9f3471914056a98a856e9e9bece6b20869ddd70",
-  "generated": "2026-12-08T13:36:49.928Z",
+  "commit": "0417d20ebd8b5c77ccd81c34a33c13b4fd0fef9d",
+  "generated": "2026-12-08T13:40:46.078Z",
   "media": [
     {
       "__outstatic": {
@@ -362,6 +362,18 @@
       "alt": "",
       "filename": "la-science-1-gxMD.png",
       "publishedAt": "2026-04-27T12:10:57.658Z",
+      "type": "image"
+    },
+    {
+      "__outstatic": {
+        "commit": "0417d20ebd8b5c77ccd81c34a33c13b4fd0fef9d",
+        "hash": "1961017488",
+        "path": "public/images/lac-d-anterne-QwND.jpg"
+      },
+      "alt": "",
+      "filename": "lac-d-anterne-QwND.jpg",
+      "publishedAt": "2026-12-08T13:40:46.078Z",
+      "source": "images",
       "type": "image"
     },
     {
