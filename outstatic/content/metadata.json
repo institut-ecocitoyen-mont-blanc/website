@@ -1,6 +1,6 @@
 {
-  "commit": "50676be400c54af29380b23756f2fde906738fa0",
-  "generated": "2026-12-08T13:46:42.943Z",
+  "commit": "5715fc82bb871637d4449a36f6eeab569315d64f",
+  "generated": "2026-12-08T13:46:50.636Z",
   "metadata": [
     {
       "__outstatic": {
@@ -788,8 +788,8 @@
     },
     {
       "__outstatic": {
-        "commit": "50676be400c54af29380b23756f2fde906738fa0",
-        "hash": "3451917869",
+        "commit": "5715fc82bb871637d4449a36f6eeab569315d64f",
+        "hash": "4151719884",
         "path": "outstatic/content/projets/lichens.mdx"
       },
       "author": {
@@ -815,9 +815,9 @@
         }
       ],
       "image": "/images/lichens-YyMD.jpg",
-      "publishedAt": "2026-12-02T09:00:00.000Z",
+      "publishedAt": "2026-12-07T23:00:00.000Z",
       "slug": "lichens",
-      "status": "draft",
+      "status": "published",
       "title": "Biosurveillance des lichens : observer la qualité de l’air"
     }
   ]
