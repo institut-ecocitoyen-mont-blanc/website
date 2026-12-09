@@ -1,6 +1,6 @@
 {
-  "commit": "dcd23ccaa0833a9a8913e324fdeaa5fc07277a78",
-  "generated": "2026-12-09T08:11:46.448Z",
+  "commit": "e29f6e37c8329a1c25e17ba5aaef3333ee7780ae",
+  "generated": "2026-12-09T08:14:10.239Z",
   "metadata": [
     {
       "__outstatic": {
@@ -484,24 +484,6 @@
     },
     {
       "__outstatic": {
-        "commit": "3c6e4e9177faee5793ec238cec4aea4e71406bbd",
-        "hash": "2839433439",
-        "path": "outstatic/content/partenaires/patagonia.mdx"
-      },
-      "author": {
-        "name": "Mathieu Dutour",
-        "picture": "https://avatars.githubusercontent.com/u/3254314?v=4"
-      },
-      "collection": "partenaires",
-      "image": "/images/patagonia_-unternehmen-_logo-M5MT.svg",
-      "lien": "https://www.patagonia.com/",
-      "publishedAt": "2025-04-01T07:33:55.823Z",
-      "slug": "patagonia",
-      "status": "draft",
-      "title": "Patagonia"
-    },
-    {
-      "__outstatic": {
         "commit": "03224cc6826e2806e320ab2388368a0bf5508de4",
         "hash": "3584571915",
         "path": "outstatic/content/partenaires/crea-mont-blanc.mdx"
@@ -793,6 +775,24 @@
       "slug": "plan-de-protection-de-l-atmosphere-de-l-arve-ppa",
       "status": "published",
       "title": "Plan de Protection de l'Atmosphère de l'Arve (PPA)"
+    },
+    {
+      "__outstatic": {
+        "commit": "e29f6e37c8329a1c25e17ba5aaef3333ee7780ae",
+        "hash": "901142240",
+        "path": "outstatic/content/partenaires/patagonia.mdx"
+      },
+      "author": {
+        "name": "Mathieu Dutour",
+        "picture": "https://avatars.githubusercontent.com/u/3254314?v=4"
+      },
+      "collection": "partenaires",
+      "image": "/images/patagonia_-unternehmen-_logo-M5MT.svg",
+      "lien": "https://www.patagonia.com/",
+      "publishedAt": "2025-04-01T07:33:55.823Z",
+      "slug": "patagonia",
+      "status": "published",
+      "title": "Patagonia"
     }
   ]
 }
