@@ -1,6 +1,6 @@
 {
-  "commit": "0d77b2698da2557dc05abaa6b9ac14ae647ca4de",
-  "generated": "2026-12-08T15:33:30.930Z",
+  "commit": "a089839ad24a0ad50021b05b8a4239420169d40b",
+  "generated": "2026-12-09T08:10:48.084Z",
   "metadata": [
     {
       "__outstatic": {
@@ -538,24 +538,6 @@
     },
     {
       "__outstatic": {
-        "commit": "0613b0c9d14985887bd7597e153686bc02cf26d4",
-        "hash": "3000600162",
-        "path": "outstatic/content/partenaires/plan-de-protection-de-l-atmosphere-de-l-arve-ppa.mdx"
-      },
-      "author": {
-        "name": "Sarahd",
-        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
-      },
-      "collection": "partenaires",
-      "image": "/images/logo-ppa-2022-vfinale-k5MD.png",
-      "lien": "https://www.ppa-arve.fr/",
-      "publishedAt": "2026-11-25T09:59:50.564Z",
-      "slug": "plan-de-protection-de-l-atmosphere-de-l-arve-ppa",
-      "status": "draft",
-      "title": "Plan de Protection de l'Atmosphère de l'Arve (PPA)"
-    },
-    {
-      "__outstatic": {
         "commit": "20abb1296c9c89b10236664c8ca4767f8fe62dd9",
         "hash": "1930258787",
         "path": "outstatic/content/projets/livre-blanc-etudes-documents.mdx"
@@ -793,6 +775,24 @@
       "slug": "lichens",
       "status": "published",
       "title": "Conférence : Surveillance de la qualité de l'air par les lichens"
+    },
+    {
+      "__outstatic": {
+        "commit": "a089839ad24a0ad50021b05b8a4239420169d40b",
+        "hash": "2888757856",
+        "path": "outstatic/content/partenaires/plan-de-protection-de-l-atmosphere-de-l-arve-ppa.mdx"
+      },
+      "author": {
+        "name": "Sarahd",
+        "picture": "https://avatars.githubusercontent.com/u/310082419?v=4"
+      },
+      "collection": "partenaires",
+      "image": "/images/logo-ppa-2022-vfinale-k5MD.png",
+      "lien": "https://www.ppa-arve.fr/",
+      "publishedAt": "2026-11-25T09:59:50.564Z",
+      "slug": "plan-de-protection-de-l-atmosphere-de-l-arve-ppa",
+      "status": "published",
+      "title": "Plan de Protection de l'Atmosphère de l'Arve (PPA)"
     }
   ]
 }
