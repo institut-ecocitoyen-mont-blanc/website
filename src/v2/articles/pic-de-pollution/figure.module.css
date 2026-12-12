@@ -1,0 +1,248 @@
+/*
+  Figure of the pollution-peak article: seven daily PM10 means, drawn as bars on
+  a scale from 0 to 120 µg/m³. Colours come from the site tokens. The site has
+  no orange or red for a vigilance, so the figure sets those two itself.
+*/
+
+/* ── The week ── */
+.chart {
+  --track: 168px;
+  display: grid;
+  grid-template-columns: 22px repeat(7, minmax(0, 1fr));
+  column-gap: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.axis,
+.track {
+  position: relative;
+  width: 100%;
+  height: var(--track);
+  margin-top: 26px;
+}
+.axis span {
+  position: absolute;
+  right: 3px;
+  bottom: calc(var(--v) / 120 * 100%);
+  transform: translateY(50%);
+  font: 700 11px/1 var(--caps);
+  color: var(--ink2);
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding-bottom: 7px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.col[data-on] {
+  background: var(--tp);
+}
+
+/* The two thresholds, 50 and 80. Each column draws its own stretch of line. */
+.track::before,
+.track::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -2px;
+  right: -2px;
+  border-top: 2px dashed var(--ink2);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.track::before {
+  bottom: calc(50 / 120 * 100%);
+}
+.track::after {
+  bottom: calc(80 / 120 * 100%);
+}
+
+.bar {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: calc(var(--v) / 120 * 100%);
+  border-radius: 5px 5px 0 0;
+  background: var(--ink2);
+  opacity: 0.38;
+}
+.col[data-on] .bar {
+  background: var(--td);
+  opacity: 1;
+}
+/* The value sits on a patch of the column's background, so a threshold line
+   never strikes through the number. */
+.val {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--v) / 120 * 100% + 9px);
+  transform: translateX(-50%);
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: #fff;
+  font: 700 12px/1 var(--caps);
+  color: var(--ink2);
+}
+.col[data-on] .val {
+  background: var(--tp);
+  color: var(--ink);
+}
+
+/* With a mouse, the top of each bar can be dragged. A finger taps the column
+   and uses the slider below, so the page keeps scrolling. */
+.grip {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .grip {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    left: 8%;
+    right: 8%;
+    bottom: calc(var(--v) / 120 * 100% - 9px);
+    height: 18px;
+    cursor: ns-resize;
+  }
+  .grip::before {
+    content: "";
+    position: absolute;
+    left: 24%;
+    right: 24%;
+    top: 7px;
+    height: 4px;
+    border-radius: 2px;
+    background: #fff;
+    box-shadow: 0 0 0 1.5px var(--ink2);
+  }
+}
+
+/* The vigilance of a day: a colour and its initial, so colour is not the only cue. */
+.dot {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font: 700 11px/1 var(--caps);
+  font-style: normal;
+}
+.dot[data-ink] {
+  color: var(--ink);
+}
+.dot[data-kept] {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff 0 3px,
+    rgba(16, 38, 59, 0.26) 3px 6px
+  );
+  box-shadow: inset 0 0 0 2px var(--ink2);
+  color: var(--ink);
+}
+.day {
+  min-height: 2.5em;
+  font: 600 11px/1.25 var(--caps);
+  color: var(--ink2);
+  text-align: center;
+}
+.col[data-on] .day {
+  color: var(--ink);
+}
+
+.key i[data-kept] {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff 0 2px,
+    rgba(16, 38, 59, 0.5) 2px 4px
+  );
+  box-shadow: inset 0 0 0 1px var(--ink2);
+}
+
+/* ── One slider per day; only the selected day's slider is shown ── */
+.slider {
+  position: relative;
+}
+.sr {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+}
+
+/* The kit's preset font, restated: the article's button reset outweighs it.
+   Long labels wrap on a phone. */
+div.choices > button {
+  max-width: 100%;
+  font: 700 13px/1.25 var(--caps);
+  text-align: left;
+}
+.note {
+  margin: 6px 0 0;
+  font-size: 0.8em;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+/* ── What the selected day means ── */
+.readout {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.95em;
+  line-height: 1.5;
+  min-height: 6.4em;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 760 1.5em/1.15 var(--serif);
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.01em;
+}
+.sub {
+  display: block;
+  margin: 4px 0 8px;
+  font: 700 0.84em/1.3 var(--caps);
+  color: var(--ink2);
+}
+.why {
+  display: block;
+}
+.advice {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--tp);
+  font-size: 0.92em;
+  line-height: 1.5;
+  min-height: 6em;
+}
+
+@media (max-width: 520px) {
+  .chart {
+    --track: 150px;
+    column-gap: 3px;
+  }
+  .head {
+    font-size: 1.3em;
+  }
+  .advice {
+    min-height: 10em;
+  }
+}
+/* Nothing moves by itself: bars follow the pointer or the slider, with no transition. */

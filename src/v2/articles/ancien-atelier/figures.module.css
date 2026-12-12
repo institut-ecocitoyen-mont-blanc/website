@@ -1,0 +1,162 @@
+/* Figure of the old-workshop article. Colours come from the site tokens. */
+
+/* The plot seen from above, 30 m by 20 m, and the cells laid over it. */
+.plot {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.yard {
+  fill: var(--tp);
+}
+.garden {
+  fill: var(--mintp);
+}
+.workshop {
+  fill: rgba(16, 38, 59, 0.14);
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+}
+.edge {
+  fill: none;
+  stroke: var(--tl);
+  stroke-width: 2;
+}
+.place {
+  fill: var(--ink2);
+  font: 700 12px var(--caps);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+.scale {
+  fill: none;
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+}
+.scaletxt {
+  fill: var(--ink2);
+  font: 600 10px var(--caps);
+  text-anchor: middle;
+}
+.lattice {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  opacity: 0.14;
+}
+.mesh {
+  fill: none;
+  stroke: var(--td);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  opacity: 0.55;
+}
+
+/* What the archive plan adds: the buried tank and the pit. */
+.archive rect {
+  fill: color-mix(in srgb, var(--td) 18%, transparent);
+  stroke: var(--td);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 3;
+}
+.archive text {
+  fill: var(--td);
+  font: italic 600 11px var(--serif);
+}
+
+/* The leak, and the samples. */
+.stain {
+  fill: var(--coral);
+  fill-opacity: 0.34;
+  stroke: var(--coral);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  animation: appear 0.35s ease-out;
+}
+.sample {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.hit {
+  fill: var(--coral);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.miss {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* One button per 2 m cell: the same target for a finger, a mouse and a keyboard. */
+.cells {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+.cell {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.cells .cell:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  background: rgba(240, 194, 75, 0.6);
+}
+
+/* The class is doubled to outweigh the article's reset of button fonts. */
+.go.go {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 0.9em 1.2em;
+  border-radius: 0.8em;
+  background: var(--td);
+  color: #fff;
+  font: 700 14px/1 var(--caps);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.go.go[aria-disabled="true"] {
+  background: var(--line);
+  color: var(--ink2);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    background: rgba(16, 38, 59, 0.12);
+  }
+  .go.go:not([aria-disabled="true"]):hover {
+    transform: translateY(-1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stain {
+    animation: none;
+  }
+  .go.go {
+    transition: none;
+  }
+}

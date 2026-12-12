@@ -1,0 +1,76 @@
+/* Figure of the wood-heating article. Colours come from the site tokens. */
+
+/* A frame of dots: each one is 10 g of particles. */
+.grid {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+}
+.cell {
+  fill: var(--line);
+  opacity: 0.6;
+  transition:
+    fill 0.2s,
+    opacity 0.2s;
+}
+.on {
+  fill: #6b472b;
+  opacity: 0.9;
+}
+.upto {
+  fill: #fff;
+  stroke: var(--coral);
+  stroke-width: 1.3;
+  opacity: 1;
+}
+.swatch {
+  background: #6b472b;
+}
+.ring {
+  box-shadow: inset 0 0 0 2px var(--coral);
+}
+
+/* The appliance picked, above its slider. */
+.name {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.name small {
+  font-weight: 400;
+  font-size: 0.86em;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* What the dots add up to. */
+.readout {
+  min-height: 7.5em;
+}
+.calc {
+  display: block;
+  margin-top: 0.45em;
+  font-size: 0.84em;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.habit {
+  display: block;
+  margin-top: 0.7em;
+  padding-left: 12px;
+  border-left: 5px solid var(--coral);
+}
+
+/* The kit's bar chart keeps a gutter for reference lines. This one has none. */
+.days > div {
+  --gutter: 0px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}

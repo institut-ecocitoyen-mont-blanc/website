@@ -1,0 +1,36 @@
+/* Figures of the fine-particles article. Colours come from the site tokens. */
+.grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.grid svg { width: 100%; height: auto; max-width: 300px; justify-self: center; }
+.hair { fill: rgba(16, 38, 59, .16); }
+.dot { fill: var(--td); }
+.ring { fill: none; stroke: var(--td); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.svgtxt { fill: var(--ink2); font-size: 12px; }
+
+/* How deep the particle goes: a route with four stops. */
+.route { list-style: none; margin: 0; padding: 0; position: relative; }
+.route::before { content: ""; position: absolute; left: 8px; top: 14px; bottom: 14px; width: 2px; background: var(--line); }
+.route li { position: relative; padding: 5px 0 5px 30px; color: var(--ink2); line-height: 1.25; transition: color .2s; }
+.route li::before { content: ""; position: absolute; left: 1px; top: 9px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); background: #fff; transition: .2s; }
+.route b { display: block; font-size: .92em; }
+.route span { font-size: .76em; }
+.route .on { color: var(--ink); }
+.route .on::before { background: var(--td); border-color: var(--td); }
+.route .stop b::after { content: " ← s’arrête ici"; color: var(--td); font-size: .8em; }
+.route .last b::after { content: " ← peut aller jusque-là"; }
+
+/* The valley in cross-section. */
+.valley { display: block; width: 100%; height: auto; border-radius: 12px; }
+.slope, .ground { fill: rgba(16, 38, 59, .18); }
+.coldair { fill: var(--skyd); }
+.warmair { fill: var(--coral); }
+.lid { stroke: var(--coral); stroke-width: 3; stroke-dasharray: 9 6; stroke-linecap: round; }
+.lidtxt { fill: #a8412d; font: 700 21px var(--caps); text-anchor: middle; }
+.house { fill: var(--ink2); }
+.pt { fill: #6b472b; opacity: .85; }
+
+@media (max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route li, .route li::before { transition: none; }
+}

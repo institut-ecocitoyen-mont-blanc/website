@@ -1,0 +1,465 @@
+/*
+  Figures of the « Rivière, lac, robinet » article. Colours come from the site
+  tokens. Selectors are nested under their block so they outweigh the prose
+  rules of the article (.body p, .body h3, .body button).
+*/
+
+/* ── The three controls, side by side ── */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 1.5em 0 0;
+}
+.control {
+  border-radius: 18px;
+  padding: 16px 16px 15px;
+  background: var(--tp);
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+.controls .control h3 {
+  font: 760 1.22em/1.2 var(--serif);
+  font-variation-settings: "SOFT" 100;
+  margin: 0 0 11px;
+}
+.control dl {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+}
+.control dt {
+  font: 700 11px/1.2 var(--caps);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--td);
+  margin-bottom: 2px;
+}
+.control dd {
+  margin: 0;
+}
+
+/* ── Six bathing samples against two marks ── */
+.samples {
+  margin: 14px 0 4px;
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+.samples .row {
+  display: grid;
+  grid-template-columns: 5.2em minmax(0, 1fr) 2.9em;
+  gap: 10px;
+  align-items: center;
+}
+.samples .row > b {
+  text-align: right;
+  font: 700 0.95em/1 var(--caps);
+  white-space: nowrap;
+}
+.samples .scale,
+.samples .track {
+  position: relative;
+  display: block;
+}
+.samples .scale {
+  height: 1.5em;
+}
+.samples .scale b {
+  position: absolute;
+  bottom: 3px;
+  left: calc(var(--v) / var(--max) * 100%);
+  transform: translateX(-50%);
+  font: 700 0.92em/1 var(--caps);
+  color: #a8412d;
+}
+.samples .track {
+  height: 30px;
+}
+.samples .track i {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  height: 14px;
+  width: calc(var(--v) / var(--max) * 100%);
+  min-width: 3px;
+  border-radius: 0 5px 5px 0;
+  background: var(--t);
+}
+.samples .row[data-grade="moyen"] .track i {
+  background: var(--sun);
+}
+.samples .mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--v) / var(--max) * 100%);
+  border-left: 2px dashed var(--coral);
+}
+
+/* ── Six river stations, two verdicts each ── */
+.states {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 14px 0 4px;
+  font-size: 0.84em;
+  line-height: 1.3;
+}
+.states th:nth-child(1) {
+  width: 38%;
+}
+.states th:nth-child(2) {
+  width: 33%;
+}
+.states th,
+.states td {
+  padding: 9px 10px 9px 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 2px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.states th:last-child,
+.states td:last-child {
+  padding-right: 0;
+}
+.states thead th {
+  border-top: 0;
+  font: 700 10.5px/1.25 var(--caps);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.states tfoot td {
+  font-size: 0.92em;
+  color: var(--ink2);
+}
+.states tbody th {
+  font-weight: 700;
+}
+.states small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.88em;
+  font-weight: 400;
+  color: var(--ink2);
+}
+.states tbody td span {
+  display: inline-block;
+  padding: 0.18em 0.6em;
+  border-radius: 0.7em;
+  font-weight: 600;
+  background: var(--mintp);
+  box-shadow: inset 0 0 0 1.5px var(--greend);
+}
+.states tbody td[data-level="moyen"] span {
+  background: var(--sunp);
+  box-shadow: inset 0 0 0 1.5px var(--sun);
+}
+.states tbody td[data-level="non"] span {
+  background: var(--coralp);
+  box-shadow: inset 0 0 0 1.5px var(--coral);
+}
+
+/* ── Forty-two networks in one bar ── */
+.networks {
+  margin: 1.4em 0 0;
+}
+.networks .stack {
+  display: flex;
+  gap: 3px;
+  height: 26px;
+}
+.networks .stack i {
+  display: block;
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 5px;
+}
+.networks [data-k="ok"] {
+  background: var(--t);
+}
+.networks [data-k="ref"] {
+  background: var(--sun);
+}
+.networks [data-k="lim"] {
+  background: var(--coral);
+}
+.networks ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  font-size: 0.86em;
+  line-height: 1.35;
+}
+.networks li {
+  display: grid;
+  grid-template-columns: 12px 1.7em minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.networks li i {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.networks li b {
+  text-align: right;
+  font: 700 1.02em/1 var(--caps);
+}
+
+/* ── The sorting game: one card at a time ── */
+.item {
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--tp);
+}
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+.sort .top p {
+  margin: 0;
+}
+.sort .score {
+  font-size: 0.84em;
+  color: var(--ink2);
+}
+.sort .score b {
+  font: 760 1.5em/1 var(--serif);
+  font-variation-settings: "SOFT" 100;
+  color: var(--ink);
+}
+.dots {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+  margin: 10px 0 16px;
+  padding: 0;
+}
+.dots li {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #fff;
+}
+.dots li[data-s="now"] {
+  background: var(--td);
+}
+.dots li[data-s="ok"] {
+  background: var(--greend);
+}
+.dots li[data-s="ko"] {
+  background: var(--coral);
+}
+.sort .name {
+  margin: 0;
+  font: 760 1.55em/1.15 var(--serif);
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.01em;
+}
+.sort .what {
+  margin: 5px 0 0;
+  font-size: 0.9em;
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.sort .ask {
+  margin: 16px 0 9px;
+  font-size: 0.92em;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.toggles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.sort .toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--line);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s,
+    box-shadow 0.12s;
+}
+.sort .toggle:hover {
+  box-shadow: inset 0 0 0 2px var(--td);
+}
+.sort .toggle b,
+.sort .toggle small {
+  display: block;
+}
+.sort .toggle b {
+  font: 700 14px/1.15 var(--caps);
+}
+.sort .toggle small {
+  margin-top: 3px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--ink2);
+}
+/* The box on the right says, without colour alone, whether the toggle is on. */
+.sort .toggle i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 2px var(--line);
+  font: 700 15px/1 var(--caps);
+  font-style: normal;
+}
+.sort .toggle[aria-pressed="true"] {
+  background: var(--td);
+  color: #fff;
+  box-shadow: none;
+}
+.sort .toggle[aria-pressed="true"] small {
+  color: #fff;
+}
+.sort .toggle[aria-pressed="true"] i {
+  background: #fff;
+  color: var(--td);
+  box-shadow: none;
+}
+.sort .toggle[aria-pressed="true"] i::before {
+  content: "✓";
+}
+.sort .toggle[aria-disabled="true"] {
+  cursor: default;
+}
+.sort .toggle[aria-disabled="true"]:not([aria-pressed="true"]) {
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.sort .verdict {
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+.results {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.results li {
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88em;
+  line-height: 1.42;
+  background: var(--mintp);
+  box-shadow: inset 0 0 0 2px var(--greend);
+}
+.results li[data-ok="false"] {
+  background: var(--coralp);
+  box-shadow: inset 0 0 0 2px var(--coral);
+}
+.results .head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 3px;
+}
+.results .head b {
+  font: 700 13px/1.25 var(--caps);
+}
+.results .head small,
+.recap small {
+  font: 700 11px/1.2 var(--caps);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--greend);
+}
+.results li[data-ok="false"] .head small,
+.recap li[data-ok="false"] small {
+  color: #a8412d;
+}
+.sort .local {
+  margin: 12px 0 0;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+.sort .go {
+  display: block;
+  margin-top: 16px;
+  padding: 0.95em 1.3em;
+  border-radius: 0.8em;
+  background: var(--td);
+  color: #fff;
+  font: 700 14px/1 var(--caps);
+  cursor: pointer;
+}
+.sort .lesson {
+  margin: 8px 0 0;
+  font-size: 0.92em;
+  line-height: 1.45;
+}
+.recap {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 0.86em;
+  line-height: 1.3;
+}
+.recap li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: baseline;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+.recap b {
+  font-weight: 700;
+}
+.recap span {
+  grid-column: 1;
+  color: var(--ink2);
+}
+.recap small {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+@media (max-width: 700px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .toggles {
+    grid-template-columns: 1fr;
+  }
+  .sort .toggle {
+    min-height: 52px;
+  }
+  .sort .go {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sort .toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,156 @@
+/* Figures of the air-and-health article. Colours come from the site tokens. */
+
+/* Quantities side by side: a label, its written value, a bar underneath. */
+.vbars {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 4px;
+}
+.vbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+.vbar b {
+  font: 700 0.9em/1.25 var(--caps);
+  white-space: nowrap;
+}
+.vbar i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 18px;
+  width: var(--w);
+  min-width: 3px;
+  border-radius: 5px;
+  background: var(--t);
+  opacity: 0.45;
+}
+.strong i {
+  opacity: 1;
+}
+
+/* The scenario buttons: a long label may wrap on a narrow screen. */
+.choices button {
+  line-height: 1.2;
+  text-align: left;
+}
+
+/* One result at two scales: the valley on the left, 10 000 adults on the right. */
+.scales {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 3px dotted var(--tl);
+}
+.scale {
+  min-width: 0;
+}
+.scales .head {
+  margin: 0 0 0.3em;
+}
+.scales .scope {
+  margin: 0 0 0.8em;
+  font-size: 0.8em;
+  line-height: 1.35;
+  color: var(--ink2);
+}
+.scales .num {
+  margin: 0;
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+.scales .note {
+  margin: 0.6em 0 0;
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+.scales .calc {
+  font-variant-numeric: tabular-nums;
+}
+.scales .months {
+  margin: 0.9em 0 0;
+  padding-top: 0.8em;
+  border-top: 3px dotted var(--tl);
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+
+/* The interval around the estimate, on an axis that never moves. */
+.span {
+  position: relative;
+  height: 12px;
+  margin: 16px 0 4px;
+  border-radius: 6px;
+  background: var(--tp);
+}
+.span i {
+  position: absolute;
+  transition:
+    left 0.25s,
+    width 0.25s;
+}
+.band {
+  top: 0;
+  bottom: 0;
+  left: var(--lo);
+  width: calc(var(--hi) - var(--lo));
+  border-radius: 6px;
+  background: var(--t);
+  opacity: 0.55;
+}
+.mid {
+  top: -4px;
+  bottom: -4px;
+  left: var(--mid);
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--td);
+}
+
+/* 10 000 adults: a tiled background, and real points for the deaths only. */
+.crowd {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 420px;
+  margin: 14px auto 0;
+}
+.adult {
+  fill: var(--ink2);
+  opacity: 0.32;
+}
+.spot {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 0;
+  transition: fill 0.2s;
+}
+.avoided {
+  fill: var(--t);
+  stroke-width: 4;
+}
+.maybe {
+  fill: #fff;
+  stroke: var(--td);
+  stroke-width: 4;
+}
+
+@media (max-width: 640px) {
+  .scales {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .span i,
+  .spot {
+    transition: none;
+  }
+}

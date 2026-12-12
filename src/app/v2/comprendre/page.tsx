@@ -12,7 +12,21 @@ import {
 import { PageHero, tilt } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
-import { SITE, type Theme } from "@/v2/nav";
+import {
+  ARTICLES,
+  articlesOfDoor,
+  getArticle,
+  isReadable,
+  PATHS,
+} from "@/v2/articles/registry";
+import {
+  articleHref,
+  DOORS,
+  getDoor,
+  type Article,
+  type DoorId,
+} from "@/v2/articles/types";
+import { SITE } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Comprendre",
@@ -20,101 +34,46 @@ export const metadata: Metadata = {
     "Les pollutions de l’air, de l’eau et des sols expliquées simplement, avec ce que l’on sait de leurs effets sur la santé au Pays du Mont-Blanc.",
 };
 
-// The eight articles that open the section. None is published yet: they are
-// listed without links until their pages exist.
-const ARTICLES = {
-  particules: fr("Les particules fines, c’est quoi au juste ?"),
-  chauffage: fr("Le chauffage au bois : pourquoi pollue-t-il autant ici ?"),
-  eaux: fr("Rivière, lac, robinet : parle-t-on de la même eau ?"),
-  pfas: fr("Les PFAS, c’est quoi, et y en a-t-il dans notre eau ?"),
-  atelier: fr("Un ancien atelier près de chez moi : le sol est-il pollué ?"),
-  risques: fr("Pollution de l’air : que risque-t-on vraiment ?"),
-  pic: fr("Pic de pollution : que faire, et pour qui ?"),
-  seuils: fr("Limite, valeur cible, repère de l’OMS : qui fixe les seuils ?"),
-} as const;
+const DOOR_ICONS: Record<DoorId, LucideIcon> = {
+  air: Wind,
+  eau: Droplet,
+  sols: Layers,
+  sante: Activity,
+  mesure: ChartLine,
+};
 
-const DOORS: {
-  id: string;
-  title: string;
-  theme: Theme;
-  icon: LucideIcon;
-  articles: string[];
-}[] = [
-  {
-    id: "air",
-    title: "Air",
-    theme: "air",
-    icon: Wind,
-    articles: [ARTICLES.particules, ARTICLES.chauffage],
-  },
-  {
-    id: "eau",
-    title: "Eau",
-    theme: "eau",
-    icon: Droplet,
-    articles: [ARTICLES.eaux, ARTICLES.pfas],
-  },
-  {
-    id: "sols",
-    title: "Sols",
-    theme: "sols",
-    icon: Layers,
-    articles: [ARTICLES.atelier],
-  },
-  {
-    id: "sante",
-    title: "Santé",
-    theme: "sante",
-    icon: Activity,
-    articles: [ARTICLES.risques, ARTICLES.pic],
-  },
-  {
-    id: "lire-une-mesure",
-    title: "Lire une mesure",
-    theme: "mesure",
-    icon: ChartLine,
-    articles: [ARTICLES.seuils],
-  },
-];
+const plural = (count: number, word: string) =>
+  `${count} ${word}${count > 1 ? "s" : ""}`;
 
-const PATHS: {
-  title: string;
-  theme: Theme;
-  description: string;
-  steps: string[];
-}[] = [
-  {
-    title: "Je débute",
-    theme: "air",
-    description: "Trois articles pour poser les bases.",
-    steps: [ARTICLES.particules, ARTICLES.risques, ARTICLES.seuils],
-  },
-  {
-    title: "L’hiver dans la vallée",
-    theme: "sante",
-    description: fr(
-      "Chauffage au bois, pics de pollution : la saison des particules.",
-    ),
-    steps: [ARTICLES.chauffage, ARTICLES.pic, ARTICLES.particules],
-  },
-  {
-    title: "Mon eau",
-    theme: "eau",
-    description: "De la rivière au robinet.",
-    steps: [ARTICLES.eaux, ARTICLES.pfas, ARTICLES.seuils],
-  },
-];
+/** « 2 articles », « 1 article, 1 à venir » or « 2 articles à venir ». */
+function doorCount(articles: Article[]) {
+  const readable = articles.filter(isReadable).length;
+  const pending = articles.length - readable;
+  if (readable === 0) return `${plural(pending, "article")} à venir`;
+  return pending === 0
+    ? plural(readable, "article")
+    : `${plural(readable, "article")}, ${pending} à venir`;
+}
 
 const PATH_TILTS = [-2.4, 1.6, -1.4];
 
 export default function V2Comprendre() {
+  const readable = ARTICLES.filter(isReadable).length;
+  const pending = ARTICLES.length - readable;
+  const intro =
+    readable === 0
+      ? `${plural(pending, "article")} ouvriront la rubrique. Ils sont en cours d’écriture.`
+      : pending === 0
+        ? `${plural(readable, "article")} pour commencer. Chacun se termine par un quiz.`
+        : `${plural(readable, "article")} à lire, ${pending} en cours d’écriture.`;
+
   return (
     <main className={cx("type")}>
       <PageHero
         theme="air"
         title="Comprendre"
         subtitle="Les pollutions, expliquées simplement"
-        lead="Chaque article répondra à une question d’habitant, avec des schémas à manipuler et un quiz à la fin pour vérifier ce qu’on a retenu."
+        lead="Chaque article répond à une question d’habitant, avec des schémas à manipuler et un quiz à la fin pour vérifier ce qu’on a retenu."
       />
 
       <section id="parcours" className={cx("pg pg--tint anchor")} data-t="air">
@@ -127,18 +86,34 @@ export default function V2Comprendre() {
           </div>
           <div className={cx("paths3")}>
             {PATHS.map((path, index) => (
-              <div key={path.title} className={cx("path")} data-t={path.theme}>
+              <div
+                key={path.title}
+                className={cx("path")}
+                data-t={getDoor(path.door).theme}
+              >
                 <h3
                   className={cx("lab lab--serif")}
                   style={tilt(PATH_TILTS[index])}
                 >
                   {path.title}
                 </h3>
-                <p>{path.description}</p>
+                <p>{fr(path.description)}</p>
                 <ol>
-                  {path.steps.map((step) => (
-                    <li key={step}>{step}</li>
-                  ))}
+                  {path.steps.map((slug) => {
+                    const article = getArticle(slug);
+                    if (!article) return null;
+                    return (
+                      <li key={slug}>
+                        {isReadable(article) ? (
+                          <Link href={articleHref(slug)}>
+                            {fr(article.meta.title)}
+                          </Link>
+                        ) : (
+                          fr(article.meta.title)
+                        )}
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             ))}
@@ -156,42 +131,59 @@ export default function V2Comprendre() {
             >
               Cinq portes
             </h2>
-            <p>
-              Huit articles ouvriront la rubrique. Ils sont en cours d’écriture.
-            </p>
+            <p>{intro}</p>
           </div>
-          {DOORS.map((door) => (
-            <div
-              key={door.id}
-              id={door.id}
-              className={cx("pdoor anchor")}
-              data-t={door.theme}
-            >
-              <div className={cx("pdoor__n")}>
-                <span className={cx("pdoor__i")}>
-                  <door.icon size={26} aria-hidden="true" />
-                </span>
-                <h3>
-                  <b>{door.title}</b>
-                  <small>
-                    {door.articles.length > 1
-                      ? `${door.articles.length} articles à venir`
-                      : "1 article à venir"}
-                  </small>
-                </h3>
+          {DOORS.map((door) => {
+            const Icon = DOOR_ICONS[door.id];
+            const articles = articlesOfDoor(door.id);
+            return (
+              <div
+                key={door.id}
+                id={door.id}
+                className={cx("pdoor anchor")}
+                data-t={door.theme}
+              >
+                <div className={cx("pdoor__n")}>
+                  <span className={cx("pdoor__i")}>
+                    <Icon size={26} aria-hidden="true" />
+                  </span>
+                  <h3>
+                    <b>{door.title}</b>
+                    <small>{doorCount(articles)}</small>
+                  </h3>
+                </div>
+                <ul>
+                  {articles.map(({ meta, ...article }) => (
+                    <li key={meta.slug}>
+                      {isReadable({ meta, ...article }) ? (
+                        <Link
+                          href={articleHref(meta.slug)}
+                          className={cx("qcard")}
+                        >
+                          <span>{fr(meta.title)}</span>
+                          <span className={cx("qcard__chips")}>
+                            <span className={cx("chip")}>
+                              {meta.minutes} min · quiz
+                            </span>
+                            {meta.status === "relecture" && (
+                              <span className={cx("chip off")}>
+                                En relecture
+                              </span>
+                            )}
+                          </span>
+                        </Link>
+                      ) : (
+                        <div className={cx("qcard")}>
+                          <span>{fr(meta.title)}</span>
+                          <span className={cx("chip")}>À venir</span>
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul>
-                {door.articles.map((article) => (
-                  <li key={article}>
-                    <div className={cx("qcard")}>
-                      <span>{article}</span>
-                      <span className={cx("chip")}>À venir</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
           <div className={cx("duo")}>
             <div className={cx("duo__card")}>
               <b>Glossaire</b>

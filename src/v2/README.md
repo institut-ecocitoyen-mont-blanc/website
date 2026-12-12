@@ -5,9 +5,14 @@ can open `/v2`. Search engines must not list it.
 
 ## What is here
 
-- `src/app/v2/` holds the routes (home, `comprendre`, `atlas`,
-  `sciences-participatives`, `soutenir`, `agenda`) and their layout, which
-  brings its own header, footer and fonts.
+- `src/app/v2/` holds the routes (home, `comprendre`, `comprendre/[slug]`,
+  `atlas`, `sciences-participatives`, `soutenir`, `agenda`) and their layout,
+  which brings its own header, footer and fonts.
+- `articles/` holds the Comprendre articles: one folder per article, the kit
+  they are built with, and the registry that lists them and the reading paths.
+  [`articles/README.md`](./articles/README.md) is the writing guide. After a
+  build, `npm run report:style` measures the rhythm of each article against
+  the guide's style targets.
 - `nav.ts` defines the four tabs, the secondary navigation and every link
   target. `ROUTES` are the preview pages. `SITE` lists the pages of the current
   site the preview still leads to.
@@ -40,8 +45,10 @@ reads its `noindex`, and the bare URL can then be listed from an outside link.
 
 - L'Institut, Actualités, the news and project pages, `/carte` and the legal
   pages are the current site's: following them leaves the preview.
-- No article page exists yet. Comprendre lists the first eight titles without
-  links.
+- An article in `relecture` shows a draft banner: the Institut has not reviewed
+  it yet. One marked `a-venir` is announced on Comprendre without a link.
+- Articles are written in code, not in the CMS, because of their interactive
+  figures and quizzes.
 - Everything is computed at build time, including what the agenda counts as
   upcoming. An event stays under "À venir" until the first build after its day.
 - A poster reads its kind and title from the CMS title convention

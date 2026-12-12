@@ -9,6 +9,7 @@
     "check:images:dev": "node scripts/check-dev-images.mjs",
     "check:seo": "node scripts/check-exported-seo.mjs",
     "optimize:export": "node scripts/optimize-exported-images.mjs",
+    "report:style": "node scripts/report-article-style.mjs",
     "start": "next start",
     "lint": "eslint ."
   },
