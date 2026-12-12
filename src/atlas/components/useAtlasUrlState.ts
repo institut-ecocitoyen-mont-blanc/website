@@ -23,11 +23,13 @@ function updateUrl(update: (state: AtlasUrlState) => AtlasUrlState) {
 }
 const setLayer = (layer: AtlasUrlLayer, enabled: boolean) => updateUrl(state => withAtlasLayer(state, layer, enabled));
 const setPin = (pin: AtlasUrlPin | null) => updateUrl(state => withAtlasPin(state, pin));
+// A preset replaces the whole selection and closes the open fiche, in one history entry.
+const setLayers = (layers: readonly AtlasUrlLayer[]) => updateUrl(() => ({ layers: [...layers], pin: null }));
 
 export function useAtlasUrlState() {
   const search = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const state = useMemo(() => parseAtlasUrlState(search), [search]);
-  return { ...state, setLayer, setPin };
+  return { ...state, setLayer, setLayers, setPin };
 }
 export function useAtlasUrlLayer(layer: AtlasUrlLayer) {
   const state = useAtlasUrlState();

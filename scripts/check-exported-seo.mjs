@@ -24,12 +24,30 @@ async function collectHtmlFiles(directory) {
   return files;
 }
 
-const htmlFiles = await collectHtmlFiles(EXPORT_ROOT);
+// Pages under /v2 preview the redesign. They are reachable by address but must
+// stay out of search engines until they replace the current site.
+const PREVIEW_PATH = "/v2";
+const PREVIEW_HEADER = "X-Robots-Tag: noindex, nofollow";
+
+function isPreviewFile(file) {
+  const relative = path.relative(EXPORT_ROOT, file).split(path.sep).join("/");
+  const stem = PREVIEW_PATH.slice(1);
+  return relative === `${stem}.html` || relative.startsWith(`${stem}/`);
+}
+
+const exportedHtmlFiles = await collectHtmlFiles(EXPORT_ROOT);
+const htmlFiles = exportedHtmlFiles.filter((file) => !isPreviewFile(file));
+const previewFiles = exportedHtmlFiles.filter(isPreviewFile);
 const canonicalOwners = new Map();
 const errors = [];
 
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
+
+  // A link from an indexed page is how a crawler would discover the preview.
+  if (new RegExp(`href="${PREVIEW_PATH}["/?#]`).test(html)) {
+    errors.push(`${file}: public page links to the ${PREVIEW_PATH} preview`);
+  }
   const titles = [...html.matchAll(/<title>([^<]+)<\/title>/g)];
   const descriptions = [
     ...html.matchAll(/<meta name="description" content="([^"]*)"\/>/g),
@@ -134,6 +152,57 @@ if (!mapMain.includes('href="https://forms.gle/oUp7WnxcNppePk5PA"')) {
 }
 
 const robots = await readFile(path.join(EXPORT_ROOT, "robots.txt"), "utf8");
+
+for (const file of previewFiles) {
+  const html = await readFile(file, "utf8");
+  const head = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1] ?? "";
+  const directives =
+    head.match(/<meta name="robots" content="([^"]*)"\/>/i)?.[1] ?? "";
+
+  if (!/\bnoindex\b/.test(directives) || !/\bnofollow\b/.test(directives)) {
+    errors.push(`${file}: preview page is missing noindex, nofollow`);
+  }
+  if (/<link rel="canonical"/i.test(head)) {
+    errors.push(`${file}: preview page should not declare a canonical URL`);
+  }
+  if (/<meta (?:property="og:|name="twitter:)/i.test(head)) {
+    errors.push(`${file}: preview page should not declare a social card`);
+  }
+  if ([...head.matchAll(/<title>([^<]+)<\/title>/g)].length !== 1) {
+    errors.push(`${file}: expected one title`);
+  }
+}
+
+if (previewFiles.length > 0) {
+  const sitemap = await readFile(path.join(EXPORT_ROOT, "sitemap.xml"), "utf8");
+  if (new RegExp(`<loc>[^<]*${PREVIEW_PATH}(?:/[^<]*)?</loc>`).test(sitemap)) {
+    errors.push(`sitemap.xml: lists the ${PREVIEW_PATH} preview`);
+  }
+
+  const exportedHeaders = await readFile(
+    path.join(EXPORT_ROOT, "_headers"),
+    "utf8",
+  );
+  // The last one is the payload Next.js loads when navigating to the preview.
+  for (const pattern of [
+    PREVIEW_PATH,
+    `${PREVIEW_PATH}/*`,
+    `${PREVIEW_PATH}.txt`,
+  ]) {
+    if (!exportedHeaders.includes(`\n${pattern}\n  ${PREVIEW_HEADER}\n`)) {
+      errors.push(`_headers: missing "${PREVIEW_HEADER}" for ${pattern}`);
+    }
+  }
+
+  // A crawler that may not fetch a page never reads its noindex directive, and
+  // can still list the bare address when another site links to it.
+  if (new RegExp(`^Disallow:\\s*${PREVIEW_PATH}(?:/|$)`, "m").test(robots)) {
+    errors.push(
+      `robots.txt: ${PREVIEW_PATH} must stay crawlable for its noindex to be read`,
+    );
+  }
+}
+
 if (!robots.includes("Disallow: /outstatic/")) {
   errors.push("robots.txt: public CMS redirect is not disallowed");
 }
@@ -148,5 +217,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `Checked ${htmlFiles.length} public pages (${canonicalOwners.size} unique canonicals).`,
+  `Checked ${htmlFiles.length} public pages (${canonicalOwners.size} unique canonicals) and ${previewFiles.length} unlisted preview pages.`,
 );

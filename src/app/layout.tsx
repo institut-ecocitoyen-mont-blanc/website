@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./(front)/globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import {
   DEFAULT_DESCRIPTION,
@@ -52,13 +50,9 @@ export default function RootLayout({
     <html lang="fr">
       <body className={`${inter.className} min-h-screen flex flex-col`}>
         <JsonLd data={organizationStructuredData} />
-        <Header />
-        <div>
-          {" "}
-          {/* Add padding to account for fixed header */}
-          {children}
-        </div>
-        <Footer />
+        {/* Each section brings its own header and footer: (front) for the
+            current site, v2 for the preview of the redesign. */}
+        {children}
       </body>
     </html>
   );

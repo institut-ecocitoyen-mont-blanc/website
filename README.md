@@ -70,6 +70,10 @@ empty, so the previous deployment stays online rather than an empty `/carte`.
 After attaching the production domain, enable Cloudflare Web Analytics for the
 site in the Cloudflare dashboard.
 
+The redesign is staged at `/v2`, next to the current site: reachable by link,
+kept out of search engines by `noindex` tags and headers that the build checks.
+See [`src/v2/README.md`](./src/v2/README.md).
+
 The Vercel CMS project uses `cms` as its Root Directory. Copy
 [`cms/.env.example`](./cms/.env.example) into the Vercel project environment and
 fill in the secrets. The production GitHub OAuth callback is:

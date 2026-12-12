@@ -6,6 +6,7 @@ import {
   Newspaper,
   SearchX,
 } from "lucide-react";
+import SiteFrame from "@/components/SiteFrame";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { createNotFoundMetadata } from "@/lib/seo";
@@ -27,7 +28,16 @@ const recoveryLinks = [
   },
 ];
 
+// Unmatched URLs render in the root layout, outside the (front) group.
 export default function GlobalNotFound() {
+  return (
+    <SiteFrame>
+      <NotFoundContent />
+    </SiteFrame>
+  );
+}
+
+function NotFoundContent() {
   return (
     <main className="relative isolate flex min-h-[78vh] items-center overflow-hidden bg-slate-50 px-4 pb-16 pt-32">
       <div

@@ -3,3 +3,14 @@
 
 /_responsive/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Preview of the redesign: reachable, never indexed. It must stay crawlable in
+# robots.txt, otherwise search engines can't read this directive.
+/v2
+  X-Robots-Tag: noindex, nofollow
+
+/v2/*
+  X-Robots-Tag: noindex, nofollow
+
+/v2.txt
+  X-Robots-Tag: noindex, nofollow
