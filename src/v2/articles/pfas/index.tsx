@@ -19,6 +19,7 @@ import {
 import { articleHref, type Article, type QuizQuestion } from "../types";
 import { NBSP, ng } from "./format";
 import { LineFigure } from "./LineFigure";
+import { MoleculesDrawing } from "./MoleculesDrawing";
 import { SensitivityFigure } from "./SensitivityFigure";
 import { REF, SOURCES } from "./sources";
 
@@ -168,8 +169,8 @@ function Body() {
           kind="schema"
           need="Trois molécules dessinées côte à côte, à la même échelle : un PFAS à chaîne longue (le PFOA), un PFAS à chaîne courte (le PFBA) et le TFA, l’un des plus petits. Sur chacune : la chaîne d’atomes de carbone, les atomes de fluor qui l’entourent dans une couleur à part, et une flèche sur une liaison carbone-fluor. Formules à faire valider par un chimiste avant publication."
           caption="Trois PFAS, du plus long au plus court. Tous ont des atomes de fluor liés à des atomes de carbone."
-          from="une illustratrice scientifique, avec la relecture d’un chimiste de l’Institut"
-          ratio="16 / 9"
+          drawing={<MoleculesDrawing />}
+          credit="Schéma réalisé pour cet article."
         />
         <p>
           Les deux PFAS les plus connus sont le PFOA et le PFOS.

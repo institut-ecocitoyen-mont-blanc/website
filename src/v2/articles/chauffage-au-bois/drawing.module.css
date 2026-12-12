@@ -1,0 +1,202 @@
+/* The stove lit from the top. Without [data-anim="on"] it is a still picture,
+   complete on its own: the fire lit at the top, the arrow drawn. */
+
+.metal {
+  fill: #3a4654;
+}
+.dark {
+  fill: #2c3846;
+}
+.hearth {
+  fill: #4b3a2e;
+}
+.channel {
+  fill: #10181f;
+}
+.floor {
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+}
+
+.log {
+  fill: var(--earth);
+  stroke: #7d4c1c;
+  stroke-width: 1.2;
+}
+.ring {
+  fill: none;
+  stroke: #e2b47c;
+  stroke-width: 1.2;
+}
+.twig {
+  fill: #c98e52;
+  stroke: #7d4c1c;
+  stroke-width: 1;
+}
+.lighter {
+  fill: var(--sun);
+  stroke: #b98a12;
+  stroke-width: 1;
+}
+
+.flameOut {
+  fill: var(--coral);
+}
+.flameMid {
+  fill: var(--sun);
+}
+.flameIn {
+  fill: #fff6d6;
+}
+.flame,
+.flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.glow1 {
+  opacity: 0.9;
+}
+.glow2,
+.glow3 {
+  opacity: 0;
+}
+
+.puff {
+  fill: #c7cdd3;
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.smokeDark {
+  fill: #4a525b;
+}
+
+.air {
+  stroke: var(--sky);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+}
+.airHead {
+  fill: var(--sky);
+}
+
+.halo {
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.leader {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.dot {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.2;
+}
+
+.descendLine {
+  stroke: var(--coral);
+  stroke-width: 3.5;
+}
+.descendHead {
+  fill: var(--coral);
+}
+.strong {
+  font-weight: 600;
+}
+
+.strikeHalo {
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.strike {
+  stroke: var(--coral);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+/* One cycle: the kindling takes, then the small logs, then the big ones, while
+   the flames grow and the arrow draws down. Then the cycle starts again. */
+[data-anim="on"] .glow1 {
+  animation: glow1 9s ease-in-out infinite;
+}
+[data-anim="on"] .glow2 {
+  animation: glow2 9s ease-in-out infinite;
+}
+[data-anim="on"] .glow3 {
+  animation: glow3 9s ease-in-out infinite;
+}
+[data-anim="on"] .flame {
+  animation: flame 9s ease-in-out infinite;
+}
+[data-anim="on"] .flicker {
+  animation: flicker 0.45s ease-in-out infinite alternate;
+}
+[data-anim="on"] .descendLine {
+  stroke-dasharray: 70;
+  animation: draw 9s ease-in-out infinite;
+}
+[data-anim="on"] .descendHead {
+  animation: head 9s ease-in-out infinite;
+}
+[data-anim="on"] .air {
+  animation: flow 0.8s linear infinite;
+}
+[data-anim="on"] .puff {
+  animation: rise 3.6s linear infinite;
+}
+[data-anim="on"] .puff:nth-child(2) {
+  animation-delay: -1.2s;
+}
+[data-anim="on"] .puff:nth-child(3) {
+  animation-delay: -2.4s;
+}
+
+@keyframes glow1 {
+  0% { opacity: 0; }
+  10%, 85% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes glow2 {
+  0%, 25% { opacity: 0; }
+  45%, 85% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes glow3 {
+  0%, 50% { opacity: 0; }
+  70%, 85% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@keyframes flame {
+  0% { transform: scale(0.4); opacity: 0; }
+  10% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.25); }
+  70%, 88% { transform: scale(1.45); opacity: 1; }
+  100% { transform: scale(0.4); opacity: 0; }
+}
+@keyframes flicker {
+  from { transform: scale(1, 0.94); }
+  to { transform: scale(0.96, 1.06); }
+}
+@keyframes draw {
+  0%, 8% { stroke-dashoffset: 70; opacity: 1; }
+  70% { stroke-dashoffset: 0; }
+  88% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes head {
+  0%, 62% { opacity: 0; transform: translateY(-10px); }
+  70%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+@keyframes rise {
+  0% { transform: translateY(12px) scale(0.6); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateY(-14px) scale(1.2); opacity: 0; }
+}

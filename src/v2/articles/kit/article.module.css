@@ -109,6 +109,16 @@
 .visual__todo b { font: 700 12px/1.2 var(--caps); letter-spacing: .08em; text-transform: uppercase; color: var(--td); }
 .body .visual__todo p { max-width: 30em; margin: 0; font-size: .88em; line-height: 1.45; color: var(--ink); }
 .visual__todo small { max-width: 34em; font-size: .74em; line-height: 1.4; }
+/* A drawing is designed on a 360-unit-wide canvas, so its 13-unit labels stay
+   readable on a phone and are capped at 30rem on a desktop. */
+.visual__drawing { padding: 18px 8px 10px; border-radius: 20px; background: var(--tp); }
+:is(.visual__drawing, .anim) > svg { display: block; width: 100%; max-width: 30rem; height: auto; margin: 0 auto; overflow: visible; }
+/* Kept to a minimum specificity so a drawing's own classes win. */
+:where(.visual__drawing) text { font-family: var(--body); font-size: 13px; fill: var(--ink); }
+.anim { position: relative; }
+.anim__btn { display: flex; align-items: center; gap: .45em; margin: 6px 0 0 auto; padding: .5em .75em; border: 0; border-radius: .6em; background: transparent; font: 600 13px/1.1 var(--caps); color: var(--td); cursor: pointer; }
+.anim__btn:hover { background: var(--paper); }
+.anim__btn:focus-visible { outline: 2px solid var(--td); outline-offset: 2px; }
 
 /* ── Small charts ── */
 .hbars { display: grid; gap: 10px; margin: 14px 0 4px; }

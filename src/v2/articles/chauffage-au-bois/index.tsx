@@ -27,6 +27,7 @@ import {
 import { PASSY_DAYS_ABOVE_50, WOOD_SHARE_WINTER_2013 } from "./data";
 import styles from "./figure.module.css";
 import { FireFigure } from "./FireFigure";
+import { TopDownDrawing } from "./TopDownDrawing";
 
 const ATLAS = atlasHref(["atmo", "atmo-model-pm10"]);
 
@@ -550,8 +551,9 @@ function Body() {
               <Ref n={src.usage} />
             </>
           }
-          from="l’ADEME ou le SM3A, qui publient chacun un schéma de ce geste ; sinon une illustratrice"
-          ratio="4 / 3"
+          drawing={<TopDownDrawing />}
+          animated
+          credit="Schéma réalisé pour cet article, d’après l’ADEME."
         />
         <p>
           Cet hiver, brûlez du bois sec, à 23 % d’eau au plus. Une bûche humide

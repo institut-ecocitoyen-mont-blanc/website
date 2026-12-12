@@ -1,0 +1,331 @@
+/* The two drawings of the air-and-health article. Colours come from the site
+   tokens and the door tints (--t, --td, --tl, --tp). */
+
+/* ── The path of particles through the body ──
+   Without [data-anim="on"] it is a still picture, complete on its own: each
+   size of particle drawn where it stops, the arrows of the air drawn. */
+
+.body {
+  fill: #fff;
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.brain {
+  fill: color-mix(in srgb, var(--tl) 70%, #fff);
+  stroke: var(--t);
+  stroke-width: 1.4;
+}
+.gyrus {
+  fill: none;
+  stroke: var(--t);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.55;
+}
+.lung {
+  fill: color-mix(in srgb, var(--tl) 45%, #fff);
+  stroke: var(--t);
+  stroke-width: 1.4;
+}
+.heart {
+  fill: var(--coral);
+  stroke: var(--td);
+  stroke-width: 1.5;
+}
+.vessel {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.vesselHead {
+  fill: var(--td);
+}
+
+.tubeOut,
+.tubeIn,
+.bronchOut,
+.bronchIn {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The windpipe opens square at the nostril. */
+.tubeOut,
+.tubeIn {
+  stroke-linecap: butt;
+}
+.tubeOut {
+  stroke: var(--skyd);
+  stroke-width: 12;
+}
+.tubeIn {
+  stroke: var(--skyp);
+  stroke-width: 9;
+}
+.bronchOut {
+  stroke: var(--skyd);
+  stroke-width: 7;
+}
+.bronchIn {
+  stroke: var(--skyp);
+  stroke-width: 4;
+}
+.alveolus {
+  fill: var(--skyp);
+  stroke: var(--skyd);
+  stroke-width: 1.2;
+}
+.ring {
+  stroke: var(--skyd);
+  stroke-width: 1;
+}
+.airHead {
+  fill: var(--skyd);
+}
+.air {
+  stroke: var(--sky);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+}
+.airIn {
+  fill: var(--sky);
+}
+
+.particle {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 0.9;
+}
+/* The travelling particles only show while the animation plays. */
+.tripB1,
+.tripB2,
+.tripM1,
+.tripM2,
+.tripF1,
+.tripF2,
+.tripF3 {
+  opacity: 0;
+}
+
+.halo {
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+.leader {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.strong {
+  font-weight: 600;
+}
+
+/* One cycle of 10 s: the particles come in by the nose one after the other.
+   The big ones stop in the nose and the throat, the finer ones in the
+   bronchi, the finest in the alveoli; two of these pass into the blood, one
+   stops near the heart, the other goes on up the artery to the brain. All
+   fade out together, and the cycle starts again. */
+[data-anim="on"] .still {
+  opacity: 0;
+}
+[data-anim="on"] .air {
+  animation: flow 0.8s linear infinite;
+}
+[data-anim="on"] .tripB1 {
+  animation: tripB1 10s linear infinite;
+}
+[data-anim="on"] .tripB2 {
+  animation: tripB2 10s linear infinite;
+}
+[data-anim="on"] .tripM1 {
+  animation: tripM1 10s linear infinite;
+}
+[data-anim="on"] .tripM2 {
+  animation: tripM2 10s linear infinite;
+}
+[data-anim="on"] .tripF1 {
+  animation: tripF1 10s linear infinite;
+}
+[data-anim="on"] .tripF2 {
+  animation: tripF2 10s linear infinite;
+}
+[data-anim="on"] .tripF3 {
+  animation: tripF3 10s linear infinite;
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+/* The trips, from the air in front of the nose to the place where each
+   particle stops (the same places as STILL in ParticlePathDrawing.tsx). Each
+   particle moves at an even speed, 11 units per percent of the cycle in the
+   airway and 9 in the blood, waits 3 % in the alveoli before the blood,
+   holds, then fades. */
+@keyframes tripB1 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  0.5% { transform: translate(60px, 100px); opacity: 0; }
+  2% { transform: translate(60px, 100px); opacity: 1; }
+  9.4% { transform: translate(141px, 100px); }
+  10% { transform: translate(147px, 96px); }
+  11.3% { transform: translate(160px, 90.5px); }
+  12.4% { transform: translate(172px, 89px); }
+  92% { transform: translate(172px, 89px); opacity: 1; }
+  97% { transform: translate(172px, 89px); opacity: 0; }
+  100% { transform: translate(172px, 89px); opacity: 0; }
+}
+@keyframes tripB2 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  3% { transform: translate(60px, 100px); opacity: 0; }
+  4.5% { transform: translate(60px, 100px); opacity: 1; }
+  11.9% { transform: translate(141px, 100px); }
+  12.5% { transform: translate(147px, 96px); }
+  13.8% { transform: translate(160px, 90.5px); }
+  17.4% { transform: translate(200px, 88.5px); }
+  18.5% { transform: translate(212px, 90px); }
+  19.5% { transform: translate(219px, 98px); }
+  21.1% { transform: translate(220px, 116px); }
+  92% { transform: translate(220px, 116px); opacity: 1; }
+  97% { transform: translate(220px, 116px); opacity: 0; }
+  100% { transform: translate(220px, 116px); opacity: 0; }
+}
+@keyframes tripM1 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  5.5% { transform: translate(60px, 100px); opacity: 0; }
+  7% { transform: translate(60px, 100px); opacity: 1; }
+  14.4% { transform: translate(141px, 100px); }
+  15% { transform: translate(147px, 96px); }
+  16.3% { transform: translate(160px, 90.5px); }
+  19.9% { transform: translate(200px, 88.5px); }
+  21% { transform: translate(212px, 90px); }
+  22% { transform: translate(219px, 98px); }
+  22.7% { transform: translate(220px, 106px); }
+  30.9% { transform: translate(220px, 196px); }
+  32.5% { transform: translate(210px, 210px); }
+  33.9% { transform: translate(203px, 224px); }
+  92% { transform: translate(203px, 224px); opacity: 1; }
+  97% { transform: translate(203px, 224px); opacity: 0; }
+  100% { transform: translate(203px, 224px); opacity: 0; }
+}
+@keyframes tripM2 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  8% { transform: translate(60px, 100px); opacity: 0; }
+  9.5% { transform: translate(60px, 100px); opacity: 1; }
+  16.9% { transform: translate(141px, 100px); }
+  17.5% { transform: translate(147px, 96px); }
+  18.8% { transform: translate(160px, 90.5px); }
+  22.4% { transform: translate(200px, 88.5px); }
+  23.5% { transform: translate(212px, 90px); }
+  24.5% { transform: translate(219px, 98px); }
+  25.2% { transform: translate(220px, 106px); }
+  33.4% { transform: translate(220px, 196px); }
+  35.1% { transform: translate(232px, 210px); }
+  36.5% { transform: translate(242px, 222px); }
+  92% { transform: translate(242px, 222px); opacity: 1; }
+  97% { transform: translate(242px, 222px); opacity: 0; }
+  100% { transform: translate(242px, 222px); opacity: 0; }
+}
+@keyframes tripF1 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  10.5% { transform: translate(60px, 100px); opacity: 0; }
+  12% { transform: translate(60px, 100px); opacity: 1; }
+  19.4% { transform: translate(141px, 100px); }
+  20% { transform: translate(147px, 96px); }
+  21.3% { transform: translate(160px, 90.5px); }
+  24.9% { transform: translate(200px, 88.5px); }
+  26% { transform: translate(212px, 90px); }
+  27% { transform: translate(219px, 98px); }
+  27.7% { transform: translate(220px, 106px); }
+  35.9% { transform: translate(220px, 196px); }
+  37.6% { transform: translate(232px, 210px); }
+  39.6% { transform: translate(244px, 228px); }
+  41.5% { transform: translate(256px, 246px); }
+  42.4% { transform: translate(257px, 255px); }
+  92% { transform: translate(257px, 255px); opacity: 1; }
+  97% { transform: translate(257px, 255px); opacity: 0; }
+  100% { transform: translate(257px, 255px); opacity: 0; }
+}
+@keyframes tripF2 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  13% { transform: translate(60px, 100px); opacity: 0; }
+  14.5% { transform: translate(60px, 100px); opacity: 1; }
+  21.9% { transform: translate(141px, 100px); }
+  22.5% { transform: translate(147px, 96px); }
+  23.8% { transform: translate(160px, 90.5px); }
+  27.4% { transform: translate(200px, 88.5px); }
+  28.5% { transform: translate(212px, 90px); }
+  29.5% { transform: translate(219px, 98px); }
+  30.2% { transform: translate(220px, 106px); }
+  38.4% { transform: translate(220px, 196px); }
+  40.1% { transform: translate(232px, 210px); }
+  42.1% { transform: translate(244px, 228px); }
+  43.9% { transform: translate(240px, 248px); }
+  44.8% { transform: translate(238px, 258px); }
+  47.8% { transform: translate(238px, 258px); }
+  50.2% { transform: translate(238px, 279px); }
+  53.1% { transform: translate(212px, 283px); }
+  92% { transform: translate(212px, 283px); opacity: 1; }
+  97% { transform: translate(212px, 283px); opacity: 0; }
+  100% { transform: translate(212px, 283px); opacity: 0; }
+}
+@keyframes tripF3 {
+  0% { transform: translate(60px, 100px); opacity: 0; }
+  15.5% { transform: translate(60px, 100px); opacity: 0; }
+  17% { transform: translate(60px, 100px); opacity: 1; }
+  24.4% { transform: translate(141px, 100px); }
+  25% { transform: translate(147px, 96px); }
+  26.3% { transform: translate(160px, 90.5px); }
+  29.9% { transform: translate(200px, 88.5px); }
+  31% { transform: translate(212px, 90px); }
+  32% { transform: translate(219px, 98px); }
+  32.7% { transform: translate(220px, 106px); }
+  40.9% { transform: translate(220px, 196px); }
+  42.6% { transform: translate(232px, 210px); }
+  44.6% { transform: translate(244px, 228px); }
+  46.4% { transform: translate(240px, 248px); }
+  47.3% { transform: translate(238px, 258px); }
+  50.3% { transform: translate(238px, 258px); }
+  52.7% { transform: translate(238px, 279px); }
+  55.6% { transform: translate(212px, 283px); }
+  57.5% { transform: translate(196px, 290px); }
+  59.3% { transform: translate(186px, 278px); }
+  62.5% { transform: translate(180px, 250px); }
+  65.6% { transform: translate(176px, 222px); }
+  68.5% { transform: translate(178px, 196px); }
+  71.6% { transform: translate(192px, 172px); }
+  74.1% { transform: translate(196px, 150px); }
+  78.5% { transform: translate(198px, 110px); }
+  82.1% { transform: translate(200px, 78px); }
+  83.8% { transform: translate(202px, 63px); }
+  92% { transform: translate(202px, 63px); opacity: 1; }
+  97% { transform: translate(202px, 63px); opacity: 0; }
+  100% { transform: translate(202px, 63px); opacity: 0; }
+}
+
+/* ── The pyramid of health effects ── Static. Darker means rarer. */
+
+.floor1 {
+  fill: var(--td);
+}
+.floor2 {
+  fill: color-mix(in srgb, var(--coral) 72%, #fff);
+}
+.floor3 {
+  fill: var(--tl);
+}
+.floor4 {
+  fill: #fff;
+}
+.onDark {
+  fill: #fff;
+  font-weight: 600;
+}
+.axis {
+  stroke: var(--ink2);
+  stroke-width: 1.5;
+}
+.axisHead {
+  fill: var(--ink2);
+}

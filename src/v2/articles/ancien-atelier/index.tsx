@@ -26,6 +26,7 @@ import {
 } from "../types";
 import { CASIAS_BY_COMMUNE, CASIAS_TOTAL } from "./data";
 import { SamplingFigure } from "./SamplingFigure";
+import { SoilDrawing } from "./SoilDrawing";
 
 const SOURCES: SourceEntry[] = [
   {
@@ -318,13 +319,6 @@ function Body() {
           remontent et s’accumulent sous les dalles des bâtiments.
           <Ref n={6} />
         </p>
-        <Visual
-          kind="schema"
-          need="Coupe d’un terrain sous un ancien atelier, de la dalle jusqu’à la nappe d’eau souterraine. Trois trajets à montrer : des métaux restés dans la terre près de la surface ; un liquide plus léger que l’eau étalé à la surface de la nappe, et un liquide plus dense descendu jusqu’à une couche peu perméable ; des vapeurs qui remontent et s’accumulent sous la dalle du bâtiment."
-          caption="Dans le sol, un polluant peut rester sur place, descendre ou s’évaporer."
-          from="une illustratrice, à partir du guide national « Diagnostics des sites et sols pollués »"
-          ratio="16 / 9"
-        />
         <Guess
           question="Du trichloroéthylène, un solvant, s’infiltre jusqu’à la nappe d’eau souterraine. Que fait-il ?"
           options={[
@@ -346,6 +340,15 @@ function Body() {
             <Ref n={6} />
           </p>
         </Guess>
+        {/* After the guess, so the drawing does not give its answer away. */}
+        <Visual
+          kind="schema"
+          need="Coupe d’un terrain sous un ancien atelier, de la dalle jusqu’à la nappe d’eau souterraine. Trois trajets à montrer : des métaux restés dans la terre près de la surface ; un liquide plus léger que l’eau étalé à la surface de la nappe, et un liquide plus dense descendu jusqu’à une couche peu perméable ; des vapeurs qui remontent et s’accumulent sous la dalle du bâtiment."
+          caption="Dans le sol, un polluant peut rester sur place, descendre ou s’évaporer."
+          drawing={<SoilDrawing />}
+          animated
+          credit="Schéma réalisé pour cet article, d’après la méthodologie nationale de gestion des sites et sols pollués et le guide « Diagnostics des sites et sols pollués »."
+        />
         <p>
           Chaque activité a ses produits. Pour le décolletage, le{" "}
           <Term def="Bureau de recherches géologiques et minières, un établissement public. Il publie le tableau qui relie chaque activité aux polluants qu’elle a pu laisser.">

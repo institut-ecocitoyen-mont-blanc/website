@@ -21,6 +21,7 @@ import { articleHref, type Article, type QuizQuestion } from "../types";
 import { EXPOSED_2023 } from "./data";
 import { RulerFigure } from "./RulerFigure";
 import { S, SOURCES } from "./sources";
+import { TimelineDrawing } from "./TimelineDrawing";
 
 const QUIZ: QuizQuestion[] = [
   {
@@ -274,8 +275,8 @@ function Body() {
               <Ref n={S.whoReport} />
             </>
           }
-          from="une illustratrice, à partir des dates et des valeurs de cet article"
-          ratio="16 / 9"
+          drawing={<TimelineDrawing />}
+          credit="Schéma réalisé pour cet article, à partir des dates et des valeurs du texte."
         />
         <Piege>
           <p>

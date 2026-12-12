@@ -158,11 +158,40 @@ pas un texte : la relecture à voix haute décide.
 - `need` se lit comme une commande passée à un photographe ou à une
   illustratrice : le sujet, le point de vue, ce qui doit être visible. Pour une
   photo, le lieu et la date de prise de vue font partie de la commande.
-- `kind` vaut `photo`, `illustration` ou `schema` (un dessin explicatif fixe).
+- `kind` vaut `photo`, `illustration` ou `schema` (un dessin explicatif). Un
+  schéma se dessine en SVG dans le code : voir la section suivante.
 - La légende n'affirme rien que les sources de l'article ne disent.
 - Une image ne s'ajoute qu'avec son auteur et le droit de la publier. Le
   fichier va dans `public/images/articles/`.
-- Lister ce qui manque : `grep -rn "<Visual" src/v2/articles`.
+- Lister ce qui manque : `grep -rn "<Visual" src/v2/articles`, puis écarter
+  ceux qui ont déjà `image` ou `drawing`. Dans la page exportée, seuls les
+  emplacements vides portent `data-visual-needed`.
+
+## Schémas dessinés
+
+- Un schéma est un composant SVG dans le dossier de l'article
+  (`TopDownDrawing.tsx` dans `chauffage-au-bois` sert de modèle), avec ses
+  styles dans un module CSS du même dossier. Il se passe à `<Visual>` par
+  `drawing`, avec `credit` : « Schéma réalisé pour cet article, d'après
+  l'ADEME. » `need` reste en place : c'est la commande du dessin.
+- Le dessin n'affirme rien que l'article et ses sources ne disent. Pas de
+  chiffre ni d'étiquette qui ne soit dans le texte.
+- Le canevas fait 360 unités de large (`viewBox="0 0 360 H"`). Le kit l'affiche
+  à 30rem au plus, donc les étiquettes de 13 unités restent lisibles sur un
+  téléphone. Jamais moins de 12.
+- Le SVG porte `role="img"`, un `<title>` et un `<desc>` qui décrit tout le
+  dessin. Leurs `id`, comme ceux des dégradés, commencent par un préfixe propre
+  au dessin (`cab-td-`).
+- Les couleurs passent par les classes du module CSS et les variables du site,
+  jamais par `var()` dans un attribut SVG. Le texte passe par `fr()`.
+- Un dessin ne bouge que si le mouvement explique quelque chose : un trajet, un
+  ordre, un processus. Il reçoit alors `animated`. Le kit le fait jouer quand il
+  est à l'écran, ajoute un bouton pour l'arrêter et le laisse fixe pour qui
+  préfère réduire les animations.
+- Les animations ne s'écrivent que sous `[data-anim="on"]`. Sans cet attribut,
+  le dessin est une image fixe complète : c'est elle que voient le rendu
+  serveur, le lecteur qui arrête l'animation et celui qui réduit les
+  mouvements. Cycle lent (6 s au moins), sans clignotement, sans JavaScript.
 
 ## Quiz
 

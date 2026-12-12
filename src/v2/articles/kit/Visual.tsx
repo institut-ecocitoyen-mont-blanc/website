@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { Brush, Camera, DraftingCompass } from "lucide-react";
 import { fr } from "@/v2/lib/typo";
+import { Animated } from "./Animated";
 import { ax } from "./ax";
 import { typeset } from "./typeset";
 
@@ -24,9 +25,10 @@ export type VisualImage = {
 };
 
 /**
- * A photo, an illustration or a drawn diagram. Until `image` exists, the block
- * holds its place and says what is needed, so the request stays visible on the
- * page. Adding `image` is the only change to make when the picture arrives.
+ * A photo, an illustration or a drawn diagram. Until `image` or `drawing`
+ * exists, the block holds its place and says what is needed, so the request
+ * stays visible on the page. Adding one of them is the only change to make
+ * when the picture arrives.
  */
 export function Visual({
   kind = "photo",
@@ -35,6 +37,9 @@ export function Visual({
   from,
   ratio = "3 / 2",
   image,
+  drawing,
+  animated = false,
+  credit = "Schéma réalisé pour cet article.",
 }: {
   kind?: VisualKind;
   /** What the picture must show, precisely enough to brief whoever makes it. */
@@ -46,7 +51,26 @@ export function Visual({
   /** Shape of the frame. A picture that arrives keeps its own proportions. */
   ratio?: "16 / 9" | "3 / 2" | "4 / 3" | "1 / 1";
   image?: VisualImage;
+  /** An SVG diagram drawn in code, from the article's folder. */
+  drawing?: ReactNode;
+  /** The drawing moves: it plays on screen, with a button to stop it. */
+  animated?: boolean;
+  /** Who made the drawing, and after which source. */
+  credit?: string;
 }) {
+  if (drawing) {
+    return (
+      <figure className={ax("visual")}>
+        <div className={ax("visual__drawing")}>
+          {animated ? <Animated>{drawing}</Animated> : drawing}
+        </div>
+        <figcaption className={ax("cap")}>
+          {typeset(caption)} <span>{fr(credit)}</span>
+        </figcaption>
+      </figure>
+    );
+  }
+
   if (image) {
     return (
       <figure className={ax("visual")}>

@@ -24,6 +24,8 @@ import {
   type SourceEntry,
 } from "../types";
 import { MOST_EXPOSED, NINE_CITIES, WORLD_SHARES } from "./data";
+import { HealthPyramidDrawing } from "./HealthPyramidDrawing";
+import { ParticlePathDrawing } from "./ParticlePathDrawing";
 import { ScenarioFigure } from "./ScenarioFigure";
 import { ValueBars } from "./ValueBars";
 
@@ -337,8 +339,9 @@ function Body() {
               <Ref n={7} />
             </>
           }
-          from="une illustratrice scientifique, d’après le schéma du ministère chargé de la Santé (Questions/Réponses Air extérieur et santé, 2024)"
-          ratio="4 / 3"
+          drawing={<ParticlePathDrawing />}
+          animated
+          credit="Schéma réalisé pour cet article, d’après le ministère chargé de la Santé."
         />
         <p>
           Une fois inhalées, elles agressent directement les cellules et
@@ -577,8 +580,8 @@ function Body() {
               <Ref n={6} />
             </>
           }
-          from="une illustratrice, d’après la figure de Santé publique France"
-          ratio="16 / 9"
+          drawing={<HealthPyramidDrawing />}
+          credit="Schéma réalisé pour cet article, d’après Santé publique France."
         />
         <More title="ce que recouvrent ces trois chiffres">
           <p>

@@ -1,0 +1,84 @@
+/* The PM2.5 calendars of the WHO and of Europe. A still picture: the WHO in
+   the door's violet, Europe in the site's grey-blue ink. */
+
+.title {
+  font-weight: 600;
+  fill: var(--ink2);
+}
+.head {
+  font-size: 15px;
+  font-weight: 700;
+}
+.sub {
+  fill: var(--ink2);
+}
+.year {
+  font-weight: 700;
+}
+.value {
+  font-size: 14px;
+  font-weight: 700;
+}
+.note {
+  fill: var(--ink2);
+}
+/* Text that belongs to the WHO, and the European 10 that matches it. */
+.oms {
+  fill: var(--td);
+}
+
+.omsLine {
+  stroke: var(--t);
+  stroke-width: 3;
+}
+.fadeFrom {
+  stop-color: var(--t);
+}
+.fadeTo {
+  stop-color: var(--t);
+  stop-opacity: 0;
+}
+.omsDot {
+  fill: var(--t);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.euLine {
+  stroke: var(--ink2);
+  stroke-width: 3;
+}
+.euLater {
+  stroke: var(--ink2);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.euDot {
+  fill: var(--ink2);
+  stroke: #fff;
+  stroke-width: 2;
+}
+.euText {
+  fill: #fff;
+  stroke: var(--ink2);
+  stroke-width: 2.5;
+}
+.euLaterDot {
+  fill: #fff;
+  stroke: var(--ink2);
+  stroke-width: 2;
+  stroke-dasharray: 3 2.5;
+}
+
+.link {
+  fill: none;
+  stroke: var(--t);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 7;
+}
+.ring {
+  fill: none;
+  stroke: var(--t);
+  stroke-width: 2;
+}

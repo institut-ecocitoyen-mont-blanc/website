@@ -1,0 +1,66 @@
+/* Three PFAS molecules at the same scale. A still picture: no animation. */
+
+.stick {
+  stroke: var(--ink2);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.double {
+  stroke: var(--ink2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* One colour per kind of atom, each with its letter. */
+.carbon {
+  fill: var(--ink2);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.fluorine {
+  fill: var(--sun);
+  stroke: #9a7208;
+  stroke-width: 1;
+}
+.oxygen {
+  fill: var(--coral);
+  stroke: #a8412d;
+  stroke-width: 1;
+}
+.hydrogen {
+  fill: #fff;
+  stroke: var(--ink2);
+  stroke-width: 1;
+}
+.letter {
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.onDark {
+  fill: #fff;
+}
+.onLight {
+  fill: var(--ink);
+}
+
+.name {
+  font-weight: 700;
+  fill: var(--td);
+}
+.strong {
+  font-weight: 600;
+}
+
+.halo {
+  stroke: #fff;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.arrow {
+  stroke: var(--td);
+  stroke-width: 1.8;
+}
+.arrowHead {
+  fill: var(--td);
+}
