@@ -85,13 +85,32 @@ export interface PollutionSitesResult {
   lastUpdated: string;
 }
 
+// An address typed into the sheet, with the `mailto:` or the angle brackets
+// around it. The name in `https://name@host` is not one.
+const EMAIL_ADDRESS =
+  /<?(?:mailto:)?(?<![\p{L}\p{N}._%+\-/])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+>?/giu;
+
+/**
+ * The sheet is a working document: its notes can name the person to write to.
+ * The site is public, so no email address leaves this file.
+ */
+function withoutEmailAddresses(value: string): string {
+  if (!value.includes("@")) return value;
+
+  return value
+    .replace(EMAIL_ADDRESS, "")
+    .replace(/[^\S\n]{2,}/g, " ")
+    .replace(/[^\S\n]*\n[^\S\n]*/g, "\n")
+    .replace(/\n{3,}/g, "\n\n");
+}
+
 function getCellValue(row: GoogleSheetsRow, index: number): string {
   if (index < 0) return "";
 
   const cell = row.c?.[index];
   if (!cell) return "";
 
-  return String(cell.f ?? cell.v ?? "").trim();
+  return withoutEmailAddresses(String(cell.f ?? cell.v ?? "")).trim();
 }
 
 function getMeaningfulCellValue(row: GoogleSheetsRow, index: number): string {

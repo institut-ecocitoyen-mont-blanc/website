@@ -94,6 +94,36 @@ test("a named row without a source number starts its own source", async (t) => {
   assert.equal(sites[1].activityStatus, "Passée");
 });
 
+test("an email address typed into the sheet never reaches the site", async (t) => {
+  t.mock.method(globalThis, "fetch", async () => response([
+    row(headers),
+    row([
+      "S001", "Ancienne décharge", "SALLANCHES", "45.93", "6.63",
+      "Décharge où les déchets étaient brûlés\nprenom.nom@example.org \n\nDemande à la mairie le 12/11/2026",
+      "Gestion des déchets et effluents", "Passée", "", "", "", "Combustion",
+      "", "", "", "", "", "Écrire à Zoé <zoé.martin@mairie.example.fr> pour le dossier",
+      "mailto:contact@example.org",
+    ]),
+    row([
+      "S002", "Carrière", "PASSY", "45.92", "6.72", "", "", "Actuelle", "", "",
+      "", "", "", "", "", "", "", "",
+      "https://www.google.com/maps/@45.92,6.72,15z",
+    ]),
+  ]));
+
+  const result = await fetchAllPollutionSites();
+  const [landfill, quarry] = result.sites;
+
+  assert.equal(
+    landfill.activity,
+    "Décharge où les déchets étaient brûlés\n\nDemande à la mairie le 12/11/2026",
+  );
+  assert.equal(landfill.risk, "Écrire à Zoé pour le dossier");
+  assert.equal(landfill.link, "");
+  assert.equal(quarry.link, "https://www.google.com/maps/@45.92,6.72,15z");
+  assert.doesNotMatch(JSON.stringify(result), /example\.(org|fr)/);
+});
+
 test("inventory still rejects a sheet missing a required column", async (t) => {
   t.mock.method(globalThis, "fetch", async () => response([
     row(headers.filter((header) => header !== "Latitude")),
