@@ -84,7 +84,12 @@
 .site .bg--menu { --tint: linear-gradient(rgba(1,70,135,.86), rgba(6,40,74,.93)); position: fixed; }
 .site .bg--poster { --tint: var(--tint-poster); }
 .site .bg--feat { --tint: var(--tint-feat); }
-.site .bg--phero { --tint: var(--tint-phero); }
+/* Any topic can open a page from the CMS, so each one has a hero tint. */
+.site .bg--phero { --tint: var(--tint-phero, linear-gradient(rgba(1,70,130,.7), rgba(6,40,74,.84))); }
+.site [data-t="eau"], .site [data-t="cartes"] { --tint-phero: linear-gradient(rgba(14,84,88,.76), rgba(8,50,54,.9)); }
+.site [data-t="sols"] { --tint-phero: linear-gradient(rgba(96,58,20,.76), rgba(58,34,12,.9)); }
+.site [data-t="sante"] { --tint-phero: linear-gradient(rgba(120,40,25,.76), rgba(76,24,16,.9)); }
+.site [data-t="mesure"] { --tint-phero: linear-gradient(rgba(60,50,120,.76), rgba(34,28,78,.9)); }
 
 /* ── Header ── */
 .site .top { position: sticky; top: 0; z-index: 20; height: var(--h); margin-bottom: calc(-1 * var(--h)); color: #fff; transition: background .25s, color .25s, box-shadow .25s, height .25s; }
@@ -347,6 +352,95 @@
 .site .atl__more { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 700 13.5px/1 var(--caps); color: #17696d; }
 .site .atl__more a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .site .atl__frame { padding: 0 16px 44px; }
+.site .atl__note { font-size: 16px; color: var(--ink2); }
+.site .atl__note a { color: #17696d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.site .atl__wait { display: flex; align-items: center; justify-content: center; height: 672px; color: var(--ink2); }
+
+/* ── Pages read from the CMS: news, events, projects, the Institut, legal pages ── */
+/* A title of the CMS can run to a hundred characters: the hero sets it smaller,
+   under a small label saying what the page is. */
+.site .phero--doc { padding-bottom: 72px; }
+.site .phero--doc .stack { font-size: clamp(30px, 3.9vw, 50px); max-width: 16em; }
+.site .phero--doc .stack .lab:first-child { font-size: .34em; padding: .55em .9em; margin: 0 0 0 .3em; }
+.site .phero--doc .stack .lab:nth-child(2) { font-size: 1em; padding: .16em .62em .2em; margin: 0; }
+.site .phero__meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 26px; font: 700 15px/1.3 var(--caps); text-shadow: 0 1px 12px rgba(0,30,60,.4); }
+.site .phero__meta > * { display: inline-flex; align-items: center; gap: 8px; }
+.site .back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 26px; font: 700 13px/1 var(--caps); letter-spacing: .06em; text-transform: uppercase; color: #fff; opacity: .9; }
+.site .back:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.site .news.news--flush { margin-top: 0; }
+
+/* Text on the left, practical details and the photo on the right. On a phone
+   the details come before the text and the photo after it. */
+.site .doc { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto auto 1fr; grid-template-areas: "body side" "body img" "body ."; gap: 20px 64px; align-items: start; }
+.site .doc__body { grid-area: body; min-width: 0; }
+.site .doc__side { grid-area: side; display: flex; flex-direction: column; gap: 20px; }
+.site .doc__h { font-size: clamp(28px, 3.3vw, 42px); margin-bottom: 30px; }
+.site .doc__img { grid-area: img; display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 14px 40px rgba(29,106,178,.14); }
+.site .info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: var(--tp, var(--skyp)); border-radius: 22px; padding: 22px 24px; }
+.site .info h2 { font: 700 13px/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; color: var(--td, var(--blue)); }
+.site .info p { font-size: 17px; }
+.site .info dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; font-size: 17px; line-height: 1.4; }
+.site .info dt { font: 700 12px/1.6 var(--caps); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.site .info .btn { margin-top: 6px; background: var(--td, var(--blue)); }
+.site a.info--link { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 14px; transition: transform .15s; }
+.site a.info--link h2 { grid-column: 1 / -1; }
+.site a.info--link span { font: 650 19px/1.25 var(--serif); font-variation-settings: "SOFT" 100; }
+.site a.info--link .ico { color: var(--td, var(--blue)); }
+.site a.info--link:hover { transform: translateY(-3px); }
+
+/* Markdown of the CMS. The global reset strips lists and headings, so every
+   element the editor can produce is styled here. */
+.site .prose { max-width: 40em; font-size: 19px; line-height: 1.62; }
+.site .prose > * + * { margin-top: 1em; }
+.site .prose :is(h1, h2) { font: 760 clamp(24px, 2.8vw, 30px)/1.15 var(--serif); font-variation-settings: "SOFT" 100; margin-top: 1.8em; text-wrap: balance; }
+.site .prose h3 { font: 700 1.05em/1.3 var(--body); margin-top: 1.5em; }
+.site .prose > :first-child { margin-top: 0; }
+.site .prose a { color: var(--td, var(--blue)); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.site .prose :is(strong, b) { font-weight: 700; }
+.site .prose :is(ul, ol) { padding-left: 1.3em; }
+.site .prose ul { list-style: disc; }
+.site .prose ol { list-style: decimal; }
+.site .prose li + li { margin-top: .45em; }
+.site .prose li::marker { color: var(--t, var(--skyd)); }
+.site .prose img { max-width: 100%; height: auto; border-radius: 16px; }
+.site .prose blockquote { border-left: 4px solid var(--t, var(--skyd)); padding-left: 1em; color: var(--ink2); }
+.site .prose hr { border: 0; border-top: 3px dotted var(--line); margin: 2em 0; }
+.site .prose table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.site .prose :is(th, td) { text-align: left; padding: .5em .7em; border-bottom: 1px solid var(--line); }
+
+/* Projects */
+.site .projs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.site .proj { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; height: 100%; background: #fff; border-radius: 26px; padding: 0 0 24px; overflow: hidden; box-shadow: 0 14px 40px rgba(10,40,70,.12); transition: transform .15s; }
+.site .proj:hover { transform: translateY(-4px); }
+.site .proj > :not(.proj__img) { margin-inline: 24px; }
+.site .proj__img { position: relative; display: block; align-self: stretch; aspect-ratio: 3 / 2; background: var(--tp); }
+.site .proj__img img { object-fit: cover; }
+.site .proj__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.site .proj h2 { font: 760 23px/1.18 var(--serif); font-variation-settings: "SOFT" 100; text-wrap: balance; }
+.site .proj p { font-size: 17px; color: var(--ink2); flex: 1; }
+.site .proj .more { color: var(--td); margin-top: 4px; }
+
+/* L’Institut */
+.site .colls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.site .coll { background: #fff; border-radius: 22px; padding: 24px 26px; }
+.site .coll h3 { display: flex; align-items: center; gap: 12px; font: 760 24px/1.15 var(--serif); font-variation-settings: "SOFT" 100; }
+.site .coll__i { display: inline-flex; padding: 10px; border-radius: 50%; background: var(--tp); color: var(--td); }
+.site .coll__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.site .coll ul, .site .duties ul { display: grid; gap: 8px; font-size: 16.5px; line-height: 1.45; }
+.site .coll li, .site .duties li { position: relative; padding-left: 18px; }
+.site .coll li::before, .site .duties li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--t); }
+.site .duties { margin-top: 26px; border: 3px dotted var(--line); border-radius: 22px; padding: 22px 26px; }
+.site .duties h3 { font: 700 13px/1.3 var(--caps); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 14px; }
+.site .duties ul { grid-template-columns: 1fr 1fr; gap: 10px 32px; }
+.site .partners { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+.site .partners a { display: flex; flex-direction: column; gap: 12px; height: 100%; font: 700 15px/1.3 var(--caps); color: var(--ink); transition: transform .15s; }
+.site .partners a:hover { transform: translateY(-3px); }
+.site .partners__logo { display: flex; align-items: center; justify-content: center; height: 110px; border-radius: 18px; padding: 14px 18px; background: #fff; box-shadow: inset 0 0 0 2px var(--cream); }
+.site .partners__logo img { max-height: 80px; width: auto; max-width: 100%; object-fit: contain; }
+.site .contact { display: grid; gap: 12px; margin: 16px 0 20px; font-size: 18px; }
+.site .contact li { display: flex; gap: 12px; align-items: flex-start; }
+.site .contact .ico { margin-top: .2em; color: var(--td, var(--blue)); }
+.site .contact a { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* ── Footer ── */
 .site .foot { background: var(--navy); color: #dbe6f0; padding: 64px 0 56px; font-size: 16px; }
@@ -457,6 +551,19 @@
   .site .atl__bar { padding: 18px 20px 16px; }
   .site .atl__more { margin-left: 0; }
   .site .atl__frame { padding: 0 8px 36px; }
+
+  .site .phero--doc { padding-bottom: 52px; }
+  .site .phero--doc .stack { font-size: clamp(26px, 7.6vw, 34px); }
+  .site .phero--doc .stack .lab:first-child { font-size: .44em; }
+  .site .phero--doc .stack .lab:nth-child(2) { font-size: 1em; margin-left: 0; }
+  .site .doc { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "side" "body" "img"; gap: 32px; }
+  .site .prose { font-size: 18px; }
+  .site .projs { grid-template-columns: 1fr; gap: 24px; }
+  .site .colls { grid-template-columns: 1fr; gap: 16px; }
+  .site .coll { padding: 20px; }
+  .site .duties { padding: 20px; }
+  .site .duties ul { grid-template-columns: 1fr; }
+  .site .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
   .site .foot { padding: 44px 0 48px; }
   .site .foot__grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }

@@ -26,7 +26,7 @@ import {
   type Article,
   type DoorId,
 } from "@/v2/articles/types";
-import { SITE } from "@/v2/nav";
+import { PAGES } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Comprendre",
@@ -190,7 +190,7 @@ export default function V2Comprendre() {
               <span>Les mots des pollutions, en une phrase chacun.</span>
               <em>À venir</em>
             </div>
-            <Link href={SITE.livreBlanc} className={cx("duo__card")}>
+            <Link href={PAGES.livreBlanc} className={cx("duo__card")}>
               <b>Le Livre blanc</b>
               <span>
                 L’état des connaissances sur les pollutions au Pays du

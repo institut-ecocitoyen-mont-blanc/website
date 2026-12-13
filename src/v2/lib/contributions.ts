@@ -1,4 +1,4 @@
-import { ATLAS_PRESETS, atlasHref, SITE } from "@/v2/nav";
+import { ATLAS_PRESETS, atlasHref, PAGES } from "@/v2/nav";
 
 export interface Contribution {
   id: string;
@@ -29,7 +29,7 @@ export function getContributions(mappedSites: number | null): Contribution[] {
       meta: mappedSites
         ? `${mappedSites} lieux sur la carte. Formulaire en ligne.`
         : "Formulaire en ligne.",
-      action: { label: "Proposer un lieu", href: SITE.inventaire },
+      action: { label: "Proposer un lieu", href: PAGES.inventaire },
       secondary: {
         label: "Voir la carte",
         href: atlasHref(ATLAS_PRESETS.sources),
@@ -42,7 +42,7 @@ export function getContributions(mappedSites: number | null): Contribution[] {
       title: "Livre blanc",
       ask: "Une étude ou un document sur la vallée.",
       meta: "Première publication prévue courant 2027.",
-      action: { label: "Transmettre un document", href: SITE.livreBlanc },
+      action: { label: "Transmettre un document", href: PAGES.livreBlanc },
     },
     {
       id: "lichens",
@@ -51,7 +51,7 @@ export function getContributions(mappedSites: number | null): Contribution[] {
       title: "Lichens",
       ask: "Observer les lichens pour lire la qualité de l’air.",
       meta: "Formation gratuite d’une journée, en janvier ou février 2027.",
-      action: { label: "Voir le projet", href: SITE.lichens },
+      action: { label: "Voir le projet", href: PAGES.lichens },
     },
     {
       id: "ateliers",
@@ -60,7 +60,7 @@ export function getContributions(mappedSites: number | null): Contribution[] {
       title: "Ateliers",
       ask: "Une question que la recherche devrait traiter.",
       meta: "Le 18 avril à Passy, le 12 mai à Sallanches.",
-      action: { label: "Lire le compte rendu", href: SITE.ateliers },
+      action: { label: "Lire le compte rendu", href: PAGES.ateliers },
     },
   ];
 }

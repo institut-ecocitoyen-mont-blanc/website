@@ -5,20 +5,29 @@ can open `/v2`. Search engines must not list it.
 
 ## What is here
 
-- `src/app/v2/` holds the routes (home, `comprendre`, `comprendre/[slug]`,
-  `atlas`, `sciences-participatives`, `soutenir`, `agenda`) and their layout,
-  which brings its own header, footer and fonts.
+- `src/app/v2/` holds the routes and their layout, which brings its own
+  header, footer and fonts. New pages: home, `comprendre`, `comprendre/[slug]`,
+  `sciences-participatives`, `soutenir`, `agenda`. Pages that replace one of
+  the current site keep its address under `/v2`: `atlas`, `carte`, `a-propos`,
+  `actualites`, `actualites/[slug]` (news and events), `projets`,
+  `projets/[slug]`, `mentions-legales`, `politique-de-confidentialite`.
 - `articles/` holds the Comprendre articles: one folder per article, the kit
   they are built with, and the registry that lists them and the reading paths.
   [`articles/README.md`](./articles/README.md) is the writing guide. After a
   build, `npm run report:style` measures the rhythm of each article against
   the guide's style targets.
 - `nav.ts` defines the four tabs, the secondary navigation and every link
-  target. `ROUTES` are the preview pages. `SITE` lists the pages of the current
-  site the preview still leads to.
-- `lib/` is what the pages read at build time: CMS events and news, the number
-  of mapped inventory sites, the annual PM2.5 means at Passy. A source that
-  can't be read hides its block instead of showing a made-up value.
+  target. `ROUTES` are the preview pages, `postHref` and `projectHref` build
+  the address of a CMS document, and `PAGES` names the documents and files the
+  navigation points to. `CURRENT_SITE` is the footer's only link out of the
+  preview.
+- `lib/` is what the pages read at build time. `content.ts`: CMS events and
+  news for the lists, the number of mapped inventory sites, the annual PM2.5
+  means at Passy. `cms.ts`: the CMS documents shown as pages (a news item or
+  an event, a project, the Institut's story, the legal pages), with their
+  Markdown turned into HTML. `colleges.ts`: the seven colleges and what each
+  does. A source that can't be read hides its block instead of showing a
+  made-up value.
 - `v2.module.css` holds every style, scoped under `.site`. Class names go
   through `cx()`, which throws on a name the stylesheet doesn't define.
 - Labels (`.lab`) copy the social posts. In a stack, the second label lies
@@ -30,9 +39,15 @@ can open `/v2`. Search engines must not list it.
   resizes or labels are added. The function must stay self-contained.
 - `/v2/atlas` mounts the existing atlas (`src/atlas`) unchanged, under layer
   shortcuts that write the same `layers` URL parameter as its checkboxes.
+  `/v2/carte` mounts the inventory map of `/carte` the same way.
+- Pages read from the CMS open with `DocHero` (what the page is, its title,
+  its date or place) and render the CMS text with `Prose`, which styles every
+  element the editor can produce.
 
-The current site is untouched. Its header and footer moved from the root layout
-to `src/app/(front)/layout.tsx` so the preview can have its own.
+The current site is untouched, except that the `/carte` map keeps the address
+of the page it is on when it writes its filters to the URL. Its header and
+footer moved from the root layout to `src/app/(front)/layout.tsx` so the
+preview can have its own.
 
 ## Keeping it out of search engines
 
@@ -50,8 +65,10 @@ reads its `noindex`, and the bare URL can then be listed from an outside link.
 
 ## Known limits
 
-- L'Institut, Actualités, the news and project pages, `/carte` and the legal
-  pages are the current site's: following them leaves the preview.
+- The news, event, project and legal pages show the CMS text as written. A
+  leading `# Titre` is dropped, since the hero already shows the title.
+- The page of a news item or an event leaves out its structured data
+  (`NewsArticle`, `Event`), which only matters once search engines can list it.
 - An article in `relecture` shows a draft banner: the Institut has not reviewed
   it yet. One marked `a-venir` is announced on Comprendre without a link.
 - Articles are written in code, not in the CMS, because of their interactive
@@ -69,11 +86,13 @@ reads its `noindex`, and the bare URL can then be listed from an outside link.
 
 When the redesign replaces the current site:
 
-1. Move the routes out of `src/app/v2/` and update `ROUTES` and `SITE` in
-   `nav.ts`.
-2. Remove the `robots`, `alternates`, `openGraph` and `twitter` overrides from
+1. Move the routes out of `src/app/v2/`, replacing the current site's pages of
+   the same address, and drop the `/v2` prefix from `ROUTES` in `nav.ts`.
+2. Bring back the structured data of the news, event and project pages from
+   the current site's routes.
+3. Remove the `robots`, `alternates`, `openGraph` and `twitter` overrides from
    the layout and give each page its canonical.
-3. Delete the `/v2` rules from `public/_headers` and the preview contract from
+4. Delete the `/v2` rules from `public/_headers` and the preview contract from
    `scripts/check-exported-seo.mjs`.
-4. Add the pages to `src/app/sitemap.ts`.
-5. Redirect `/v2/*` to the new addresses in `public/_redirects`.
+5. Add the new pages to `src/app/sitemap.ts`.
+6. Redirect `/v2/*` to the new addresses in `public/_redirects`.

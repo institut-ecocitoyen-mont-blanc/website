@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
 import { ROUTES, type Theme } from "@/v2/nav";
@@ -130,7 +130,54 @@ export function PageHero({
   );
 }
 
-/** Closing pointer from one of the two “get involved” tabs to the other. */
+/**
+ * Opening of a page read from the CMS (news, event, project, legal page): the
+ * way back, what the page is, its title, and a line of details.
+ */
+export function DocHero({
+  theme,
+  kicker,
+  title,
+  back,
+  children,
+}: {
+  theme: Theme;
+  kicker: string;
+  title: string;
+  back: { label: string; href: string };
+  /** Details under the title: date, place… */
+  children?: ReactNode;
+}) {
+  return (
+    <section className={cx("phero phero--doc")} data-t={theme}>
+      <Backdrop src={themePhoto(theme)} tone="phero" sizes="100vw" preload />
+      <div className={cx("wrap")}>
+        <Link href={back.href} className={cx("back")}>
+          <ArrowLeft className={cx("ico")} size={16} aria-hidden="true" />
+          {back.label}
+        </Link>
+        <div className={cx("stack")}>
+          <p className={cx("lab lab--caps lab--pale")} style={tilt(-2)}>
+            {kicker}
+          </p>
+          <h1 className={cx("lab lab--serif")} style={tilt(0.8)}>
+            {fr(title)}
+          </h1>
+        </div>
+        {children && <div className={cx("phero__meta")}>{children}</div>}
+      </div>
+    </section>
+  );
+}
+
+/** Text written in the CMS, already turned into HTML at build time. */
+export function Prose({ html }: { html: string }) {
+  return (
+    <div className={cx("prose")} dangerouslySetInnerHTML={{ __html: html }} />
+  );
+}
+
+/** Closing pointer to a neighbouring page. */
 export function CrossLink({
   text,
   label,

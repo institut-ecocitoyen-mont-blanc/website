@@ -34,8 +34,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
 
-  // The atlas has no photo to sit on.
-  const plain = pathname === ROUTES.atlas;
+  // The atlas and the inventory map have no photo to sit on.
+  const plain = pathname === ROUTES.atlas || pathname === ROUTES.carte;
   const panel = TABS.find((tab) => tab.id === openTab);
   const closePanel = () => setOpenTab(null);
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ATLAS_PRESETS, atlasHref, SITE } from "@/v2/nav";
+import { ATLAS_PRESETS, atlasHref, PAGES } from "@/v2/nav";
 import {
   Caption,
   Essentiel,
@@ -555,7 +555,7 @@ function Body() {
         <NextCard title="Raconter ce dont vous vous souvenez">
           Pour signaler un atelier disparu, un garage ou une décharge, il suffit
           d’un lieu, d’une époque et d’une activité.{" "}
-          <Link href={SITE.inventaire}>Proposer un lieu à l’inventaire</Link>
+          <Link href={PAGES.inventaire}>Proposer un lieu à l’inventaire</Link>
         </NextCard>
       </Next>
 

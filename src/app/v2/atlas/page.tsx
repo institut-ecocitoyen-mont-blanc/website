@@ -4,7 +4,7 @@ import AtlasClient from "@/atlas/AtlasClient";
 import AtlasShortcuts from "@/v2/components/AtlasShortcuts";
 import { tilt } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
-import { SITE } from "@/v2/nav";
+import { ROUTES } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Cartes et données",
@@ -24,7 +24,7 @@ export default function V2Atlas() {
         </h1>
         <AtlasShortcuts />
         <p className={cx("atl__more")}>
-          <Link href={SITE.carte}>L’inventaire seul, avec ses filtres</Link>
+          <Link href={ROUTES.carte}>L’inventaire seul, avec ses filtres</Link>
         </p>
       </div>
       <div className={cx("atl__frame")}>

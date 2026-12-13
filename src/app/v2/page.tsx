@@ -15,7 +15,7 @@ import {
   getPassyPm25,
 } from "@/v2/lib/content";
 import { getContributions } from "@/v2/lib/contributions";
-import { ATLAS_PRESETS, atlasHref, ROUTES, SITE, TABS } from "@/v2/nav";
+import { ATLAS_PRESETS, atlasHref, ROUTES, TABS } from "@/v2/nav";
 
 const DOOR_TILTS = [-2.4, 1.6, -1.4, 2.2];
 const POSTER_TILTS = [-1.2, 0.8, -0.6];
@@ -278,7 +278,7 @@ export default async function V2Home() {
               >
                 Actualités
               </h2>
-              <Link href={SITE.actualites}>
+              <Link href={ROUTES.actualites}>
                 Toutes les actualités
                 <ArrowRight
                   className={cx("ico")}

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CrossLink, PageHero, tilt } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
-import { EXTERNAL, ROUTES, SITE, SOCIALS } from "@/v2/nav";
+import { COLLEGES } from "@/v2/lib/colleges";
+import { EXTERNAL, ROUTES, SOCIALS } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Soutenir l’Institut",
@@ -39,17 +40,6 @@ const ACTIONS = [
 ];
 
 const ACTION_TILTS = [-2.4, 1.6, -1.4];
-
-// The seven colleges of the Institut's governance, described on the “À propos” page.
-const COLLEGES = [
-  "Habitants",
-  "Scientifiques",
-  "Jeunes",
-  "Praticiens de santé",
-  "Experts",
-  "Entreprises",
-  "Associations",
-];
 
 export default function V2Soutenir() {
   return (
@@ -99,10 +89,10 @@ export default function V2Soutenir() {
               </p>
               <p className={cx("tags")}>
                 {COLLEGES.map((college) => (
-                  <span key={college}>{college}</span>
+                  <span key={college.id}>{college.title}</span>
                 ))}
               </p>
-              <Link href={SITE.institut} className={cx("more")}>
+              <Link href={`${ROUTES.institut}#colleges`} className={cx("more")}>
                 Le rôle de chaque collège
                 <ArrowRight
                   className={cx("ico")}

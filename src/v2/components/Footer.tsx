@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Facebook, Instagram, Linkedin, Mail, Youtube } from "lucide-react";
 import { cx } from "@/v2/cx";
 import { getPartners } from "@/v2/lib/content";
-import { EXTERNAL, ROUTES, SITE, SOCIALS, TABS } from "@/v2/nav";
+import { CURRENT_SITE, EXTERNAL, PAGES, ROUTES, SOCIALS, TABS } from "@/v2/nav";
 import { Logo } from "./ui";
 
 const SOCIAL_ICONS = {
@@ -14,16 +14,16 @@ const SOCIAL_ICONS = {
 } as const;
 
 const INSTITUTE_LINKS = [
-  { label: "Qui sommes-nous", href: SITE.institut },
+  { label: "Qui sommes-nous", href: ROUTES.institut },
   { label: "Agenda", href: ROUTES.agenda },
-  { label: "Actualités", href: SITE.actualites },
-  { label: "Tous nos travaux", href: SITE.projets },
+  { label: "Actualités", href: ROUTES.actualites },
+  { label: "Tous nos travaux", href: ROUTES.projets },
 ];
 
 // Files, not pages: plain links, so the router does not try to prefetch them.
 const DOCUMENTS = [
-  { label: "Charte", href: SITE.charte },
-  { label: "Règlement intérieur", href: SITE.reglement },
+  { label: "Charte", href: PAGES.charte },
+  { label: "Règlement intérieur", href: PAGES.reglement },
 ];
 
 export default async function Footer() {
@@ -124,11 +124,11 @@ export default async function Footer() {
         <p className={cx("foot__legal")}>
           <span>
             Aperçu de la nouvelle version du site.{" "}
-            <Link href={SITE.home}>Revenir au site actuel</Link>
+            <Link href={CURRENT_SITE}>Revenir au site actuel</Link>
           </span>
           <span>
-            <Link href={SITE.mentions}>Mentions légales</Link> ·{" "}
-            <Link href={SITE.confidentialite}>Confidentialité</Link>
+            <Link href={ROUTES.mentions}>Mentions légales</Link> ·{" "}
+            <Link href={ROUTES.confidentialite}>Confidentialité</Link>
           </span>
         </p>
       </div>

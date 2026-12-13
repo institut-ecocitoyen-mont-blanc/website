@@ -4,7 +4,7 @@ import { ATLAS_DATA_URL, expandSnapshot } from "@/atlas/lib/published-data";
 import { formatFrenchDate } from "@/lib/date";
 import { fetchAllPollutionSites } from "@/lib/google-sheets";
 import { getNewsItems } from "@/lib/news";
-import type { Theme } from "@/v2/nav";
+import { postHref, type Theme } from "@/v2/nav";
 
 const PARIS = "Europe/Paris";
 const dayParts = new Intl.DateTimeFormat("fr-FR", {
@@ -21,6 +21,9 @@ const timeParts = new Intl.DateTimeFormat("fr-FR", {
 });
 // en-CA formats as YYYY-MM-DD, which sorts as text.
 const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: PARIS });
+
+/** YYYY-MM-DD, in Paris time. */
+export const parisDay = (date: Date) => dayKey.format(date);
 
 const part = (parts: Intl.DateTimeFormatPart[], type: string) =>
   parts.find((item) => item.type === type)?.value ?? "";
@@ -42,7 +45,7 @@ function formatTime(date: Date) {
   return minute === "00" ? `${hour}h` : `${hour}h${minute}`;
 }
 
-type EventDocument = {
+export type EventDocument = {
   title: string;
   description?: string;
   slug: string;
@@ -79,17 +82,21 @@ const CATEGORY_THEMES: Record<string, Theme> = {
 const plain = (value: string) =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-function eventTheme(event: EventDocument): Theme {
+/** The colour of a CMS document: lichen, else its first topic, else air. */
+export function themeOf(
+  title: string,
+  categories: { value: string }[] = [],
+): Theme {
   // Lichens have their own colour in the Institut's posts.
-  if (plain(event.title).includes("lichen")) return "lichen";
-  for (const category of event.categories ?? []) {
+  if (plain(title).includes("lichen")) return "lichen";
+  for (const category of categories) {
     const theme = CATEGORY_THEMES[plain(category.value)];
     if (theme) return theme;
   }
   return "air";
 }
 
-function toAgendaEvent(event: EventDocument): AgendaEvent {
+export function toAgendaEvent(event: EventDocument): AgendaEvent {
   const startsAt = new Date(event.publishedAt);
   const split = event.title.match(/^\s*([^:]{3,30}?)\s*:\s*(\S.*)$/);
   const isMardi = /mardis de l.institut/i.test(
@@ -98,11 +105,11 @@ function toAgendaEvent(event: EventDocument): AgendaEvent {
 
   return {
     slug: event.slug,
-    href: `/actualites/${event.slug}`,
+    href: postHref(event.slug),
     kind: split ? split[1] : "Rendez-vous",
     title: (split ? split[2] : event.title).trim(),
     series: isMardi ? "Les Mardis de l’Institut" : null,
-    theme: eventTheme(event),
+    theme: themeOf(event.title, event.categories),
     day: formatDay(startsAt),
     date: formatFrenchDate(startsAt),
     iso: dayKey.format(startsAt),
@@ -144,6 +151,7 @@ export function getAgenda(now = new Date()) {
 
 export interface NewsEntry {
   slug: string;
+  kind: "actualite" | "presse";
   title: string;
   description: string | null;
   date: string;
@@ -154,19 +162,19 @@ export interface NewsEntry {
   external: boolean;
 }
 
-/** Latest news and press items. Events have their own lists. */
-export function getNews(limit: number): NewsEntry[] {
+/** News and press items, latest first. Events have their own lists. */
+export function getNews(limit?: number): NewsEntry[] {
   return getNewsItems()
     .filter((item) => item.kind !== "evenement")
     .slice(0, limit)
     .map((item) => ({
       slug: item.slug,
+      kind: item.kind === "presse" ? "presse" : "actualite",
       title: item.title,
       description: item.description?.trim() || null,
       date: formatFrenchDate(item.publishedAt),
       iso: dayKey.format(item.publishedAt),
-      href:
-        item.kind === "presse" ? item.lien || null : `/actualites/${item.slug}`,
+      href: item.kind === "presse" ? item.lien || null : postHref(item.slug),
       external: item.kind === "presse",
     }));
 }

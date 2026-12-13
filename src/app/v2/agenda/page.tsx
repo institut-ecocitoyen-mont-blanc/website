@@ -6,7 +6,7 @@ import { Rows } from "@/v2/components/Rows";
 import { PageHero, tilt } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getAgenda, type AgendaEvent } from "@/v2/lib/content";
-import { SITE } from "@/v2/nav";
+import { PAGES } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -33,7 +33,7 @@ export default function V2Agenda() {
       when: "Chaque mercredi",
       title: "Permanence de l’Institut",
       text: "De 10h à 17h au local Pep’s, 21 avenue Joseph Thoret à Passy. Horaires modulables selon vos demandes.",
-      href: SITE.permanence,
+      href: PAGES.permanence,
     },
     // A dated conference replaces this row as soon as it is in the CMS.
     ...(upcoming.some(isMardi)
@@ -43,7 +43,7 @@ export default function V2Agenda() {
             when: "Premier mardi du mois",
             title: "Les Mardis de l’Institut",
             text: "Un cycle de conférences mensuelles sur la qualité de l’air et les pollutions, au Mountain Store de Passy. Gratuit, sans inscription.",
-            href: SITE.mardis,
+            href: PAGES.mardis,
           },
         ]),
   ];

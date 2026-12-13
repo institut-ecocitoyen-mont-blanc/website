@@ -10,7 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import AtlasDetailDialog from "@/atlas/components/AtlasDetailDialog";
 import AtlasInventoryDetails from "@/atlas/components/AtlasInventoryDetails";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import {
   AlertTriangle,
@@ -151,6 +151,8 @@ export default function CarteClient({
 }: CarteClientProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
+  // The map is mounted on /carte and on the redesign preview: stay on the page it is on.
+  const pathname = usePathname();
   const [selectedSite, setSelectedSite] = useState<PollutionSiteBase | null>(
     null,
   );
@@ -438,11 +440,11 @@ export default function CarteClient({
   const replaceSearchParams = useCallback(
     (params: URLSearchParams) => {
       const queryString = params.toString();
-      router.replace(queryString ? "/carte?" + queryString : "/carte", {
+      router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
         scroll: false,
       });
     },
-    [router],
+    [pathname, router],
   );
 
   const getCurrentSearchParams = useCallback(() => {

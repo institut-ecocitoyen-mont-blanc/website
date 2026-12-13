@@ -14,7 +14,11 @@ export type Theme =
   | "mesure"
   | "sante";
 
-/** Pages of the redesign. They live under /v2 until they replace the current site. */
+/**
+ * Pages of the redesign. They live under /v2 until they replace the current
+ * site. A page that replaces one of the current site keeps its address, so
+ * going live only drops the /v2 prefix.
+ */
 export const ROUTES = {
   home: "/v2",
   comprendre: "/v2/comprendre",
@@ -22,28 +26,37 @@ export const ROUTES = {
   participer: "/v2/sciences-participatives",
   soutenir: "/v2/soutenir",
   agenda: "/v2/agenda",
+  institut: "/v2/a-propos",
+  actualites: "/v2/actualites",
+  projets: "/v2/projets",
+  carte: "/v2/carte",
+  mentions: "/v2/mentions-legales",
+  confidentialite: "/v2/politique-de-confidentialite",
 } as const;
 
-/** Pages of the current site that the new navigation still leads to. */
-export const SITE = {
-  home: "/",
-  institut: "/a-propos",
-  actualites: "/actualites",
-  projets: "/projets",
-  carte: "/carte",
-  inventaire: "/projets/livre-blanc-pollutions-polluants",
-  livreBlanc: "/projets/livre-blanc-etudes-documents",
-  lichens: "/projets/lichens",
-  ateliers:
-    "/actualites/journee-d-etude-participative-en-vallee-de-l-arve-quand-science-et-citoyennete-dialoguent-autour-des-pollutions",
-  permanence:
-    "/actualites/nouvelle-permanence-a-l-institut-eco-citoyen-du-pays-du-mont-blanc",
-  mardis: "/actualites/les-mardis-de-l-institut",
+/** A news item or an event of the CMS. */
+export const postHref = (slug: string) => `${ROUTES.actualites}/${slug}`;
+/** A project of the CMS. */
+export const projectHref = (slug: string) => `${ROUTES.projets}/${slug}`;
+
+/** CMS pages and files the navigation points to. */
+export const PAGES = {
+  inventaire: projectHref("livre-blanc-pollutions-polluants"),
+  livreBlanc: projectHref("livre-blanc-etudes-documents"),
+  lichens: projectHref("lichens"),
+  ateliers: postHref(
+    "journee-d-etude-participative-en-vallee-de-l-arve-quand-science-et-citoyennete-dialoguent-autour-des-pollutions",
+  ),
+  permanence: postHref(
+    "nouvelle-permanence-a-l-institut-eco-citoyen-du-pays-du-mont-blanc",
+  ),
+  mardis: postHref("les-mardis-de-l-institut"),
   charte: "/Charte.pdf",
   reglement: "/Reglement_Interieur.pdf",
-  mentions: "/mentions-legales",
-  confidentialite: "/politique-de-confidentialite",
 } as const;
+
+/** The current site, which the footer offers to go back to. */
+export const CURRENT_SITE = "/";
 
 const HELLOASSO =
   "https://www.helloasso.com/associations/institut-ecocitoyen-de-recherche-et-d-action-environnementale-du-pays-du-mont-blanc";
@@ -148,7 +161,7 @@ export const TABS: Tab[] = [
       {
         label: "Le Livre blanc",
         detail: "L’état des connaissances sur la vallée, en préparation",
-        href: SITE.livreBlanc,
+        href: PAGES.livreBlanc,
       },
     ],
     feature: {
@@ -209,12 +222,12 @@ export const TABS: Tab[] = [
       {
         label: fr("Inventaire : proposer un lieu"),
         detail: "Ouvert",
-        href: SITE.inventaire,
+        href: PAGES.inventaire,
       },
       {
         label: fr("Livre blanc : transmettre une étude"),
         detail: "Collecte en cours",
-        href: SITE.livreBlanc,
+        href: PAGES.livreBlanc,
       },
       {
         label: fr("Lichens : observer l’air"),
@@ -235,7 +248,7 @@ export const TABS: Tab[] = [
     feature: {
       kicker: "Ouvert en ce moment",
       title: "Proposer un lieu pour l’inventaire",
-      href: SITE.inventaire,
+      href: PAGES.inventaire,
     },
   },
   {
@@ -284,7 +297,7 @@ export const TABS: Tab[] = [
 
 /** Secondary navigation, above the tabs and in the footer. */
 export const SECONDARY: NavLink[] = [
-  { label: "L’Institut", href: SITE.institut },
+  { label: "L’Institut", href: ROUTES.institut },
   { label: "Agenda", href: ROUTES.agenda },
-  { label: "Actualités", href: SITE.actualites },
+  { label: "Actualités", href: ROUTES.actualites },
 ];
