@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Jost, Montserrat } from "next/font/google";
 import { SITE_NAME } from "@/lib/seo";
 import { FitLabels } from "@/v2/components/FitLabels";
+import { fitLabels } from "@/v2/lib/fit-labels";
 import Footer from "@/v2/components/Footer";
 import Header from "@/v2/components/Header";
 import { cx } from "@/v2/cx";
@@ -16,6 +17,15 @@ const montserrat = Montserrat({
   variable: "--font-montserrat",
 });
 const jost = Jost({ subsets: ["latin"], variable: "--font-jost" });
+
+const LABEL = `.${cx("lab")}`;
+// Runs where it stands in the HTML, once the page content above it is parsed
+// and before the first paint, so labels never show their unshaped box. It runs
+// again when the fonts arrive, even if React has not started yet.
+const SHAPE_LABELS = `(function(fit, selector) {
+  fit(selector);
+  if (document.fonts) document.fonts.ready.then(function() { fit(selector); });
+})(${fitLabels.toString()}, ${JSON.stringify(LABEL)});`;
 
 // The redesign is previewed here before it replaces the current site. It must
 // stay out of search engines: no indexing, no canonical, no social card, and
@@ -43,8 +53,9 @@ export default function V2Layout({
     >
       <Header />
       {children}
+      <script dangerouslySetInnerHTML={{ __html: SHAPE_LABELS }} />
       <Footer />
-      <FitLabels />
+      <FitLabels selector={LABEL} />
     </div>
   );
 }

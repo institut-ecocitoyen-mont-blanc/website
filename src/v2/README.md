@@ -23,8 +23,11 @@ can open `/v2`. Search engines must not list it.
   through `cx()`, which throws on a name the stylesheet doesn't define.
 - Labels (`.lab`) copy the social posts. In a stack, the second label lies
   under its neighbours. A label whose text wraps gets a background that hugs
-  each line, centred, drawn by `components/FitLabels.tsx`, mounted once in the
-  layout. CSS alone keeps a wrapped label in one box at its full width.
+  each line, centred, drawn by `lib/fit-labels.ts`. CSS alone keeps a wrapped
+  label in one box at its full width. The layout inlines that function as a
+  script after the page content, so labels are shaped before the first paint,
+  and `components/FitLabels.tsx` reshapes them when fonts load, the window
+  resizes or labels are added. The function must stay self-contained.
 - `/v2/atlas` mounts the existing atlas (`src/atlas`) unchanged, under layer
   shortcuts that write the same `layers` URL parameter as its checkboxes.
 
