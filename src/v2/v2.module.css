@@ -49,7 +49,11 @@
 .site .lab--caps { font-family: var(--caps); font-weight: 700; text-transform: uppercase; letter-spacing: .025em; }
 .site .lab--pale { background: var(--tl, var(--grey)); color: var(--ink); }
 .site .lab--white { background: #fff; color: var(--td, var(--blue)); }
-.site .stack { display: flex; flex-direction: column; align-items: flex-start; }
+/* As in the social posts, each label of a stack sits on top of the one below it. */
+.site .stack { display: flex; flex-direction: column; align-items: flex-start; isolation: isolate; }
+.site .stack > :nth-child(1) { z-index: 3; }
+.site .stack > :nth-child(2) { z-index: 2; }
+.site .stack > :nth-child(3) { z-index: 1; }
 .site .stack > .lab + .lab { margin-top: -.1em; }
 .site .dots { border: 0; border-top: 3px dotted currentColor; opacity: .5; margin: 0; }
 .site .smile { display: block; width: 3.4em; height: auto; color: var(--t, var(--skyd)); }
