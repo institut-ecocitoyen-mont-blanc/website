@@ -92,6 +92,10 @@ humain, on retire l'effet.
   deux temps** (« La phrase a l'air complète. Il lui manque presque tout. »).
 - **La question suivie de sa réponse**, plus d'une fois par article (les
   `<Guess>` et le quiz ne comptent pas).
+- **Le participe qui traîne** en fin de phrase (« …, soulignant que… »,
+  « …, montrant ainsi… »). On fait deux phrases.
+- **La source vague** (« de nombreuses études montrent », « les experts
+  estiment »). On nomme qui dit quoi, avec sa référence.
 - **Le compte annoncé** (« trois repères », « cinq réglages ») et le rythme par
   trois quand la source ne donne pas trois éléments.
 - « Et » ou « Mais » en tête de phrase en série, « Autrement dit », « En
@@ -101,9 +105,13 @@ humain, on retire l'effet.
   « essentiel », « majeur », « par ailleurs », « en effet », « il est important
   de noter », « non seulement… mais aussi », la morale en fin de section.
 
-Le remède n'est ni la phrase longue ni le style administratif : un seul lien
-logique par phrase, pas de chaîne de subordonnées, pas d'empilement de noms
-abstraits, pas de prudence ajoutée que la source ne porte pas. Quand une
+Le meilleur remède est le concret : un lieu de la vallée, une date, un chiffre
+sourcé, un organisme nommé. Retirer les tics ne suffit pas si le texte reste
+général.
+
+La phrase longue et le style administratif ne sont pas des remèdes. On garde un
+seul lien logique par phrase, sans chaîne de subordonnées, sans empilement de
+noms abstraits, sans prudence ajoutée que la source ne porte pas. Quand une
 réécriture se lit moins facilement que l'original, on garde l'original et on
 retire seulement l'effet. Repères pour un article : 16 mots par phrase en
 moyenne au plus, aucune phrase de plus de 25 mots sauf une énumération, moins
