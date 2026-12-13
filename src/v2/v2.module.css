@@ -60,6 +60,7 @@
 .site .btn { display: inline-flex; align-items: center; gap: .5em; font: 700 15px/1 var(--caps); padding: .95em 1.25em; border-radius: .85em; background: var(--blue); color: #fff; transition: transform .15s; }
 .site .btn:hover { transform: translateY(-2px) rotate(-1deg); }
 .site .btn--white { background: #fff; color: var(--deep); }
+.site .btn--line { background: none; color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
 .site .btn--ghost { background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 2px #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .site .chip { display: inline-flex; align-items: center; gap: .4em; font: 700 11.5px/1.25 var(--caps); letter-spacing: .06em; text-transform: uppercase; padding: .42em .7em; border-radius: .6em; background: var(--tp, var(--skyp)); color: var(--td, var(--blue)); }
 .site .chip.off { background: var(--cream); color: var(--ink2); }
@@ -188,7 +189,8 @@
 .site .moment__go { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin: 26px 0 30px; }
 .site .moment__go small { font-size: 16px; color: var(--ink2); }
 .site .paths { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; font-size: 16px; }
-.site .paths b { font: 700 12px/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+/* The title takes its own line, so the chips wrap under it and not beside it. */
+.site .paths b { flex-basis: 100%; margin-bottom: 4px; font: 700 12px/1 var(--caps); letter-spacing: .08em; text-transform: uppercase; }
 .site .paths .chip { background: #fff; font-size: 12px; padding: .7em .9em; }
 .site .chart { background: #fff; border-radius: 26px; padding: 28px 28px 22px; box-shadow: 0 14px 40px rgba(29,106,178,.14); transform: rotate(1.2deg); }
 .site .chart h3 { font: 700 13px/1.3 var(--caps); letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
@@ -409,6 +411,10 @@
   .site .door { padding: 0 20px 20px; }
   .site .band { padding: 64px 0; }
   .site .moment__grid { grid-template-columns: 1fr; gap: 40px; }
+  /* The chips stretch to fill their row, so a chip that wraps alone spans the
+     row instead of sitting in a corner. */
+  .site .paths .chip { flex: 1 1 auto; justify-content: center; }
+  .site .moment__go .btn { flex: 1 1 100%; justify-content: center; }
   .site .qlab { margin-left: -6px; }
   .site .moment__lead, .site .join__lead, .site .give__lead { font-size: 19px; }
   .site .chart { padding: 20px 16px 16px; transform: rotate(.6deg); }

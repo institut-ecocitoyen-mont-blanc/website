@@ -12,7 +12,9 @@ d'en écrire un autre.
 - Un dossier par article : `src/v2/articles/<slug>/index.tsx`. Il exporte par
   défaut `{ meta, Body }` (type `Article` de [`types.ts`](./types.ts)).
 - [`registry.ts`](./registry.ts) liste les articles et les trois parcours de
-  lecture. Un article y est ajouté une fois, à sa création.
+  lecture. Un article y est ajouté une fois, à sa création. Les parcours
+  s'affichent sur la page Comprendre et sous « Par où commencer ? » à
+  l'accueil, où chacun ouvre son premier article lisible.
 - L'adresse est à plat : `/v2/comprendre/<slug>`. La porte (Air, Eau, Sols,
   Santé, Lire une mesure) est une étiquette, pas un dossier.
 - `meta.status` décide de ce qui est visible :

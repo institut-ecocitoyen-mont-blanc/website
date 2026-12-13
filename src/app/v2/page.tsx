@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { getArticle, isReadable, PATHS } from "@/v2/articles/registry";
+import { articleHref } from "@/v2/articles/types";
 import { PmChart } from "@/v2/components/PmChart";
 import { Poster } from "@/v2/components/Poster";
 import { Rows } from "@/v2/components/Rows";
@@ -18,6 +20,19 @@ import { ATLAS_PRESETS, atlasHref, ROUTES, SITE, TABS } from "@/v2/nav";
 const DOOR_TILTS = [-2.4, 1.6, -1.4, 2.2];
 const POSTER_TILTS = [-1.2, 0.8, -0.6];
 
+/** The article behind « La question du moment ». */
+const MOMENT = "particules-fines";
+
+/** Where a reading path starts: its first readable article, else the list of paths. */
+function pathStart(steps: string[]) {
+  const first = steps
+    .map((slug) => getArticle(slug))
+    .find((article) => article && isReadable(article));
+  return first
+    ? articleHref(first.meta.slug)
+    : `${ROUTES.comprendre}#parcours`;
+}
+
 export default async function V2Home() {
   const [mappedSites, pm25] = await Promise.all([
     getMappedSiteCount(),
@@ -30,6 +45,8 @@ export default async function V2Home() {
   const news = getNews(3);
   const contributions = getContributions(mappedSites).slice(0, 3);
   const airOnMap = atlasHref(ATLAS_PRESETS.air);
+  const moment = getArticle(MOMENT);
+  const momentReadable = moment !== undefined && isReadable(moment);
 
   return (
     <main className={cx("type")}>
@@ -131,30 +148,40 @@ export default async function V2Home() {
               {pm25 ? ` depuis ${pm25[0].year}` : ""}.
             </p>
             <p className={cx("moment__go")}>
-              <Link href={airOnMap} className={cx("btn")}>
+              {momentReadable && (
+                <Link href={articleHref(MOMENT)} className={cx("btn")}>
+                  Lire l’article
+                  <ArrowRight
+                    className={cx("ico")}
+                    size={18}
+                    aria-hidden="true"
+                  />
+                </Link>
+              )}
+              <Link
+                href={airOnMap}
+                className={cx("btn", momentReadable && "btn--line")}
+              >
+                <MapPin className={cx("ico")} size={18} aria-hidden="true" />
                 Voir les mesures sur la carte
-                <ArrowRight
-                  className={cx("ico")}
-                  size={18}
-                  aria-hidden="true"
-                />
               </Link>
-              <small>L’article est en cours d’écriture.</small>
+              {!momentReadable && (
+                <small>L’article est en cours d’écriture.</small>
+              )}
             </p>
             <hr className={cx("dots")} />
+            {/* Each path opens on its first article, whose ending leads to the next one. */}
             <p className={cx("paths")}>
-              <b>Trois parcours</b>
-              {["Je débute", "L’hiver dans la vallée", "Mon eau"].map(
-                (path) => (
-                  <Link
-                    key={path}
-                    href={`${ROUTES.comprendre}#parcours`}
-                    className={cx("chip")}
-                  >
-                    {path}
-                  </Link>
-                ),
-              )}
+              <b>Par où commencer&nbsp;?</b>
+              {PATHS.map((path) => (
+                <Link
+                  key={path.title}
+                  href={pathStart(path.steps)}
+                  className={cx("chip")}
+                >
+                  {path.title}
+                </Link>
+              ))}
             </p>
           </div>
           {pm25 && (
