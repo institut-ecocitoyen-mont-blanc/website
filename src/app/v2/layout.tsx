@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Jost, Montserrat } from "next/font/google";
 import { SITE_NAME } from "@/lib/seo";
+import { FitLabels } from "@/v2/components/FitLabels";
 import Footer from "@/v2/components/Footer";
 import Header from "@/v2/components/Header";
 import { cx } from "@/v2/cx";
@@ -43,6 +44,7 @@ export default function V2Layout({
       <Header />
       {children}
       <Footer />
+      <FitLabels />
     </div>
   );
 }
