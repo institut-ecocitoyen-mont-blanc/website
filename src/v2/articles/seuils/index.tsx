@@ -143,11 +143,9 @@ function Body() {
         </p>
         <p>
           Pour les particules PM10, la limite européenne en vigueur est de 40{" "}
-          <Term def="Microgrammes par mètre cube : la masse de polluant contenue dans un cube d’air d’un mètre de côté. Un microgramme vaut un millionième de gramme.">
-            µg/m³
-          </Term>{" "}
-          en moyenne sur l’année. Sur une journée, elle est de 50 µg/m³ en
-          moyenne, à ne pas dépasser plus de 35 fois par an.
+          <Term id="microgramme-par-metre-cube">µg/m³</Term> en moyenne sur
+          l’année. Sur une journée, elle est de 50 µg/m³ en moyenne, à ne pas
+          dépasser plus de 35 fois par an.
           <Ref n={S.directive2024} />
         </p>
         <Piege>
@@ -169,11 +167,9 @@ function Body() {
           partir de quel niveau on observe des effets sur la santé. Un groupe
           d’experts passe en revue les études publiées.
           <Ref n={S.whoReport} /> Pour chaque polluant, le{" "}
-          <Term def="Le niveau d’exposition le plus faible pour lequel l’OMS juge prouvés des effets nocifs sur la santé. Il n’a pas de force juridique.">
-            niveau recommandé
-          </Term>{" "}
-          correspond à l’exposition la plus faible pour laquelle des effets
-          nocifs sont prouvés.
+          <Term id="niveau-recommande">niveau recommandé</Term> correspond à
+          l’exposition la plus faible pour laquelle des effets nocifs sont
+          prouvés.
           <Ref n={S.whoSummary} />
         </p>
         <p>
@@ -220,10 +216,7 @@ function Body() {
         <p>
           Le législateur cherche à savoir quel niveau on peut exiger de tous, et
           pour quelle date. En Europe, le Parlement et le Conseil fixent ce
-          niveau dans une{" "}
-          <Term def="Un texte européen qui fixe un résultat à atteindre. Chaque État doit ensuite l’inscrire dans son propre droit avant une date fixée : c’est la transposition.">
-            directive
-          </Term>
+          niveau dans une <Term id="directive">directive</Term>
           . La dernière date d’octobre 2024.
           <Ref n={S.directive2024} /> En France, les normes sont fixées par
           décret, après avis de l’Anses, l’agence nationale de sécurité
@@ -236,9 +229,7 @@ function Body() {
           La <strong>valeur cible</strong> est à atteindre « dans la mesure du
           possible ». C’est le cas pour l’ozone.
           <Ref n={S.directive2024} /> C’est aussi le cas du{" "}
-          <Term def="Une molécule de la famille des hydrocarbures aromatiques polycycliques, dosée dans les particules PM10. Elle se compte en nanogrammes par mètre cube (ng/m³) : un nanogramme vaut un millième de microgramme.">
-            benzo(a)pyrène
-          </Term>
+          <Term id="benzo-a-pyrene">benzo(a)pyrène</Term>
           , suivi comme traceur du risque de cancer lié à sa famille de
           polluants.
           <Ref n={S.directive2004} />
@@ -305,12 +296,10 @@ function Body() {
         </p>
         <p>
           En juillet 2020, le Conseil d’État a prononcé contre l’État une{" "}
-          <Term def="Une somme que le juge fait payer tant que sa décision n’est pas exécutée.">
-            astreinte
-          </Term>{" "}
-          de 10 millions d’euros par semestre de retard. La vallée de l’Arve en
-          a été exceptée en raison de son{" "}
-          <Term def="Un plan approuvé par arrêté du préfet, qui fixe les mesures à prendre sur un territoire pour améliorer la qualité de l’air. Celui de la vallée de l’Arve date de 2012 et a été révisé en 2019.">
+          <Term id="astreinte">astreinte</Term> de 10 millions d’euros par
+          semestre de retard. La vallée de l’Arve en a été exceptée en raison de
+          son{" "}
+          <Term id="plan-de-protection-de-l-atmosphere">
             plan de protection de l’atmosphère
           </Term>
           , adopté en avril 2019. Selon le Conseil d’État, ce plan comportait «

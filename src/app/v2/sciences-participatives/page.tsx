@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Map } from "lucide-react";
-import { CrossLink, PageHero, tilt } from "@/v2/components/ui";
+import { CrossLink, PageHero, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getMappedSiteCount } from "@/v2/lib/content";
 import { getContributions } from "@/v2/lib/contributions";
@@ -26,9 +26,10 @@ export default async function V2SciencesParticipatives() {
   const contributions = getContributions(mappedSites);
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="lichen"
+        photo="workshop"
         title="Sciences participatives"
         subtitle="Ce que vous savez compte"
         lead="Un lieu, une observation, un document, une question : la recherche de l’Institut se construit avec les habitants."
@@ -37,7 +38,7 @@ export default async function V2SciencesParticipatives() {
       <section className={cx("pg pg--tint")} data-t="lichen">
         <div className={cx("wrap")}>
           <div className={cx("pg__h")}>
-            <h2 className={cx("lab lab--serif")} style={tilt(-1.6)}>
+            <h2 className={cx("lab lab--serif")} {...labelProps(-1.6)}>
               En ce moment
             </h2>
             <p>Les contributions ouvertes d’abord.</p>
@@ -89,7 +90,7 @@ export default async function V2SciencesParticipatives() {
       <section id="resultats" className={cx("pg anchor")} data-t="lichen">
         <div className={cx("wrap")}>
           <div className={cx("pg__h")}>
-            <h2 className={cx("lab lab--serif lab--pale")} style={tilt(1.2)}>
+            <h2 className={cx("lab lab--serif lab--pale")} {...labelProps(1.2)}>
               Ce que deviennent vos contributions
             </h2>
           </div>

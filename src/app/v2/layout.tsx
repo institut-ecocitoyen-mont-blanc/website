@@ -6,6 +6,7 @@ import { fitLabels } from "@/v2/lib/fit-labels";
 import Footer from "@/v2/components/Footer";
 import Header from "@/v2/components/Header";
 import { cx } from "@/v2/cx";
+import { getAgenda } from "@/v2/lib/content";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -47,11 +48,14 @@ export const metadata: Metadata = {
 export default function V2Layout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const { upcoming, past } = getAgenda();
+  const eventPaths = [...upcoming, ...past].map((event) => event.href);
+
   return (
     <div
       className={`${fraunces.variable} ${montserrat.variable} ${jost.variable} ${cx("site")}`}
     >
-      <Header />
+      <Header eventPaths={eventPaths} />
       {children}
       <script dangerouslySetInnerHTML={{ __html: SHAPE_LABELS }} />
       <Footer />

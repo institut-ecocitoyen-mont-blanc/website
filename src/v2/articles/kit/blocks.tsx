@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { tilt } from "@/v2/components/ui";
+import { labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
 import type { SourceEntry } from "../types";
@@ -20,7 +20,7 @@ export function Essentiel({ children }: { children: ReactNode }) {
       <h2
         id="essentiel"
         className={`${cx("lab lab--caps")} ${ax("card__title")}`}
-        style={tilt(-1.5)}
+        {...labelProps(-1.5)}
       >
         L’essentiel en 30 secondes
       </h2>
@@ -115,7 +115,7 @@ export function Limits({ children }: { children: ReactNode }) {
       <h2
         id="limites"
         className={`${cx("lab lab--caps lab--pale")} ${ax("card__title")}`}
-        style={tilt(1.2)}
+        {...labelProps(1.2)}
       >
         Ce que cet article ne dit pas
       </h2>

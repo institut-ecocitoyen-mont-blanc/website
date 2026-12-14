@@ -149,6 +149,7 @@
 .term { position: relative; display: inline-block; }
 .term > button { border-bottom: 2px dotted var(--td); line-height: 1.2; cursor: help; }
 .tip { position: absolute; z-index: 6; left: var(--shift, 0px); top: calc(100% + 8px); width: max-content; max-width: min(320px, calc(100vw - 40px)); padding: 11px 14px; border-radius: 12px; background: var(--navy); color: #fff; font: 400 15px/1.45 var(--body); text-align: left; box-shadow: 0 8px 26px rgba(3, 25, 50, .3); }
+.tip a { display: block; width: fit-content; margin-top: 8px; padding: 4px 0; font: 700 13px/1.2 var(--caps); color: #fff; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 
 /* ── What next ── */
 .next { display: grid; gap: 12px; margin: 1.2em 0; }

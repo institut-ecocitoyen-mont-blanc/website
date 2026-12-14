@@ -2,6 +2,7 @@ import {
   ATLAS_URL_LAYERS,
   type AtlasUrlLayer,
 } from "@/atlas/lib/atlas-url-state";
+import { articleHref } from "./articles/types";
 import { fr } from "./lib/typo";
 
 export type Theme =
@@ -22,6 +23,7 @@ export type Theme =
 export const ROUTES = {
   home: "/v2",
   comprendre: "/v2/comprendre",
+  glossaire: "/v2/comprendre/glossaire",
   atlas: "/v2/atlas",
   participer: "/v2/sciences-participatives",
   soutenir: "/v2/soutenir",
@@ -114,6 +116,8 @@ export interface Tab {
   theme: Theme;
   label: string;
   href: string;
+  /** Other pages the tab leads to, which highlight it in the header. */
+  sections?: string[];
   /** What a resident has in mind when this tab is the right one. */
   question: string;
   description: string;
@@ -159,16 +163,21 @@ export const TABS: Tab[] = [
         href: `${ROUTES.comprendre}#lire-une-mesure`,
       },
       {
+        label: "Glossaire",
+        detail: "Les mots des articles, expliqués",
+        href: ROUTES.glossaire,
+      },
+      {
         label: "Le Livre blanc",
         detail: "L’état des connaissances sur la vallée, en préparation",
         href: PAGES.livreBlanc,
       },
     ],
     feature: {
-      kicker: "Premier article, à venir",
+      kicker: "À lire en premier",
       title: fr("Les particules fines, c’est quoi au juste ?"),
-      href: `${ROUTES.comprendre}#air`,
-      cta: "Voir la rubrique",
+      href: articleHref("particules-fines"),
+      cta: "Lire l’article",
     },
   },
   {
@@ -176,6 +185,7 @@ export const TABS: Tab[] = [
     theme: "cartes",
     label: "Cartes et données",
     href: ROUTES.atlas,
+    sections: [ROUTES.carte],
     question: fr("« Que sait-on de l’air ou de l’eau près de chez moi ? »"),
     description: `L’atlas rassemble ${ATLAS_URL_LAYERS.length} couches de données sur le Pays du Mont-Blanc.`,
     cta: "Ouvrir l’atlas",
@@ -212,6 +222,8 @@ export const TABS: Tab[] = [
     theme: "lichen",
     label: "Sciences participatives",
     href: ROUTES.participer,
+    // Projects are where contributions go.
+    sections: [ROUTES.projets],
     question: fr(
       "« Je connais un ancien atelier. Est-ce utile de le signaler ? »",
     ),

@@ -7,27 +7,42 @@ can open `/v2`. Search engines must not list it.
 
 - `src/app/v2/` holds the routes and their layout, which brings its own
   header, footer and fonts. New pages: home, `comprendre`, `comprendre/[slug]`,
-  `sciences-participatives`, `soutenir`, `agenda`. Pages that replace one of
-  the current site keep its address under `/v2`: `atlas`, `carte`, `a-propos`,
-  `actualites`, `actualites/[slug]` (news and events), `projets`,
-  `projets/[slug]`, `mentions-legales`, `politique-de-confidentialite`.
+  `comprendre/glossaire`, `sciences-participatives`, `soutenir`, `agenda`.
+  Pages that replace one of the current site keep its address under `/v2`:
+  `atlas`, `carte`, `a-propos`, `actualites`, `actualites/[slug]` (news and
+  events), `projets`, `projets/[slug]`, `mentions-legales`,
+  `politique-de-confidentialite`.
 - `articles/` holds the Comprendre articles: one folder per article, the kit
-  they are built with, and the registry that lists them and the reading paths.
+  they are built with, the registry that lists them and the reading paths, and
+  the glossary (`glossary.ts`) that every `<Term id>` reads its definition from.
+  The glossary page finds the articles that use a word by reading their
+  sources at build time (`glossary-usage.ts`).
   [`articles/README.md`](./articles/README.md) is the writing guide. After a
   build, `npm run report:style` measures the rhythm of each article against
   the guide's style targets.
 - `nav.ts` defines the four tabs, the secondary navigation and every link
   target. `ROUTES` are the preview pages, `postHref` and `projectHref` build
   the address of a CMS document, and `PAGES` names the documents and files the
-  navigation points to. `CURRENT_SITE` is the footer's only link out of the
-  preview.
+  navigation points to. A tab's `sections` are other pages that highlight it:
+  projects under Sciences participatives, the inventory map under Cartes et
+  données. Event pages live under `actualites/` but highlight Agenda: the
+  layout passes their addresses to the header. `CURRENT_SITE` is the footer's
+  only link out of the preview.
+- In the header, hovering a tab opens its panel. The keyboard opens it with
+  the toggle next to the tab, and the panel follows that toggle in the page,
+  so Tab moves into it. Escape closes it and returns focus to the toggle. A
+  skip link leads to `main#contenu`, which every page sets.
 - `lib/` is what the pages read at build time. `content.ts`: CMS events and
   news for the lists, the number of mapped inventory sites, the annual PM2.5
   means at Passy. `cms.ts`: the CMS documents shown as pages (a news item or
   an event, a project, the Institut's story, the legal pages), with their
   Markdown turned into HTML. `colleges.ts`: the seven colleges and what each
-  does. A source that can't be read hides its block instead of showing a
-  made-up value.
+  does. `recurring.ts`: the weekly permanence and the Mardis de l’Institut.
+  A source that can't be read hides its block instead of showing a made-up
+  value.
+- `PHOTOS` in `components/ui.tsx` lists the photos. A topic has its own
+  (`themePhoto`), and a page hero can pick another with `photo`, so sections
+  don't all open on the same mountain.
 - `v2.module.css` holds every style, scoped under `.site`. Class names go
   through `cx()`, which throws on a name the stylesheet doesn't define.
 - Labels (`.lab`) copy the social posts. In a stack, the second label lies
@@ -36,7 +51,11 @@ can open `/v2`. Search engines must not list it.
   label in one box at its full width. The layout inlines that function as a
   script after the page content, so labels are shaped before the first paint,
   and `components/FitLabels.tsx` reshapes them when fonts load, the window
-  resizes or labels are added. The function must stay self-contained.
+  resizes or labels are added. The function must stay self-contained. Since
+  the script writes the labels' style before React hydrates, every label
+  spreads `labelProps()` (from `components/ui.tsx`), which sets its tilt and
+  tells React not to check its attributes. A label without it brings back a
+  hydration warning on every page.
 - `/v2/atlas` mounts the existing atlas (`src/atlas`) unchanged, under layer
   shortcuts that write the same `layers` URL parameter as its checkboxes.
   `/v2/carte` mounts the inventory map of `/carte` the same way.
@@ -75,11 +94,14 @@ reads its `noindex`, and the bare URL can then be listed from an outside link.
   figures and quizzes.
 - Everything is computed at build time, including what the agenda counts as
   upcoming. An event stays under "À venir" until the first build after its day.
+  From that build on, its poster is greyed and dated in the past tense, its
+  page says "Événement passé", and it no longer leads the home page: the
+  permanence does when no dated event is coming up.
 - A poster reads its kind and title from the CMS title convention
   (`Conférence : titre`) and its series from a mention of the Mardis de
   l'Institut.
-- The two recurring rows of the agenda and the contribution statuses in
-  `lib/contributions.ts` are written in code, not in the CMS.
+- The recurring meetings in `lib/recurring.ts` and the contribution statuses
+  in `lib/contributions.ts` are written in code, not in the CMS.
 - The root layout still preloads Inter on the preview pages, which don't use it.
 
 ## Going live

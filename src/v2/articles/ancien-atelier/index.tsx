@@ -246,10 +246,7 @@ function Body() {
         title="Un point sur la carte signale une activité retrouvée dans les archives"
       >
         <p>
-          Cette carte de l’État, la{" "}
-          <Term def="Carte des anciens sites industriels et activités de service. L’État la dresse à partir d’archives. Elle se consulte sur le site Géorisques.">
-            CASIAS
-          </Term>
+          Cette carte de l’État, la <Term id="casias">CASIAS</Term>
           , est dressée à partir d’archives et de cartes anciennes.
           <Ref n={2} /> Elle indique qu’une station-service, une blanchisserie
           ou un atelier a existé à telle adresse. Personne n’a prélevé de terre
@@ -261,7 +258,7 @@ function Body() {
           L’État tient deux autres listes, bien plus courtes. La première réunit
           les terrains où l’administration suit une pollution suspectée ou
           avérée. Elle en compte 9 dans les dix communes. La seconde recense les{" "}
-          <Term def="Terrain où l’État a connaissance d’une pollution des sols. Le plus souvent, c’est ce qui reste après la remise en état d’un site industriel.">
+          <Term id="secteur-d-information-sur-les-sols">
             secteurs d’information sur les sols
           </Term>
           , où une pollution est connue. Il n’y en a qu’un, à Passy.
@@ -351,11 +348,9 @@ function Body() {
         />
         <p>
           Chaque activité a ses produits. Pour le décolletage, le{" "}
-          <Term def="Bureau de recherches géologiques et minières, un établissement public. Il publie le tableau qui relie chaque activité aux polluants qu’elle a pu laisser.">
-            BRGM
-          </Term>{" "}
-          note « très probable » le lien avec des solvants chlorés, des
-          hydrocarbures et des métaux comme le chrome, le cuivre ou le plomb.
+          <Term id="brgm">BRGM</Term> note « très probable » le lien avec des
+          solvants chlorés, des hydrocarbures et des métaux comme le chrome, le
+          cuivre ou le plomb.
           <Ref n={9} /> Le BRGM précise que cette liste est indicative. Elle
           sert à choisir quoi analyser et ne prédit pas le résultat.
         </p>
@@ -448,10 +443,7 @@ function Body() {
           avec un sol de même nature et sans atelier dans son histoire.
           <Ref n={5} /> Le deuxième est la gamme des sols « ordinaires »,
           établie par l’INRA et exprimée en{" "}
-          <Term def="Milligrammes par kilogramme : la masse de la substance contenue dans un kilo de terre. Un milligramme par kilo représente un millionième.">
-            mg/kg
-          </Term>
-          .
+          <Term id="milligramme-par-kilogramme">mg/kg</Term>.
         </p>
         <Reperes
           items={[

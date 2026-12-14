@@ -296,11 +296,8 @@ function Body() {
           meurt davantage les jours où l’air est plus chargé. Ils l’ont fait
           dans 17 villes françaises, entre 2007 et 2010. Quand les particules
           PM10 y montaient de 10&nbsp;
-          <Term def="Microgrammes par mètre cube : la masse de particules contenue dans un cube d’air d’un mètre de côté. Un microgramme vaut un millionième de gramme.">
-            µg/m³
-          </Term>{" "}
-          pendant quelques jours, la mortalité hors accidents augmentait de 0,5
-          %.
+          <Term id="microgramme-par-metre-cube">µg/m³</Term> pendant quelques
+          jours, la mortalité hors accidents augmentait de 0,5 %.
           <Ref n={3} /> Ces effets immédiats pèsent peu à côté de ceux des
           années d’exposition. Baisser la moyenne de l’année rapporte donc plus
           que d’agir seulement les jours de pic. Cela rend aussi les pics moins
@@ -419,28 +416,19 @@ function Body() {
           Santé publique France a fait le calcul en 2017 pour 41 communes de la
           vallée de l’Arve, avec l’air de 2012-2013. L’agence estime que 8 % des
           décès des 30 ans et plus y sont{" "}
-          <Term def="Des décès qui, d’après le calcul, n’auraient pas eu lieu cette année-là si l’air avait été moins chargé. Ce ne sont pas des personnes identifiées.">
-            attribuables
-          </Term>{" "}
-          aux particules fines, soit 85 décès par an. La{" "}
-          <Term def="L’intervalle dans lequel la vraie valeur a de fortes chances de se trouver. Les épidémiologistes l’appellent intervalle de confiance à 95 %.">
-            fourchette
-          </Term>{" "}
-          va de 31 à 131. En moyenne, cela représente une perte de 9 mois
-          d’espérance de vie à 30 ans.
+          <Term id="deces-attribuables">attribuables</Term> aux particules
+          fines, soit 85 décès par an. La{" "}
+          <Term id="fourchette">fourchette</Term> va de 31 à 131. En moyenne,
+          cela représente une perte de 9 mois d’espérance de vie à 30 ans.
           <Ref n={1} />
         </p>
         <p>
           Pour obtenir ce nombre, l’agence part d’un{" "}
-          <Term def="Le rapport entre le risque des personnes les plus exposées et celui des personnes les moins exposées. Un risque relatif de 1,15 veut dire 15 % de risque en plus.">
-            risque relatif
-          </Term>
+          <Term id="risque-relatif">risque relatif</Term>
           . Quand la moyenne annuelle des particules fines monte de 10 µg/m³, le
           risque de décès augmente d’environ 15 % (entre 5 et 25 %).
           <Ref n={1} /> Ce risque relatif vient de{" "}
-          <Term def="Un grand groupe de personnes suivies pendant des années, pour relier l’air qu’elles ont respiré à leur santé.">
-            cohortes
-          </Term>
+          <Term id="cohorte">cohortes</Term>
           . En France, l’une d’elles a suivi plus de 20&nbsp;000 salariés
           volontaires d’une même entreprise de 1989 à 2015.
           <Ref n={3} />

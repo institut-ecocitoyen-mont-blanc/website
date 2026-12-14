@@ -6,24 +6,45 @@ import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
 import { ROUTES, type Theme } from "@/v2/nav";
 
+/** Photos behind heroes, posters and bands. Each section opens on its own. */
 export const PHOTOS = {
   air: "/images/Varan.jpg",
   valley: "/images/v2/valley.jpg",
   lichen: "/images/v2/lichen.jpg",
+  /** The lac d’Anterne. */
+  water: "/images/v2/water.jpg",
+  smog: "/images/v2/smog.jpg",
+  meeting: "/images/v2/meeting.jpg",
+  workshop: "/images/v2/workshop.jpg",
 } as const;
 
-const THEME_PHOTOS: Partial<Record<Theme, keyof typeof PHOTOS>> = {
+export type Photo = keyof typeof PHOTOS;
+
+const THEME_PHOTOS: Partial<Record<Theme, Photo>> = {
   air: "air",
   mesure: "air",
   lichen: "lichen",
+  eau: "water",
+  sante: "smog",
 };
 
 export const themePhoto = (theme: Theme) =>
   PHOTOS[THEME_PHOTOS[theme] ?? "valley"];
 
-/** Tilt of a label, in degrees. */
-export const tilt = (degrees: number) =>
-  ({ "--r": `${degrees}deg` }) as CSSProperties;
+/**
+ * Props of a label, spread on its element: its tilt in degrees, if any.
+ *
+ * The layout's inline script shapes wrapped labels before React hydrates, by
+ * writing their style. React would report that as a hydration mismatch on
+ * every page, so a label tells React not to check its own attributes.
+ */
+export const labelProps = (degrees?: number) => ({
+  style:
+    degrees === undefined
+      ? undefined
+      : ({ "--r": `${degrees}deg` } as CSSProperties),
+  suppressHydrationWarning: true,
+});
 
 type BackdropTone =
   "hero" | "join" | "give" | "menu" | "poster" | "feat" | "phero";
@@ -103,24 +124,32 @@ export function Smile() {
 /** Opening of an inner page: the page name and its promise, as two labels. */
 export function PageHero({
   theme,
+  photo,
   title,
   subtitle,
   lead,
 }: {
   theme: Theme;
+  /** The section's own photo, instead of its theme's. */
+  photo?: Photo;
   title: string;
   subtitle: string;
   lead: string;
 }) {
   return (
     <section className={cx("phero")} data-t={theme}>
-      <Backdrop src={themePhoto(theme)} tone="phero" sizes="100vw" preload />
+      <Backdrop
+        src={photo ? PHOTOS[photo] : themePhoto(theme)}
+        tone="phero"
+        sizes="100vw"
+        preload
+      />
       <div className={cx("wrap")}>
         <h1 className={cx("stack")}>
-          <span className={cx("lab lab--serif")} style={tilt(-2.5)}>
+          <span className={cx("lab lab--serif")} {...labelProps(-2.5)}>
             {title}
           </span>
-          <span className={cx("lab lab--caps lab--pale")} style={tilt(1.4)}>
+          <span className={cx("lab lab--caps lab--pale")} {...labelProps(1.4)}>
             {subtitle}
           </span>
         </h1>
@@ -157,10 +186,10 @@ export function DocHero({
           {back.label}
         </Link>
         <div className={cx("stack")}>
-          <p className={cx("lab lab--caps lab--pale")} style={tilt(-2)}>
+          <p className={cx("lab lab--caps lab--pale")} {...labelProps(-2)}>
             {kicker}
           </p>
-          <h1 className={cx("lab lab--serif")} style={tilt(0.8)}>
+          <h1 className={cx("lab lab--serif")} {...labelProps(0.8)}>
             {fr(title)}
           </h1>
         </div>

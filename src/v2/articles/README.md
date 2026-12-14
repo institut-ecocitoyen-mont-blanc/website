@@ -23,6 +23,13 @@ d'en écrire un autre.
   - `publie` : relu et validé par l'Institut. Seul l'Institut décide de ce
     passage.
 - `meta.checked` est le jour où les chiffres et les liens ont été vérifiés.
+- [`glossary.ts`](./glossary.ts) est le glossaire : chaque mot a un
+  identifiant, son intitulé et sa définition. Un `<Term id>` y renvoie, et la
+  page `/v2/comprendre/glossaire` liste chaque mot avec les articles qui
+  l'emploient. Ces articles sont trouvés à la construction du site, en lisant
+  les `<Term id="…">` de chaque dossier : n'écrivez pas l'identifiant dans une
+  variable. Un mot expliqué dans le texte plutôt que dans un `<Term>` peut
+  nommer ses articles dans `articles`.
 
 ## Les neuf blocs, dans cet ordre
 
@@ -41,7 +48,7 @@ Tout vient de [`kit`](./kit/index.ts).
 | Quiz                          | `<Quiz questions>`              | Cinq questions. Puis `<Sources items>`.                                                                        |
 
 Autres pièces : `<Piege>` (le contresens à éviter, un par section au plus),
-`<Term def>` (un mot et sa définition en une phrase), `<Ref n>` (renvoi à la
+`<Term id>` (un mot et sa définition du glossaire, en une ou deux phrases), `<Ref n>` (renvoi à la
 source numéro n), `<Reperes>`, `<HBars>`, `<BarChart>`, `<Caption>`, `<Visual>`
 (une photo ou une illustration, voir plus bas).
 
@@ -55,7 +62,9 @@ source numéro n), `<Reperes>`, `<HBars>`, `<BarChart>`, `<Caption>`, `<Visual>`
 3. **Des phrases simples.** Une idée par phrase, des mots courants, 25 mots au
    plus. Les liens logiques s'écrivent avec des mots simples (parce que, donc,
    mais) plutôt qu'avec un deux-points. Un mot savant s'explique à sa première
-   apparition, ou se met dans un `<Term>`. Voir « Le style » plus bas.
+   apparition, ou se met dans un `<Term>`. Un mot déjà au glossaire garde sa
+   définition. Un mot nouveau y entre avec la sienne, écrite selon les mêmes
+   règles. Voir « Le style » plus bas.
 4. **Des chiffres réels, locaux et datés.** « 13 µg/m³ à Passy en 2025 », jamais
    « imaginons 12 ». Chaque chiffre a son `<Ref>`.
 5. **Expliquer la mesure.** Ce qu'on cherche, avec quel instrument ou quelle

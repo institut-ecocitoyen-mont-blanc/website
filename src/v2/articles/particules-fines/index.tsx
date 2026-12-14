@@ -174,10 +174,8 @@ function Body() {
         </p>
         <p>
           On les classe selon leur taille, en{" "}
-          <Term def="Un micromètre (µm) vaut un millième de millimètre. Un cheveu mesure environ 70 µm d’épaisseur.">
-            micromètres
-          </Term>{" "}
-          (µm). Les <strong>PM10</strong> mesurent 10 µm ou moins. Les{" "}
+          <Term id="micrometre">micromètres</Term> (µm). Les{" "}
+          <strong>PM10</strong> mesurent 10 µm ou moins. Les{" "}
           <strong>PM2,5</strong> mesurent 2,5 µm ou moins. « PM » vient de
           l’anglais <i lang="en">particulate matter</i>, « matière en particules
           ».
@@ -197,10 +195,8 @@ function Body() {
           <p>
             <strong>Le piège à éviter.</strong> Les PM2,5 font partie des PM10.
             En 2025, la station de Passy a mesuré en moyenne 19{" "}
-            <Term def="Microgrammes par mètre cube : la masse de particules contenue dans un cube d’air d’un mètre de côté. Un microgramme vaut un millionième de gramme.">
-              µg/m³
-            </Term>{" "}
-            de PM10 et 13 µg/m³ de PM2,5.
+            <Term id="microgramme-par-metre-cube">µg/m³</Term> de PM10 et 13
+            µg/m³ de PM2,5.
             <Ref n={4} /> Il ne faut pas additionner les deux, parce que les 13
             sont déjà comptés dans les 19.
           </p>
@@ -334,9 +330,7 @@ function Body() {
           Par les nuits d’hiver claires et sans vent, c’est l’inverse. Le sol se
           refroidit vite et refroidit l’air juste au-dessus. Cet air froid et
           lourd reste au fond, coincé sous une couche d’air plus doux. C’est une{" "}
-          <Term def="Situation où l’air est plus froid au sol qu’en altitude. L’air du bas ne peut plus monter, et ce qu’il contient reste sur place.">
-            inversion de température
-          </Term>
+          <Term id="inversion-de-temperature">inversion de température</Term>
           . Les fumées ne montent plus et s’accumulent sous ce couvercle, entre
           les versants.
           <Ref n={1} />

@@ -18,7 +18,7 @@ export default function V2Projets() {
   const projects = getProjects();
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="lichen"
         title="Projets"

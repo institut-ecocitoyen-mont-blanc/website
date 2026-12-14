@@ -3,9 +3,9 @@ import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { getArticle, isReadable, PATHS } from "@/v2/articles/registry";
 import { articleHref } from "@/v2/articles/types";
 import { PmChart } from "@/v2/components/PmChart";
-import { Poster } from "@/v2/components/Poster";
+import { eventPoster, Poster } from "@/v2/components/Poster";
 import { Rows } from "@/v2/components/Rows";
-import { Backdrop, PHOTOS, tilt } from "@/v2/components/ui";
+import { Backdrop, PHOTOS, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import {
   getAgenda,
@@ -15,6 +15,7 @@ import {
   getPassyPm25,
 } from "@/v2/lib/content";
 import { getContributions } from "@/v2/lib/contributions";
+import { PERMANENCE_POSTER } from "@/v2/lib/recurring";
 import { ATLAS_PRESETS, atlasHref, ROUTES, TABS } from "@/v2/nav";
 
 const DOOR_TILTS = [-2.4, 1.6, -1.4, 2.2];
@@ -49,22 +50,22 @@ export default async function V2Home() {
   const momentReadable = moment !== undefined && isReadable(moment);
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <section className={cx("hero")} data-t="air">
         <Backdrop src={PHOTOS.air} tone="hero" sizes="100vw" preload />
         <div className={cx("hero__in")}>
           <div>
             <h1 className={cx("stack hero__title")}>
-              <span className={cx("lab lab--serif up")} style={tilt(-3)}>
+              <span className={cx("lab lab--serif up")} {...labelProps(-3)}>
                 Avec les citoyens
               </span>
               <span
                 className={cx("lab lab--serif lab--pale")}
-                style={tilt(1.4)}
+                {...labelProps(1.4)}
               >
                 pour leur santé
               </span>
-              <span className={cx("lab lab--caps")} style={tilt(-2)}>
+              <span className={cx("lab lab--caps")} {...labelProps(-2)}>
                 Science indépendante
                 <br />
                 au Pays du Mont-Blanc
@@ -86,17 +87,18 @@ export default async function V2Home() {
               </Link>
             </p>
           </div>
-          {events[0] && (
-            <aside className={cx("hero__aside")} aria-label="Rendez-vous">
-              <p className={cx("hero__next")}>
-                <Calendar className={cx("ico")} size={16} aria-hidden="true" />
-                {upcoming.length > 0
-                  ? "Prochain rendez-vous"
-                  : "Dernier rendez-vous"}
-              </p>
-              <Poster event={events[0]} />
-            </aside>
-          )}
+          {/* A past event never leads: without a dated one, the weekly permanence does. */}
+          <aside className={cx("hero__aside")} aria-label="Rendez-vous">
+            <p className={cx("hero__next")}>
+              <Calendar className={cx("ico")} size={16} aria-hidden="true" />
+              {upcoming[0] ? "Prochain rendez-vous" : "Chaque semaine"}
+            </p>
+            <Poster
+              poster={
+                upcoming[0] ? eventPoster(upcoming[0]) : PERMANENCE_POSTER
+              }
+            />
+          </aside>
         </div>
       </section>
 
@@ -111,7 +113,7 @@ export default async function V2Home() {
             >
               <span
                 className={cx("lab lab--serif door__lab")}
-                style={tilt(DOOR_TILTS[index])}
+                {...labelProps(DOOR_TILTS[index])}
               >
                 {tab.label}
               </span>
@@ -133,7 +135,7 @@ export default async function V2Home() {
         <div className={cx("wrap moment__grid")}>
           <div>
             <p className={cx("eyebrow")}>
-              <span className={cx("lab lab--caps")} style={tilt(-2)}>
+              <span className={cx("lab lab--caps")} {...labelProps(-2)}>
                 La question du moment
               </span>
             </p>
@@ -209,10 +211,13 @@ export default async function V2Home() {
         <Backdrop src={PHOTOS.lichen} tone="join" sizes="100vw" />
         <div className={cx("wrap")}>
           <h2 className={cx("stack")}>
-            <span className={cx("lab lab--serif")} style={tilt(-2)}>
+            <span className={cx("lab lab--serif")} {...labelProps(-2)}>
               Sciences participatives
             </span>
-            <span className={cx("lab lab--caps lab--pale")} style={tilt(1.4)}>
+            <span
+              className={cx("lab lab--caps lab--pale")}
+              {...labelProps(1.4)}
+            >
               Ce que vous savez compte
             </span>
           </h2>
@@ -251,7 +256,7 @@ export default async function V2Home() {
             <h2
               className={cx("lab lab--serif")}
               data-t="air"
-              style={tilt(-1.6)}
+              {...labelProps(-1.6)}
             >
               Rendez-vous
             </h2>
@@ -264,7 +269,7 @@ export default async function V2Home() {
             {events.map((event, index) => (
               <Poster
                 key={event.slug}
-                event={event}
+                poster={eventPoster(event)}
                 rotation={POSTER_TILTS[index]}
               />
             ))}
@@ -274,7 +279,7 @@ export default async function V2Home() {
               <h2
                 className={cx("lab lab--serif lab--pale")}
                 data-t="air"
-                style={tilt(1.2)}
+                {...labelProps(1.2)}
               >
                 Actualités
               </h2>
@@ -296,10 +301,13 @@ export default async function V2Home() {
         <Backdrop src={PHOTOS.valley} tone="give" sizes="100vw" />
         <div className={cx("wrap")}>
           <h2 className={cx("stack")}>
-            <span className={cx("lab lab--caps")} style={tilt(-2)}>
+            <span className={cx("lab lab--caps")} {...labelProps(-2)}>
               Une association, des membres
             </span>
-            <span className={cx("lab lab--serif lab--pale")} style={tilt(1.2)}>
+            <span
+              className={cx("lab lab--serif lab--pale")}
+              {...labelProps(1.2)}
+            >
               Soutenir l’Institut
             </span>
           </h2>

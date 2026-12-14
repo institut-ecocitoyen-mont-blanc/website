@@ -76,6 +76,8 @@ export interface Post {
   place: string | null;
   address: string | null;
   series: string | null;
+  /** An event whose day was before the build's. */
+  past: boolean;
   image: string | null;
   html: string;
   project: { title: string; href: string } | null;
@@ -150,6 +152,7 @@ export async function getPost(slug: string): Promise<Post | null> {
       time: agenda.time,
       place: agenda.place,
       series: agenda.series,
+      past: agenda.past,
     };
   }
 
@@ -165,6 +168,7 @@ export async function getPost(slug: string): Promise<Post | null> {
     time: null,
     place: null,
     series: null,
+    past: false,
   };
 }
 

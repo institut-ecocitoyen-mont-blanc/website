@@ -126,10 +126,7 @@ function Body() {
         <p>
           Dans les textes officiels, un pic de pollution s’appelle un « épisode
           de pollution ». Dans la vallée de l’Arve, presque tous ces épisodes
-          sont dus aux{" "}
-          <Term def="Particules de 10 micromètres ou moins. Un micromètre vaut un millième de millimètre.">
-            PM10
-          </Term>
+          sont dus aux <Term id="pm10">PM10</Term>
           .
           <Ref n={REF.ppa} /> En hiver, ils arrivent par temps froid et calme,
           quand un couvercle d’air plus doux retient les fumées au fond de la
@@ -147,13 +144,8 @@ function Body() {
         />
         <p>
           Les deux seuils de référence portent sur la{" "}
-          <Term def="La moyenne des concentrations sur une journée entière, de 0 h à 24 h.">
-            moyenne journalière
-          </Term>{" "}
-          de PM10, exprimée en{" "}
-          <Term def="Microgrammes par mètre cube : la masse de particules contenue dans un cube d’air d’un mètre de côté. Un microgramme vaut un millionième de gramme.">
-            µg/m³
-          </Term>
+          <Term id="moyenne-journaliere">moyenne journalière</Term> de PM10,
+          exprimée en <Term id="microgramme-par-metre-cube">µg/m³</Term>
           .
           <Ref n={REF.code} />
         </p>
@@ -178,15 +170,10 @@ function Body() {
         </p>
         <p>
           Chaque jour, Atmo Auvergne-Rhône-Alpes calcule par{" "}
-          <Term def="Un calcul par ordinateur qui estime les niveaux de pollution sur tout un territoire, et pas seulement là où se trouve une station.">
-            modélisation
-          </Term>{" "}
-          les niveaux attendus sur tout le{" "}
-          <Term def="Le territoire sur lequel se décide une vigilance. Celui de la vallée de l’Arve réunit cinq intercommunalités, du Pays Rochois à la vallée de Chamonix, et la commune de Châtillon-sur-Cluses.">
-            bassin d’air
-          </Term>{" "}
-          de la vallée, du Pays Rochois à Chamonix. C’est ce calcul que l’on
-          compare aux seuils, et non la mesure d’une station.
+          <Term id="modelisation">modélisation</Term> les niveaux attendus sur
+          tout le <Term id="bassin-d-air">bassin d’air</Term> de la vallée, du
+          Pays Rochois à Chamonix. C’est ce calcul que l’on compare aux seuils,
+          et non la mesure d’une station.
           <Ref n={REF.grille} /> Le bulletin d’Atmo, rédigé avant 13 h&nbsp;30,
           donne le niveau de vigilance. La préfète de la Haute-Savoie active
           alors la procédure et l’annonce dans l’après-midi.
@@ -274,12 +261,9 @@ function Body() {
           femmes enceintes, nourrissons et jeunes enfants, plus de 65 ans,
           personnes asthmatiques, insuffisants cardiaques ou respiratoires,
           personnes souffrant d’une maladie cardiovasculaire. S’y ajoutent les
-          personnes{" "}
-          <Term def="Personnes qui se reconnaissent comme sensibles lors des pics de pollution, ou dont les symptômes apparaissent ou sont amplifiés lors des pics. Par exemple : personnes diabétiques, immunodéprimées, souffrant d’affections neurologiques ou à risque cardiaque, respiratoire, infectieux.">
-            sensibles
-          </Term>
-          , dont les symptômes apparaissent ou s’amplifient pendant les pics. De
-          l’autre côté, tous les autres forment la population générale.
+          personnes <Term id="personnes-sensibles">sensibles</Term>, dont les
+          symptômes apparaissent ou s’amplifient pendant les pics. De l’autre
+          côté, tous les autres forment la population générale.
         </p>
         <Reperes
           items={[
@@ -456,9 +440,7 @@ function Body() {
             », rappelle Atmo. La procédure ne regarde pas les PM2,5. Dans les
             textes que nous avons lus, aucun seuil d’épisode n’existe pour
             elles. L’
-            <Term def="Indice de communication publié chaque jour, établi à partir de cinq polluants, dont les PM2,5. Il est distinct de la procédure d’épisode de pollution.">
-              indice ATMO
-            </Term>
+            <Term id="indice-atmo">indice ATMO</Term>
             , lui, en tient compte. Il peut donc être « mauvais » sans qu’aucun
             épisode soit déclenché.
             <Ref n={REF.atmo} />

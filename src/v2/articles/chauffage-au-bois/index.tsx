@@ -260,11 +260,8 @@ function Body() {
           Pendant l’hiver 2013-2014, des chercheurs ont aspiré l’air de la
           vallée à travers des filtres, à Chamonix, à Marnaz et à Passy. Ils ont
           ensuite cherché d’où venait ce qui s’y était déposé. La combustion du
-          bois expliquait 62 % des{" "}
-          <Term def="Les particules de 10 micromètres (millièmes de millimètre) ou moins. Les PM2,5, plus fines, mesurent 2,5 micromètres ou moins.">
-            PM10
-          </Term>{" "}
-          à Chamonix, 71 % à Marnaz et 73 % à Passy.
+          bois expliquait 62 % des <Term id="pm10">PM10</Term> à Chamonix, 71 %
+          à Marnaz et 73 % à Passy.
           <Ref n={src.decombio} /> Le trafic routier en expliquait 5 à 10 %.
           <Ref n={src.ppa} />
         </p>
@@ -290,15 +287,11 @@ function Body() {
         <p>
           La station de Passy confirme qu’il s’agit d’une pollution d’hiver.
           Elle a relevé en moyenne 25,7{" "}
-          <Term def="Microgrammes par mètre cube : la masse de particules contenue dans un cube d’air d’un mètre de côté. Un microgramme vaut un millionième de gramme.">
-            µg/m³
-          </Term>{" "}
-          de PM2,5 de décembre 2024 à février 2025. De juin à août 2025, la
-          moyenne était de 9,4.
+          <Term id="microgramme-par-metre-cube">µg/m³</Term> de PM2,5 de
+          décembre 2024 à février 2025. De juin à août 2025, la moyenne était de
+          9,4.
           <Ref n={src.passy} /> Le{" "}
-          <Term def="Un composé de la famille des hydrocarbures aromatiques polycycliques (HAP), qui se forme quand une combustion est incomplète. Il se mesure en nanogrammes par mètre cube (ng/m³) : des milliardièmes de gramme.">
-            benzo[a]pyrène
-          </Term>
+          <Term id="benzo-a-pyrene">benzo[a]pyrène</Term>
           , né des combustions incomplètes,
           <Ref n={src.atmo} /> y passe de 2,10 ng/m³ en janvier 2025 à 0,04 en
           juillet. Ce sont des moyennes calculées pour cet article.
@@ -337,9 +330,7 @@ function Body() {
           Enfin, l’air circule peu. Le vent est très faible près de 80 % du
           temps à Chamonix et 55 % du temps à Bonneville, contre 32 % à Bron.
           <Ref n={src.ppa} /> Les nuits d’hiver, une{" "}
-          <Term def="Situation où l’air est plus froid au sol qu’en altitude. L’air du bas ne peut plus monter, et ce qu’il contient reste sur place.">
-            inversion de température
-          </Term>{" "}
+          <Term id="inversion-de-temperature">inversion de température</Term>{" "}
           retient en plus les fumées près du sol. L’air peut y être jusqu’à sept
           fois plus chargé en particules qu’en altitude.
           <Ref n={src.decombio} />{" "}
@@ -374,10 +365,7 @@ function Body() {
         />
         <p>
           Un bon appareil se distingue d’un mauvais par ce qui part en fumée à
-          chaque bûche, mais aussi par son{" "}
-          <Term def="La part de l’énergie du bois qui chauffe réellement le logement. Le reste est perdu.">
-            rendement
-          </Term>
+          chaque bûche, mais aussi par son <Term id="rendement">rendement</Term>
           . Une cheminée ouverte ne rend à la pièce que 10 % de l’énergie du
           bois, contre 75 % en moyenne pour un poêle à bûches.
           <Ref n={src.choisir} /> Elle fume plus à chaque bûche, et il lui faut
@@ -448,7 +436,7 @@ function Body() {
           comptait 5&nbsp;200 remplacés, pour un objectif de 6&nbsp;700.
           <Ref n={src.fund2023} /> Depuis le 1er janvier 2022, il est aussi
           interdit d’utiliser une cheminée ouverte dans les 41 communes du{" "}
-          <Term def="Le plan par lequel le préfet fixe des mesures pour améliorer l’air d’un territoire. Celui de la vallée de l’Arve couvre 41 communes, de La Roche-sur-Foron à Chamonix.">
+          <Term id="plan-de-protection-de-l-atmosphere">
             plan de protection de l’atmosphère
           </Term>
           . L’interdiction vaut même en appoint ou pour l’agrément.

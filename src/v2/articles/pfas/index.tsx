@@ -143,10 +143,7 @@ function Body() {
         <p>
           Une poêle où rien n’attache, un vêtement de pluie, un emballage
           alimentaire, une mousse anti-incendie ou un fart de ski ont pu
-          contenir des{" "}
-          <Term def="Sigle anglais de « per- and polyfluoroalkyl substances » : substances per- et polyfluoroalkylées. Une famille de plusieurs milliers de molécules qui contiennent du fluor lié à du carbone.">
-            PFAS
-          </Term>
+          contenir des <Term id="pfas">PFAS</Term>
           . Ces substances sont antiadhésives, imperméabilisantes et résistantes
           aux fortes chaleurs. On les utilise largement depuis les années 1950.
           <Ref n={REF.ministere} />
@@ -178,9 +175,7 @@ function Body() {
           et les sédiments. D’autres, plus mobiles, s’infiltrent vite vers les
           eaux souterraines.
           <Ref n={REF.brgm} /> L’un des plus petits de la famille, le{" "}
-          <Term def="Acide trifluoroacétique : l’un des plus petits PFAS, dit « à chaîne ultracourte ». Il est mobile dans l’eau et ne fait pas partie des 20 PFAS contrôlés au robinet.">
-            TFA
-          </Term>
+          <Term id="tfa">TFA</Term>
           , fait partie des molécules mobiles. Il arrive dans l’eau surtout
           quand d’autres produits fluorés se dégradent.
           <Ref n={REF.lignesDirectrices} />
@@ -277,7 +272,7 @@ function Body() {
           liste. Une molécule qui n’est pas sur la liste passe inaperçue.
           L’appareil du laboratoire sépare les molécules, puis les identifie une
           à une. Cette méthode s’appelle la{" "}
-          <Term def="Méthode d’analyse en deux temps. Une colonne sépare les molécules, qui en sortent une à une. Un spectromètre de masse les identifie ensuite et les dose d’après leur masse.">
+          <Term id="chromatographie-spectrometrie-de-masse">
             chromatographie couplée à la spectrométrie de masse
           </Term>
           .
@@ -292,9 +287,7 @@ function Body() {
           balance de cuisine graduée au gramme, elle affiche zéro. La plume a
           pourtant une masse, et la réponse honnête est « moins d’un gramme ».
           Pour une analyse, ce plancher s’appelle la{" "}
-          <Term def="La plus petite concentration qu’un laboratoire sait chiffrer de façon fiable avec sa méthode. En dessous, il écrit « < » suivi de cette limite.">
-            limite de quantification
-          </Term>
+          <Term id="limite-de-quantification">limite de quantification</Term>
           .<Ref n={REF.directiveAnalyses} /> En dessous, le laboratoire écrit le
           signe « &lt; » suivi de sa limite.
         </p>
@@ -304,10 +297,8 @@ function Body() {
           Pour le PFOA, la base publique affiche « &lt;&nbsp;0,001 µg/L ».
           <Ref n={REF.nappes} /> Les bulletins officiels comptent en
           microgrammes par litre (µg/L). Cet article compte en{" "}
-          <Term def="Nanogramme par litre : un milliardième de gramme dans un litre d’eau. C’est mille fois plus petit que le microgramme par litre (µg/L) des bulletins officiels.">
-            nanogrammes par litre
-          </Term>{" "}
-          (ng/L), mille fois plus petits. Ainsi, 0,001 µg/L = 1 ng/L.
+          <Term id="nanogramme-par-litre">nanogrammes par litre</Term> (ng/L),
+          mille fois plus petits. Ainsi, 0,001 µg/L = 1 ng/L.
         </p>
         <LineFigure
           sources={{
@@ -380,11 +371,9 @@ function Body() {
         </p>
         <p>
           <strong>Au robinet.</strong> Le{" "}
-          <Term def="Les analyses de l’eau du robinet organisées par l’Agence régionale de santé (ARS). Leurs résultats sont publics.">
-            contrôle sanitaire
-          </Term>{" "}
-          recherche 20 PFAS depuis février 2025. Jusqu’en juillet 2026, il a
-          analysé 51 prélèvements, répartis dans les dix communes.
+          <Term id="controle-sanitaire">contrôle sanitaire</Term> recherche 20
+          PFAS depuis février 2025. Jusqu’en juillet 2026, il a analysé 51
+          prélèvements, répartis dans les dix communes.
           <Ref n={REF.robinet} />
         </p>
         <Reperes
@@ -413,9 +402,7 @@ function Body() {
           restés sous 1 ng/L.
           <Ref n={REF.robinet} />
           <Ref n={REF.lignesDirectrices} /> Mais sur les 42{" "}
-          <Term def="Ce que l’ARS appelle une « unité de distribution ». Les dix communes en comptent 42.">
-            réseaux d’eau
-          </Term>
+          <Term id="reseau-d-eau">réseaux d’eau</Term>
           , 14 n’ont encore aucun résultat publié, et le TFA n’a pas été
           recherché.
           <Ref n={REF.robinet} />
@@ -443,10 +430,8 @@ function Body() {
           molécule, le PFOS.
           <Ref n={REF.rivieres} /> Sur 455 résultats, le seul chiffré est 1,9
           ng/L de PFOS, dans l’Arve en novembre 2023. Pour le PFOS, la{" "}
-          <Term def="Concentration à ne pas dépasser pour qu’un cours d’eau soit jugé en bon état. Elle est fixée par l’Union européenne. Pour le PFOS : 0,65 ng/L en moyenne sur l’année.">
-            norme de qualité
-          </Term>{" "}
-          des rivières est de 0,65 ng/L en moyenne sur l’année.
+          <Term id="norme-de-qualite">norme de qualité</Term> des rivières est
+          de 0,65 ng/L en moyenne sur l’année.
           <Ref n={REF.directiveRivieres} /> Cette mesure isolée vaut près de
           trois fois ce niveau, sans suffire à dire que la norme est dépassée.
           Aucune de ces analyses ne chiffre le PFOS sous 1 ng/L. Un résultat «

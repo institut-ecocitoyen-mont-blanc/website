@@ -70,6 +70,8 @@ export interface AgendaEvent {
   iso: string;
   time: string | null;
   place: string | null;
+  /** Its day was before the build's. */
+  past: boolean;
 }
 
 const CATEGORY_THEMES: Record<string, Theme> = {
@@ -96,8 +98,12 @@ export function themeOf(
   return "air";
 }
 
-export function toAgendaEvent(event: EventDocument): AgendaEvent {
+export function toAgendaEvent(
+  event: EventDocument,
+  now = new Date(),
+): AgendaEvent {
   const startsAt = new Date(event.publishedAt);
+  const iso = dayKey.format(startsAt);
   const split = event.title.match(/^\s*([^:]{3,30}?)\s*:\s*(\S.*)$/);
   const isMardi = /mardis de l.institut/i.test(
     `${event.title} ${event.description ?? ""}`,
@@ -112,9 +118,11 @@ export function toAgendaEvent(event: EventDocument): AgendaEvent {
     theme: themeOf(event.title, event.categories),
     day: formatDay(startsAt),
     date: formatFrenchDate(startsAt),
-    iso: dayKey.format(startsAt),
+    iso,
     time: formatTime(startsAt),
     place: event.lieu?.trim() || null,
+    // An event stays upcoming for its whole day.
+    past: iso < dayKey.format(now),
   };
 }
 
@@ -124,7 +132,6 @@ export function toAgendaEvent(event: EventDocument): AgendaEvent {
  * split is computed when the site is built, not when the page is viewed.
  */
 export function getAgenda(now = new Date()) {
-  const today = dayKey.format(now);
   const events = (
     getDocuments("evenements", [
       "title",
@@ -136,15 +143,11 @@ export function getAgenda(now = new Date()) {
     ]) as EventDocument[]
   )
     .map((event) => ({ event, startsAt: new Date(event.publishedAt) }))
-    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())
+    .map(({ event }) => toAgendaEvent(event, now));
 
-  const upcoming = events
-    .filter(({ startsAt }) => dayKey.format(startsAt) >= today)
-    .map(({ event }) => toAgendaEvent(event));
-  const past = events
-    .filter(({ startsAt }) => dayKey.format(startsAt) < today)
-    .reverse()
-    .map(({ event }) => toAgendaEvent(event));
+  const upcoming = events.filter((event) => !event.past);
+  const past = events.filter((event) => event.past).reverse();
 
   return { upcoming, past };
 }

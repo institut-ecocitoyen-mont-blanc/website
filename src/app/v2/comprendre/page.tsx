@@ -9,7 +9,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
-import { PageHero, tilt } from "@/v2/components/ui";
+import { labelProps, PageHero } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
 import {
@@ -26,7 +26,7 @@ import {
   type Article,
   type DoorId,
 } from "@/v2/articles/types";
-import { PAGES } from "@/v2/nav";
+import { PAGES, ROUTES } from "@/v2/nav";
 
 export const metadata: Metadata = {
   title: "Comprendre",
@@ -66,11 +66,18 @@ export default function V2Comprendre() {
       : pending === 0
         ? `${plural(readable, "article")} pour commencer. Chacun se termine par un quiz.`
         : `${plural(readable, "article")} à lire, ${pending} en cours d’écriture.`;
+  // While every article waits for review, one sentence says so instead of a
+  // chip on each card.
+  const inReview = ARTICLES.filter(
+    (article) => isReadable(article) && article.meta.status === "relecture",
+  ).length;
+  const allInReview = readable > 0 && inReview === readable;
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="air"
+        photo="smog"
         title="Comprendre"
         subtitle="Les pollutions, expliquées simplement"
         lead="Chaque article répond à une question d’habitant, avec des schémas à manipuler et un quiz à la fin pour vérifier ce qu’on a retenu."
@@ -79,7 +86,7 @@ export default function V2Comprendre() {
       <section id="parcours" className={cx("pg pg--tint anchor")} data-t="air">
         <div className={cx("wrap")}>
           <div className={cx("pg__h")}>
-            <h2 className={cx("lab lab--serif")} style={tilt(-1.6)}>
+            <h2 className={cx("lab lab--serif")} {...labelProps(-1.6)}>
               Par où commencer
             </h2>
             <p>Trois parcours de trois articles, à lire dans l’ordre.</p>
@@ -93,7 +100,7 @@ export default function V2Comprendre() {
               >
                 <h3
                   className={cx("lab lab--serif")}
-                  style={tilt(PATH_TILTS[index])}
+                  {...labelProps(PATH_TILTS[index])}
                 >
                   {path.title}
                 </h3>
@@ -127,11 +134,15 @@ export default function V2Comprendre() {
             <h2
               className={cx("lab lab--serif lab--pale")}
               data-t="air"
-              style={tilt(1.2)}
+              {...labelProps(1.2)}
             >
-              Cinq portes
+              Par thème
             </h2>
-            <p>{intro}</p>
+            <p>
+              {intro}
+              {allInReview &&
+                " Ils attendent encore la relecture scientifique de l’Institut."}
+            </p>
           </div>
           {DOORS.map((door) => {
             const Icon = DOOR_ICONS[door.id];
@@ -165,7 +176,7 @@ export default function V2Comprendre() {
                             <span className={cx("chip")}>
                               {meta.minutes} min · quiz
                             </span>
-                            {meta.status === "relecture" && (
+                            {meta.status === "relecture" && !allInReview && (
                               <span className={cx("chip off")}>
                                 En relecture
                               </span>
@@ -185,11 +196,20 @@ export default function V2Comprendre() {
             );
           })}
           <div className={cx("duo")}>
-            <div className={cx("duo__card")}>
+            <Link href={ROUTES.glossaire} className={cx("duo__card")}>
               <b>Glossaire</b>
-              <span>Les mots des pollutions, en une phrase chacun.</span>
-              <em>À venir</em>
-            </div>
+              <span>
+                Les mots techniques des articles, expliqués en quelques phrases.
+              </span>
+              <em>
+                Ouvrir le glossaire
+                <ArrowRight
+                  className={cx("ico")}
+                  size={16}
+                  aria-hidden="true"
+                />
+              </em>
+            </Link>
             <Link href={PAGES.livreBlanc} className={cx("duo__card")}>
               <b>Le Livre blanc</b>
               <span>

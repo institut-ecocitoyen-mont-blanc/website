@@ -146,8 +146,10 @@ function measure(paragraphs) {
 const args = process.argv.slice(2);
 const showExamples = args.includes("--examples");
 const asked = args.filter((arg) => !arg.startsWith("--"));
+// The glossary sits beside the articles but is not one.
+const NOT_ARTICLES = new Set(["glossaire.html"]);
 const files = (await readdir(ARTICLES))
-  .filter((file) => file.endsWith(".html"))
+  .filter((file) => file.endsWith(".html") && !NOT_ARTICLES.has(file))
   .filter((file) => asked.length === 0 || asked.includes(file.slice(0, -5)))
   .sort();
 

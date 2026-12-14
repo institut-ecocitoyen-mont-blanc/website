@@ -16,7 +16,7 @@ export async function LegalPage({
   if (!page) notFound();
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <DocHero
         theme="air"
         kicker="Informations"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, Calendar, History, MapPin } from "lucide-react";
 import { DocHero, Prose } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getPost, getPostSlugs } from "@/v2/lib/cms";
@@ -26,7 +26,7 @@ export default async function V2Post({ params }: Props) {
   const when = post.time ? `${post.date} à ${post.time}` : post.date;
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <DocHero
         theme={post.theme}
         kicker={post.kicker}
@@ -45,6 +45,13 @@ export default async function V2Post({ params }: Props) {
           <span>
             <MapPin className={cx("ico")} size={18} aria-hidden="true" />
             {post.place}
+          </span>
+        )}
+        {/* The text below was written before the event and speaks of it in the future. */}
+        {post.past && (
+          <span className={cx("phero__past")}>
+            <History className={cx("ico")} size={18} aria-hidden="true" />
+            Événement passé
           </span>
         )}
       </DocHero>

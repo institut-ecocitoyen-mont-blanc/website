@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { tilt } from "@/v2/components/ui";
+import { labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { fr } from "@/v2/lib/typo";
 import { ROUTES } from "@/v2/nav";
@@ -29,7 +29,7 @@ export function ArticleLayout({
   const next = nextInPath(meta.slug);
 
   return (
-    <main className={cx("type")} data-t={door.theme}>
+    <main id="contenu" tabIndex={-1} className={cx("type")} data-t={door.theme}>
       <Progress />
       <header className={ax("hero")}>
         <div className={ax("hero__in")}>
@@ -39,7 +39,7 @@ export function ArticleLayout({
             <Link
               href={`${ROUTES.comprendre}#${door.id}`}
               className={`${cx("lab lab--serif lab--pale")} ${ax("door")}`}
-              style={tilt(-2)}
+              {...labelProps(-2)}
             >
               {door.title}
             </Link>

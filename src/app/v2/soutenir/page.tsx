@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { CrossLink, PageHero, tilt } from "@/v2/components/ui";
+import { CrossLink, PageHero, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { COLLEGES } from "@/v2/lib/colleges";
 import { EXTERNAL, ROUTES, SOCIALS } from "@/v2/nav";
@@ -17,23 +17,20 @@ const ACTIONS = [
     id: "adherer",
     title: "Adhérer",
     text: "Devenir membre de l’association.",
-    how: "Sur HelloAsso",
-    label: "Adhérer",
+    label: "Adhérer sur HelloAsso",
     href: EXTERNAL.adherer,
   },
   {
     id: "don",
     title: "Faire un don",
     text: "Soutenir une recherche indépendante.",
-    how: "Sur HelloAsso",
-    label: "Faire un don",
+    label: "Donner sur HelloAsso",
     href: EXTERNAL.don,
   },
   {
     id: "benevole",
     title: "Devenir bénévole",
     text: "Donner du temps, selon vos envies.",
-    how: "Par e-mail",
     label: "Écrire à l’Institut",
     href: EXTERNAL.benevole,
   },
@@ -43,7 +40,7 @@ const ACTION_TILTS = [-2.4, 1.6, -1.4];
 
 export default function V2Soutenir() {
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="soutenir"
         title="Soutenir l’Institut"
@@ -58,12 +55,11 @@ export default function V2Soutenir() {
               <div key={action.id} id={action.id} className={cx("act anchor")}>
                 <h2
                   className={cx("lab lab--serif")}
-                  style={tilt(ACTION_TILTS[index])}
+                  {...labelProps(ACTION_TILTS[index])}
                 >
                   {action.title}
                 </h2>
                 <p>{action.text}</p>
-                <small>{action.how}</small>
                 <a href={action.href} className={cx("btn")}>
                   {action.label}
                   <ArrowRight

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Rows } from "@/v2/components/Rows";
-import { CrossLink, PageHero, tilt } from "@/v2/components/ui";
+import { CrossLink, PageHero, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getNews, type NewsEntry } from "@/v2/lib/content";
 import { ROUTES } from "@/v2/nav";
@@ -19,7 +19,7 @@ export default function V2Actualites() {
   const press = news.filter((item) => item.kind === "presse");
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="air"
         title="Actualités"
@@ -33,7 +33,7 @@ export default function V2Actualites() {
             <h2
               className={cx("lab lab--serif")}
               data-t="air"
-              style={tilt(-1.6)}
+              {...labelProps(-1.6)}
             >
               Nouvelles
             </h2>

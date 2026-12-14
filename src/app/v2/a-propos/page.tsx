@@ -15,7 +15,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { CrossLink, PageHero, Prose, tilt } from "@/v2/components/ui";
+import { CrossLink, PageHero, Prose, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getAbout } from "@/v2/lib/cms";
 import { COLLEGES, MEMBER_DUTIES, type CollegeId } from "@/v2/lib/colleges";
@@ -47,9 +47,10 @@ export default async function V2Institut() {
   ]);
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="air"
+        photo="valley"
         title="L’Institut"
         subtitle="Une association de recherche citoyenne"
         lead="Créé en 2023 au Pays du Mont-Blanc, l’Institut étudie les pollutions et leurs effets sur la santé, avec les habitants."
@@ -77,7 +78,7 @@ export default async function V2Institut() {
               <h2
                 className={cx("lab lab--serif doc__h")}
                 data-t="air"
-                style={tilt(-1.6)}
+                {...labelProps(-1.6)}
               >
                 Notre histoire
               </h2>
@@ -90,7 +91,7 @@ export default async function V2Institut() {
       <section id="colleges" className={cx("pg pg--tint anchor")} data-t="air">
         <div className={cx("wrap")}>
           <div className={cx("pg__h")}>
-            <h2 className={cx("lab lab--serif")} style={tilt(1.2)}>
+            <h2 className={cx("lab lab--serif")} {...labelProps(1.2)}>
               Sept collèges
             </h2>
             <p>
@@ -145,7 +146,7 @@ export default async function V2Institut() {
               <h2
                 className={cx("lab lab--serif lab--pale")}
                 data-t="air"
-                style={tilt(-1.2)}
+                {...labelProps(-1.2)}
               >
                 Nos partenaires
               </h2>

@@ -172,9 +172,7 @@ function Body() {
           Pour la baignade, l’agence régionale de santé (ARS) cherche deux
           bactéries : <i lang="la">Escherichia coli</i>, ou <i>{ECOLI}</i>, et
           les{" "}
-          <Term def="Des bactéries dont la présence dans l’eau signale, comme celle d’Escherichia coli, une contamination d’origine fécale.">
-            entérocoques intestinaux
-          </Term>
+          <Term id="enterocoques-intestinaux">entérocoques intestinaux</Term>
           .
           <Ref n={S.bathingOrg} /> Aux niveaux qu’on relève d’habitude, elles ne
           sont pas en elles-mêmes un danger pour les baigneurs. Mais leur
@@ -282,15 +280,10 @@ function Body() {
           si le milieu vit bien. La règle européenne lui donne deux notes.
           <Ref n={S.waterDirective} /> L’<strong>état écologique</strong>{" "}
           regarde ce qui vit dans la rivière : les{" "}
-          <Term def="Les petits animaux sans colonne vertébrale qui vivent au fond de la rivière. On relève les espèces présentes et leur abondance.">
-            invertébrés
-          </Term>{" "}
-          du fond, les{" "}
-          <Term def="Des algues microscopiques. Elles servent à calculer un indice de l’état écologique, l’IBD.">
-            diatomées
-          </Term>{" "}
-          et les poissons. Il regarde aussi leurs conditions de vie, comme la
-          température, l’oxygène et les nutriments. L’
+          <Term id="invertebres">invertébrés</Term> du fond, les{" "}
+          <Term id="diatomees">diatomées</Term> et les poissons. Il regarde
+          aussi leurs conditions de vie, comme la température, l’oxygène et les
+          nutriments. L’
           <strong>état chimique</strong> compare plusieurs dizaines de
           substances, ou groupes de substances, à leur norme.
           <Ref n={S.eqsDirective} />
@@ -349,17 +342,11 @@ function Body() {
           C’est ce qui arrive à l’Ugine, à Passy. Sa vie aquatique est en bon
           état, mais elle n’atteint pas le bon état chimique en 2026, à cause
           d’une seule substance, le{" "}
-          <Term def="Un hydrocarbure aromatique polycyclique. Il figure sur la liste européenne des substances prioritaires pour l’eau.">
-            benzo(a)pyrène
-          </Term>
-          . Sur les six points évalués cette année-là, deux atteignent le bon
-          état pour les deux notes. Ce sont le Bon Nant à
-          Saint-Gervais-les-Bains et le Planay à Megève. L’Arve, à ses trois
-          points, est classée en{" "}
-          <Term def="Pour un cours d’eau classé « fortement modifié », comme l’Arve, l’agence de l’eau parle de potentiel écologique plutôt que d’état écologique.">
-            potentiel écologique
-          </Term>{" "}
-          « moyen ».
+          <Term id="benzo-a-pyrene">benzo(a)pyrène</Term>. Sur les six points
+          évalués cette année-là, deux atteignent le bon état pour les deux
+          notes. Ce sont le Bon Nant à Saint-Gervais-les-Bains et le Planay à
+          Megève. L’Arve, à ses trois points, est classée en{" "}
+          <Term id="potentiel-ecologique">potentiel écologique</Term> « moyen ».
           <Ref n={S.riverStates} />
         </p>
         <More title="les classes d’état et les indices du vivant">
@@ -482,11 +469,8 @@ function Body() {
           fois. C’est la limite au robinet
           <Ref n={S.tapDirective} /> et la frontière du bon état en rivière.
           <Ref n={S.riverRules} /> Pour le benzo(a)pyrène, la norme en rivière
-          est de 0,00017{" "}
-          <Term def="Un microgramme vaut un millionième de gramme. Le microgramme par litre s’écrit µg/L.">
-            microgramme
-          </Term>{" "}
-          par litre (µg/L) en moyenne sur l’année.
+          est de 0,00017 <Term id="microgramme">microgramme</Term> par litre
+          (µg/L) en moyenne sur l’année.
           <Ref n={S.eqsDirective} /> Sa limite au robinet est de 0,010 µg/L,
           soit environ 60 fois plus.
           <Ref n={S.tapDirective} /> Une rivière peut donc manquer son bon état
@@ -496,12 +480,9 @@ function Body() {
         <p>
           Ces contrôles sont séparés, mais l’eau peut passer de l’un à l’autre.
           Le lac de Passy est surtout alimenté par la{" "}
-          <Term def="Une réserve d’eau souterraine. Celle-ci porte le nom d’« Alluvions de l’Arve et du Giffre ».">
-            nappe
-          </Term>{" "}
-          de l’Arve, qui remonte. En période de hautes eaux, son trop-plein se
-          déverse dans un cours d’eau, la Bialle. C’est ce que décrit le profil
-          de baignade du lac, établi en 2011.
+          <Term id="nappe">nappe</Term> de l’Arve, qui remonte. En période de
+          hautes eaux, son trop-plein se déverse dans un cours d’eau, la Bialle.
+          C’est ce que décrit le profil de baignade du lac, établi en 2011.
           <Ref n={S.bathingProfile} /> À chaque étape, la question qu’on pose à
           l’eau change. Devant un résultat, demandez-vous pour quel usage, à
           quel endroit et sur quelle période il est bon.

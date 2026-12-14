@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AtlasClient from "@/atlas/AtlasClient";
 import AtlasShortcuts from "@/v2/components/AtlasShortcuts";
-import { tilt } from "@/v2/components/ui";
+import { labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { ROUTES } from "@/v2/nav";
 
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 // The tab opens the existing atlas directly. Only the shortcuts are new.
 export default function V2Atlas() {
   return (
-    <main className={cx("atl")} data-t="cartes">
+    <main id="contenu" tabIndex={-1} className={cx("atl")} data-t="cartes">
       <div className={cx("atl__bar type")}>
         <h1>
-          <span className={cx("lab lab--serif")} style={tilt(-2)}>
+          <span className={cx("lab lab--serif")} {...labelProps(-2)}>
             Cartes et données
           </span>
         </h1>

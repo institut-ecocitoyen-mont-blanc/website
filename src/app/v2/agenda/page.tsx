@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Poster } from "@/v2/components/Poster";
+import { eventPoster, Poster } from "@/v2/components/Poster";
 import { Rows } from "@/v2/components/Rows";
-import { PageHero, tilt } from "@/v2/components/ui";
+import { PageHero, labelProps } from "@/v2/components/ui";
 import { cx } from "@/v2/cx";
 import { getAgenda, type AgendaEvent } from "@/v2/lib/content";
-import { PAGES } from "@/v2/nav";
+import { MARDIS, PERMANENCE } from "@/v2/lib/recurring";
 
 export const metadata: Metadata = {
   title: "Agenda",
@@ -27,31 +27,14 @@ export default function V2Agenda() {
   const latest = past.slice(0, 3);
   const older = past.slice(3);
 
-  // Recurring meetings, as announced in the two pages they link to.
-  const recurring = [
-    {
-      when: "Chaque mercredi",
-      title: "Permanence de l’Institut",
-      text: "De 10h à 17h au local Pep’s, 21 avenue Joseph Thoret à Passy. Horaires modulables selon vos demandes.",
-      href: PAGES.permanence,
-    },
-    // A dated conference replaces this row as soon as it is in the CMS.
-    ...(upcoming.some(isMardi)
-      ? []
-      : [
-          {
-            when: "Premier mardi du mois",
-            title: "Les Mardis de l’Institut",
-            text: "Un cycle de conférences mensuelles sur la qualité de l’air et les pollutions, au Mountain Store de Passy. Gratuit, sans inscription.",
-            href: PAGES.mardis,
-          },
-        ]),
-  ];
+  // A dated conference replaces the Mardis row as soon as it is in the CMS.
+  const recurring = [PERMANENCE, ...(upcoming.some(isMardi) ? [] : [MARDIS])];
 
   return (
-    <main className={cx("type")}>
+    <main id="contenu" tabIndex={-1} className={cx("type")}>
       <PageHero
         theme="air"
+        photo="meeting"
         title="Agenda"
         subtitle="Conférences, formations, permanences"
         lead="Les Mardis de l’Institut, les formations et la permanence du mercredi."
@@ -63,7 +46,7 @@ export default function V2Agenda() {
             <h2
               className={cx("lab lab--serif")}
               data-t="air"
-              style={tilt(-1.6)}
+              {...labelProps(-1.6)}
             >
               À venir
             </h2>
@@ -76,7 +59,7 @@ export default function V2Agenda() {
                     "lab lab--caps",
                     index % 2 === 1 && "lab--pale",
                   )}
-                  style={tilt(LABEL_TILTS[index % 2])}
+                  {...labelProps(LABEL_TILTS[index % 2])}
                 >
                   {event.day}
                 </span>
@@ -101,7 +84,7 @@ export default function V2Agenda() {
                     "lab lab--caps",
                     (upcoming.length + index) % 2 === 1 && "lab--pale",
                   )}
-                  style={tilt(LABEL_TILTS[(upcoming.length + index) % 2])}
+                  {...labelProps(LABEL_TILTS[(upcoming.length + index) % 2])}
                 >
                   {item.when}
                 </span>
@@ -128,7 +111,7 @@ export default function V2Agenda() {
                 {latest.map((event, index) => (
                   <Poster
                     key={event.slug}
-                    event={event}
+                    poster={eventPoster(event)}
                     rotation={POSTER_TILTS[index]}
                   />
                 ))}
