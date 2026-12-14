@@ -94,7 +94,7 @@ reads its `noindex`, and the bare URL can then be listed from an outside link.
   figures and quizzes.
 - Everything is computed at build time, including what the agenda counts as
   upcoming. An event stays under "À venir" until the first build after its day.
-  From that build on, its poster is greyed and dated in the past tense, its
+  From that build on, its poster is dated in the past tense, its
   page says "Événement passé", and it no longer leads the home page: the
   permanence does when no dated event is coming up.
 - A poster reads its kind and title from the CMS title convention

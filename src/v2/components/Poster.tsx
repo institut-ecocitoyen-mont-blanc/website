@@ -25,8 +25,6 @@ export interface PosterContent {
   /** Lines of the date block, in capitals under the labels. */
   when: string[];
   place: string | null;
-  /** A past event: greyed, and dated in the past tense. */
-  past: boolean;
 }
 
 const lowerFirst = (text: string) =>
@@ -42,7 +40,6 @@ export const eventPoster = (event: AgendaEvent): PosterContent => ({
     ? ["C’était le", lowerFirst(event.day)]
     : [event.day, ...(event.time ? [`à ${event.time}`] : [])],
   place: event.place,
-  past: event.past,
 });
 
 // Longer titles step down in size so they stay inside the poster.
@@ -63,7 +60,7 @@ export function Poster({
   return (
     <Link
       href={poster.href}
-      className={cx("poster", poster.past && "poster--past")}
+      className={cx("poster")}
       data-t={poster.theme}
       style={{ "--pr": `${rotation}deg` } as CSSProperties}
     >

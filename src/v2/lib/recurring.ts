@@ -36,5 +36,4 @@ export const PERMANENCE_POSTER: PosterContent = {
   photo: "meeting",
   when: [PERMANENCE.when, "de 10h à 17h"],
   place: "Local Pep’s à Passy",
-  past: false,
 };

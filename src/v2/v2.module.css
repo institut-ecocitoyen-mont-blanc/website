@@ -196,9 +196,6 @@
 .site .poster__when { margin-top: auto; text-align: center; font: 700 6.2cqw/1.15 var(--caps); text-transform: uppercase; display: grid; justify-items: center; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
 .site .poster__when .smile { margin: -.2em 0 0 5.5em; width: 3em; }
 .site .poster__place { margin-top: 3cqw; text-align: center; font: 700 4.1cqw/1 var(--caps); display: flex; justify-content: center; align-items: center; gap: .4em; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
-/* A past event keeps its poster, greyed, so it never reads as coming up. */
-.site .poster--past :is(.bg img, .lab, .smile) { filter: grayscale(1); }
-.site .poster--past .bg::after { background: linear-gradient(rgba(16,38,59,.5), rgba(16,38,59,.64)); }
 
 /* Four doors, overlapping the photo. */
 /* The cards overlap the photo by --lift, then float on the colour of the band below. */
