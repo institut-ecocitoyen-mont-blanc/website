@@ -1,6 +1,6 @@
 {
-  "commit": "e29f6e37c8329a1c25e17ba5aaef3333ee7780ae",
-  "generated": "2026-12-09T08:14:10.239Z",
+  "commit": "998261f4ce718bf3b63598ca02d3723f56e5c699",
+  "generated": "2026-12-21T07:04:11.817Z",
   "metadata": [
     {
       "__outstatic": {
@@ -700,40 +700,6 @@
     },
     {
       "__outstatic": {
-        "commit": "5715fc82bb871637d4449a36f6eeab569315d64f",
-        "hash": "4151719884",
-        "path": "outstatic/content/projets/lichens.mdx"
-      },
-      "author": {
-        "name": "Sarahd",
-        "picture": "https://avatars.githubusercontent.com/u/204351074?v=4"
-      },
-      "categories": [
-        {
-          "label": "Air",
-          "value": "Air"
-        },
-        {
-          "label": "Science Participative",
-          "value": "Science Participative"
-        }
-      ],
-      "collection": "projets",
-      "description": "Des bénévoles étudient les lichens selon un protocole scientifique afin d’évaluer la qualité de l’air et de caractériser les polluants accumulés.",
-      "etat": [
-        {
-          "label": "En cours",
-          "value": "En cours"
-        }
-      ],
-      "image": "/images/lichens-YyMD.jpg",
-      "publishedAt": "2026-12-07T23:00:00.000Z",
-      "slug": "lichens",
-      "status": "published",
-      "title": "Biosurveillance des lichens : observer la qualité de l’air"
-    },
-    {
-      "__outstatic": {
         "commit": "0d77b2698da2557dc05abaa6b9ac14ae647ca4de",
         "hash": "3022106884",
         "path": "outstatic/content/evenements/lichens.mdx"
@@ -793,6 +759,40 @@
       "slug": "patagonia",
       "status": "published",
       "title": "Patagonia"
+    },
+    {
+      "__outstatic": {
+        "commit": "998261f4ce718bf3b63598ca02d3723f56e5c699",
+        "hash": "1070488940",
+        "path": "outstatic/content/projets/lichens.mdx"
+      },
+      "author": {
+        "name": "Sarahd",
+        "picture": "https://avatars.githubusercontent.com/u/204351074?v=4"
+      },
+      "categories": [
+        {
+          "label": "Air",
+          "value": "Air"
+        },
+        {
+          "label": "Science Participative",
+          "value": "Science Participative"
+        }
+      ],
+      "collection": "projets",
+      "description": "Des bénévoles étudient les lichens selon un protocole scientifique afin d’évaluer la qualité de l’air et de caractériser les polluants accumulés.",
+      "etat": [
+        {
+          "label": "En cours",
+          "value": "En cours"
+        }
+      ],
+      "image": "/images/lichens-YyMD.jpg",
+      "publishedAt": "2026-12-07T23:00:00.000Z",
+      "slug": "lichens",
+      "status": "published",
+      "title": "Biosurveillance des lichens : observer la qualité de l’air"
     }
   ]
 }
